@@ -203,7 +203,7 @@
       <!-- 5 Main Navigation Options -->
       <div id="portal-tabs-bar" class="bg-white p-2 rounded-xl border border-slate-200 shadow-sm flex flex-wrap gap-2 no-print">
         <button type="button" id="ptab-attendance" onclick="openPortalTab('attendance', true)"
-                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800 cursor-pointer">
+                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
           আজকের হাজিরা
         </button>
         <button type="button" id="ptab-fees" onclick="openPortalTab('fees', true)"
@@ -244,8 +244,8 @@
         </div>
       </div>
 
-      <!-- OPTION 1: TODAY'S ATTENDANCE SERIAL LIST -->
-      <div id="ptab-view-attendance" class="portal-subtab bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+      <!-- OPTION 1: TODAY'S ATTENDANCE SERIAL LIST (HIDDEN UNTIL CLICKED) -->
+      <div id="ptab-view-attendance" class="portal-subtab hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-lg font-bold text-slate-800">আজকের হাজিরা (সিরিয়াল তালিকা)</h3>
@@ -674,13 +674,13 @@
     function openPortalTab(tabName, shouldScroll = false) {
       switchTopSection('portal');
 
-      const targetView = document.getElementById(`ptab-view-${tabName}`);
+      const targetView = tabName ? document.getElementById(`ptab-view-${tabName}`) : null;
       document.querySelectorAll('.portal-subtab').forEach((el) => {
-        el.classList.toggle('hidden', el.id !== `ptab-view-${tabName}`);
+        el.classList.toggle('hidden', !tabName || el.id !== `ptab-view-${tabName}`);
       });
 
       document.querySelectorAll('.portal-tab-btn').forEach((btn) => {
-        const active = btn.id === `ptab-${tabName}`;
+        const active = Boolean(tabName) && btn.id === `ptab-${tabName}`;
         btn.className = active
           ? 'portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800 cursor-pointer'
           : 'portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer';
@@ -1134,7 +1134,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       seedInitialTodayDemoAttendance();
       renderAll();
-      openPortalTab('attendance', false);
+      openPortalTab(null, false);
     });
   </script>
 </body>
