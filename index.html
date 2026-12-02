@@ -469,6 +469,21 @@
           </div>
         </div>
       </div>
+
+      <!-- BELOW GUARDIAN LOOKUP: 15 TEACHERS INTRODUCTION -->
+      <div id="section-teachers-intro" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-800">শিক্ষক পরিচিতি (১৫ জন)</h2>
+            <p class="text-xs text-slate-500">প্যানাসিয়া এডুকেয়ার হোম স্কুলের সম্মানিত শিক্ষকবৃন্দ</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+            মোট শিক্ষক: ১৫ জন
+          </span>
+        </div>
+
+        <div id="teachers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
     </section>
 
     <!-- ==================== BANNER / SYSTEM DEMO SECTION ==================== -->
@@ -499,6 +514,24 @@
     const ADMIN_USER = 'admin';
     const ADMIN_PASS = '1234';
     let isAdminLoggedIn = false;
+
+    const teachersList = [
+      { no: 1, name: 'মো: আমজাদ হোসেন', role: 'প্রধান শিক্ষক • গণিত ও ইংরেজি', phone: '01780840847' },
+      { no: 2, name: 'মোছা: তাসলিমা বেগম', role: 'সহকারী শিক্ষক • বাংলা', phone: '01711-223301' },
+      { no: 3, name: 'মো: আশরাফুল ইসলাম', role: 'সহকারী শিক্ষক • গণিত', phone: '01711-223302' },
+      { no: 4, name: 'মোছা: শামীমা আক্তার', role: 'সহকারী শিক্ষক • ইংরেজি', phone: '01711-223303' },
+      { no: 5, name: 'মো: মাহবুবুর রহমান', role: 'সহকারী শিক্ষক • বিজ্ঞান', phone: '01711-223304' },
+      { no: 6, name: 'মোছা: নাজমা খাতুন', role: 'সহকারী শিক্ষক • প্রাক-প্রাথমিক (প্লে/নার্সারি)', phone: '01711-223305' },
+      { no: 7, name: 'মো: ফারুক হোসেন', role: 'সহকারী শিক্ষক • বাংলাদেশ ও বিশ্বপরিচয়', phone: '01711-223306' },
+      { no: 8, name: 'মোছা: রোকসানা পারভীন', role: 'সহকারী শিক্ষক • বাংলা ও হাতের লেখা', phone: '01711-223307' },
+      { no: 9, name: 'মো: কামরুল হাসান', role: 'সহকারী শিক্ষক • ইংরেজি স্পোকেন ও গ্রামার', phone: '01711-223308' },
+      { no: 10, name: 'মোছা: সালমা আক্তার', role: 'সহকারী শিক্ষক • প্রাথমিক গণিত', phone: '01711-223309' },
+      { no: 11, name: 'মো: সোহেল রানা', role: 'সহকারী শিক্ষক • আইসিটি ও সাধারণ জ্ঞান', phone: '01711-223310' },
+      { no: 12, name: 'মোছা: খাদিজা বেগম', role: 'সহকারী শিক্ষক • ধর্ম ও নৈতিক শিক্ষা', phone: '01711-223311' },
+      { no: 13, name: 'মো: মশিউর রহমান', role: 'সহকারী শিক্ষক • শারীরিক শিক্ষা ও ক্রীড়া', phone: '01711-223312' },
+      { no: 14, name: 'মোছা: জান্নাতুল ফেরদৌস', role: 'সহকারী শিক্ষক • নার্সারি ও ১ম শ্রেণি', phone: '01711-223313' },
+      { no: 15, name: 'মো: আরিফুল ইসলাম', role: 'সহকারী শিক্ষক • ২য় ও ৩য় শ্রেণি', phone: '01711-223314' }
+    ];
 
     const initialStudents = [
       { id: 'PEHS-101', roll: '101', name: 'মো: রাহিম ইসলাম', className: '৩য় শ্রেণি', guardianName: 'মো: করিমুল ইসলাম', phone: '01712-456781', monthlyFee: 600, due: 1200, gpa: '5.00', grade: 'A+', attendanceByDate: {} },
@@ -1007,6 +1040,28 @@
       `;
     }
 
+    function renderTeachersIntro() {
+      const grid = document.getElementById('teachers-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      teachersList.forEach((t) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50/40 transition flex items-start gap-3';
+        card.innerHTML = `
+          <div class="w-9 h-9 rounded-lg bg-emerald-700 text-white font-bold text-xs flex items-center justify-center shrink-0">
+            ${toBanglaDigits(t.no)}
+          </div>
+          <div class="min-w-0 space-y-0.5">
+            <h3 class="text-sm font-bold text-slate-900 truncate">${escapeHtml(t.name)}</h3>
+            <p class="text-xs text-slate-600">${escapeHtml(t.role)}</p>
+            <p class="text-xs font-semibold text-emerald-700 pt-0.5">মোবাইল: ${escapeHtml(toBanglaDigits(t.phone))}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
     function renderStats() {
       const total = appState.students.length;
       const present = appState.students.filter((s) => ['in', 'out'].includes(getStudentTodayStatus(s))).length;
@@ -1129,6 +1184,7 @@
       renderAttendanceSerialList();
       renderStudentDatalist();
       renderNotices();
+      renderTeachersIntro();
     }
 
     document.addEventListener('DOMContentLoaded', () => {
