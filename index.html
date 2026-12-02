@@ -4,54 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>প্যানাসিয়া এডুকেয়ার হোম স্কুল | শিমুলবাড়ী, জলঢাকা, নীলফামারী</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- QR Code Generator & Camera Scanner -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-  <!-- Bangla Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
-          },
-          colors: {
-            emeraldSchool: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              500: '#10b981',
-              600: '#059669',
-              700: '#047857',
-              800: '#065f46',
-              900: '#064e3b',
-            },
-            royalSchool: {
-              50: '#eff6ff',
-              100: '#dbeafe',
-              600: '#2563eb',
-              700: '#1d4ed8',
-              800: '#1e3a8a',
-              900: '#172554',
-            },
-            goldSchool: {
-              100: '#fef3c7',
-              500: '#f59e0b',
-              600: '#d97706',
-              700: '#b45309',
-            }
-          }
-        }
-      }
-    };
-  </script>
 
   <style>
     body {
@@ -65,9 +24,6 @@
       border-radius: 0.75rem;
       object-fit: cover;
     }
-    #qr-reader__scan_region {
-      min-height: 240px;
-    }
     @media print {
       .no-print {
         display: none !important;
@@ -77,40 +33,33 @@
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
 
-  <!-- Top Info Bar -->
-  <div class="bg-emerald-900 text-emerald-50 text-xs py-2 px-3 sm:px-6 no-print">
+  <!-- Top Bar -->
+  <div class="bg-emerald-950 text-emerald-50 text-xs py-2 px-3 sm:px-6 no-print">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-3">
-        <span class="inline-flex items-center gap-1">
-          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300"></i>
-          শিমুলবাড়ী, জলঢাকা, নীলফামারী
-        </span>
-        <span class="inline-flex items-center gap-1">
-          <i data-lucide="phone" class="w-3.5 h-3.5 text-amber-300"></i>
-          01780840847
-        </span>
+        <span>শিমুলবাড়ী, জলঢাকা, নীলফামারী</span>
+        <span>•</span>
+        <span>01780840847</span>
       </div>
       <div class="flex items-center gap-3">
         <span>প্রধান শিক্ষক: মো: আমজাদ হোসেন</span>
-        <span id="top-view-badge" class="hidden sm:inline-block px-2 py-0.5 rounded bg-emerald-800 text-amber-200 font-medium">
-          বর্তমান ভিউ: অভিভাবক পোর্টাল
+        <span id="top-view-badge" class="px-2 py-0.5 rounded bg-emerald-800 text-amber-200 font-semibold">
+          অভিভাবক পোর্টাল
         </span>
         <a href="https://wa.me/8801780840847" target="_blank" rel="noopener"
-           class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition">
-          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+           class="px-2.5 py-0.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">
           WhatsApp
         </a>
       </div>
     </div>
   </div>
 
-  <!-- Main Header & Navigation -->
+  <!-- Header -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-      <!-- School Brand -->
       <div class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-xl bg-emerald-700 text-white flex items-center justify-center shadow-md shrink-0">
-          <i data-lucide="graduation-cap" class="w-7 h-7 text-amber-300"></i>
+        <div class="w-11 h-11 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-lg shadow">
+          PE
         </div>
         <div>
           <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">
@@ -122,22 +71,18 @@
         </div>
       </div>
 
-      <!-- Mode Switcher Buttons -->
       <div class="flex flex-wrap items-center gap-2">
-        <button onclick="switchMainMode('guardian')" id="btn-mode-guardian"
-                class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-blue-700 text-white hover:bg-blue-800 shadow-sm inline-flex items-center gap-1.5 transition">
-          <i data-lucide="users" class="w-4 h-4"></i>
+        <button type="button" id="btn-mode-guardian" onclick="switchMainMode('guardian')"
+                class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-blue-700 text-white hover:bg-blue-800 transition">
           অভিভাবক পোর্টাল
         </button>
-        <button onclick="switchMainMode('admin')" id="btn-mode-admin"
-                class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 inline-flex items-center gap-1.5 transition">
-          <i data-lucide="fingerprint" class="w-4 h-4 text-emerald-700"></i>
+        <button type="button" id="btn-mode-admin" onclick="switchMainMode('admin')"
+                class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-700 text-white hover:bg-emerald-800 transition">
           অ্যাডমিন / হাজিরা প্যানেল
         </button>
-        <button onclick="switchMainMode('demo')" id="btn-mode-demo"
-                class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-600 text-white hover:bg-amber-700 shadow-sm inline-flex items-center gap-1.5 transition">
-          <i data-lucide="play-circle" class="w-4 h-4"></i>
-          ব্যানার/সিস্টেম ডেমো
+        <button type="button" id="btn-mode-demo" onclick="switchMainMode('demo')"
+                class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-600 text-white hover:bg-amber-700 transition">
+          ব্যানার / ডেমো
         </button>
       </div>
     </div>
@@ -146,37 +91,36 @@
   <!-- SMS Toast Container (Max 2 Cards) -->
   <div id="sms-toast-container" class="fixed top-24 right-3 z-50 flex flex-col items-end pointer-events-none no-print"></div>
 
-  <!-- System Status Bar -->
+  <!-- Notice Bar -->
   <div id="system-status-bar"
-       class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl border border-slate-700 no-print">
+       class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl no-print">
   </div>
 
-  <!-- Main Content -->
+  <!-- Main -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
 
-    <!-- ==================== VIEW 1: GUARDIAN PORTAL (DEFAULT LANDING) ==================== -->
+    <!-- ==================== GUARDIAN VIEW ==================== -->
     <section id="view-guardian" class="space-y-6">
-      <div class="rounded-2xl bg-gradient-to-br from-royalSchool-900 via-blue-800 to-emerald-800 text-white p-6 sm:p-8 shadow-lg">
+      <div class="rounded-2xl bg-gradient-to-br from-blue-950 via-blue-800 to-emerald-800 text-white p-6 sm:p-8 shadow-lg">
         <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-semibold mb-2">
           শিমুলবাড়ী, জলঢাকা, নীলফামারী • অভিভাবক পোর্টাল
         </span>
         <h2 class="text-2xl sm:text-3xl font-bold">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h2>
         <p class="text-sm text-blue-100 mt-2 max-w-2xl">
-          প্রিয় অভিভাবক, আপনার সন্তানের রোল নম্বর দিয়ে আজকের উপস্থিতি/ছুটির সময়, বকেয়া এবং ফলাফল (GPA) সহজেই যাচাই করুন এবং স্কুলের সর্বশেষ নোটিশ দেখুন।
+          প্রিয় অভিভাবক, আপনার সন্তানের রোল বা আইডি লিখে আজকের উপস্থিতি/ছুটির সময়, বকেয়া এবং ফলাফল (GPA) দেখুন।
         </p>
-        <div class="mt-4 flex flex-wrap gap-2.5">
-          <button onclick="switchMainMode('admin')"
+        <div class="mt-4">
+          <button type="button" onclick="switchMainMode('admin')"
                   class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm transition">
-            অ্যাডমিন / হাজিরা মেশিন খুলুন
+            অ্যাডমিন / হাজিরা প্যানেলে যান
           </button>
         </div>
       </div>
 
-      <!-- Student Lookup Box for Guardians -->
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
         <div>
           <h3 class="text-lg font-bold text-slate-800">সন্তানের হাজিরা, বেতন-বকেয়া ও রেজাল্ট খুঁজুন</h3>
-          <p class="text-xs text-slate-500">রোল নম্বর (যেমন: 101, 102, 103, 104, 105, 106) অথবা আইডি লিখে খুঁজুন</p>
+          <p class="text-xs text-slate-500">রোল নম্বর (যেমন: 101 থেকে 106) অথবা আইডি (যেমন: PEHS-101) দিন</p>
         </div>
 
         <form onsubmit="handleGuardianLookup(event)" class="flex flex-col sm:flex-row gap-2.5">
@@ -184,19 +128,18 @@
                  placeholder="রোল বা আইডি লিখুন (যেমন: 101 বা PEHS-101)..."
                  class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
           <button type="submit"
-                  class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm shadow transition">
+                  class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm transition">
             তথ্য দেখুন
           </button>
         </form>
 
-        <div id="guardian-student-result" class="pt-2">
+        <div id="guardian-student-result">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-600">
-            যেকোনো একটি রোল নম্বর লিখে <strong>"তথ্য দেখুন"</strong> চাপলে শিক্ষার্থীর উপস্থিতি/ছুটির সময়, বকেয়া ও GPA প্রদর্শিত হবে।
+            রোল বা আইডি লিখে <strong>"তথ্য দেখুন"</strong> চাপলে শিক্ষার্থীর তথ্য এখানে দেখাবে।
           </div>
         </div>
       </div>
 
-      <!-- Guardian Notices & School Info -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
           <h3 class="text-lg font-bold text-slate-800">স্কুলের নোটিশ বোর্ড</h3>
@@ -204,326 +147,261 @@
         </div>
 
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-          <h3 class="text-lg font-bold text-slate-800">যোগাযোগ ও তথ্য</h3>
+          <h3 class="text-lg font-bold text-slate-800">যোগাযোগ ও ঠিকানা</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
             <strong>প্রতিষ্ঠান:</strong> প্যানাসিয়া এডুকেয়ার হোম স্কুল<br />
             <strong>ঠিকানা:</strong> শিমুলবাড়ী, জলঢাকা, নীলফামারী<br />
             <strong>প্রধান শিক্ষক:</strong> মো: আমজাদ হোসেন<br />
-            <strong>মোবাইল / হেল্পলাইন:</strong> 01780840847
+            <strong>মোবাইল:</strong> 01780840847
           </p>
-          <div class="pt-2 flex flex-wrap gap-2">
-            <a href="https://wa.me/8801780840847" target="_blank" rel="noopener"
-               class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5">
-              <i data-lucide="message-circle" class="w-4 h-4"></i>
-              WhatsApp-এ যোগাযোগ
-            </a>
-            <button onclick="switchMainMode('admin'); openAdminTab('admission');"
-                    class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">
-              নতুন ভর্তি আবেদন
-            </button>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: ADMIN & ATTENDANCE PANEL ==================== -->
+    <!-- ==================== ADMIN & ATTENDANCE VIEW ==================== -->
     <section id="view-admin" class="hidden space-y-6">
-      <!-- Hero Banner -->
-      <div class="rounded-2xl bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white p-5 sm:p-7 shadow-lg">
+      <div class="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-800 to-teal-900 text-white p-5 sm:p-7 shadow-lg">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div class="space-y-1.5">
-            <div class="inline-flex flex-wrap items-center gap-2 text-xs bg-white/10 px-3 py-1 rounded-full text-amber-200">
-              <span class="font-semibold">হাজিরা মেশিন ও অ্যাডমিন প্যানেল</span>
-              <span>•</span>
-              <span>শিমুলবাড়ী, জলঢাকা, নীলফামারী • 01780840847</span>
-            </div>
+          <div class="space-y-1">
+            <span class="inline-block text-xs bg-white/10 px-3 py-1 rounded-full text-amber-200 font-semibold">
+              হাজিরা মেশিন ও অ্যাডমিন প্যানেল • শিমুলবাড়ী, জলঢাকা, নীলফামারী
+            </span>
             <h2 class="text-xl sm:text-2xl md:text-3xl font-bold">
               প্যানাসিয়া এডুকেয়ার হোম স্কুল — ডিজিটাল কন্ট্রোল সেন্টার
             </h2>
             <p class="text-xs sm:text-sm text-emerald-100">
-              প্রধান শিক্ষক: মো: আমজাদ হোসেন • QR হাজিরা, উপস্থিতি/ছুটি ট্র্যাকিং, বেতন-বকেয়া, রেজাল্ট ও ভর্তি ব্যবস্থাপনা
+              প্রধান শিক্ষক: মো: আমজাদ হোসেন • 01780840847
             </p>
           </div>
-          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-            <button onclick="openAdminTab('admission')"
-                    class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 shadow transition">
-              <i data-lucide="user-plus" class="w-4 h-4"></i>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="openAdminTab('admission')"
+                    class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition">
               নতুন শিক্ষার্থী
             </button>
-            <button onclick="switchMainMode('guardian')"
-                    class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-1.5 border border-white/20 transition">
-              <i data-lucide="users" class="w-4 h-4"></i>
-              অভিভাবক পোর্টাল দেখুন
+            <button type="button" onclick="switchMainMode('guardian')"
+                    class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm border border-white/20 transition">
+              অভিভাবক পোর্টাল
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Sub-Navigation Tabs -->
+      <!-- Sub Tabs -->
       <div class="bg-white p-2 rounded-xl border border-slate-200 shadow-sm flex flex-wrap gap-2 no-print">
-        <button onclick="openAdminTab('attendance')" id="tab-attendance"
-                class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800 inline-flex items-center gap-1.5">
-          <i data-lucide="qr-code" class="w-4 h-4"></i>
+        <button type="button" id="tab-attendance" onclick="openAdminTab('attendance')"
+                class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800">
           হাজিরা মেশিন (QR ও পাঞ্চ)
         </button>
-        <button onclick="openAdminTab('fees')" id="tab-fees"
-                class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 inline-flex items-center gap-1.5">
-          <i data-lucide="wallet" class="w-4 h-4"></i>
+        <button type="button" id="tab-fees" onclick="openAdminTab('fees')"
+                class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">
           বেতন ও বকেয়া
         </button>
-        <button onclick="openAdminTab('notices')" id="tab-notices"
-                class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 inline-flex items-center gap-1.5">
-          <i data-lucide="megaphone" class="w-4 h-4"></i>
+        <button type="button" id="tab-notices" onclick="openAdminTab('notices')"
+                class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">
           নোটিশ বোর্ড
         </button>
-        <button onclick="openAdminTab('results')" id="tab-results"
-                class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 inline-flex items-center gap-1.5">
-          <i data-lucide="award" class="w-4 h-4"></i>
+        <button type="button" id="tab-results" onclick="openAdminTab('results')"
+                class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">
           রেজাল্ট ও আইডি কার্ড
         </button>
-        <button onclick="openAdminTab('admission')" id="tab-admission"
-                class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 inline-flex items-center gap-1.5">
-          <i data-lucide="clipboard-list" class="w-4 h-4"></i>
-          ভর্তি আবেদন
-          <span id="admission-badge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500 text-white font-bold">1</span>
+        <button type="button" id="tab-admission" onclick="openAdminTab('admission')"
+                class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">
+          ভর্তি আবেদন <span id="admission-badge" class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500 text-white">১</span>
         </button>
       </div>
 
-      <!-- Summary Stat Cards -->
+      <!-- Stats -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-          <p class="text-xs text-slate-500 font-medium">মোট শিক্ষার্থী</p>
+          <p class="text-xs text-slate-500">মোট শিক্ষার্থী</p>
           <p id="stat-total-students" class="text-2xl sm:text-3xl font-bold text-slate-800 mt-1">৬ জন</p>
         </div>
         <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-          <p class="text-xs text-slate-500 font-medium">আজ উপস্থিত</p>
+          <p class="text-xs text-slate-500">আজ উপস্থিত</p>
           <p id="stat-present-today" class="text-2xl sm:text-3xl font-bold text-emerald-700 mt-1">৪ জন</p>
         </div>
         <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-          <p class="text-xs text-slate-500 font-medium">আজ অনুপস্থিত</p>
+          <p class="text-xs text-slate-500">আজ অনুপস্থিত</p>
           <p id="stat-absent-today" class="text-2xl sm:text-3xl font-bold text-rose-600 mt-1">২ জন</p>
         </div>
         <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-          <p class="text-xs text-slate-500 font-medium">মোট বকেয়া</p>
+          <p class="text-xs text-slate-500">মোট বকেয়া</p>
           <p id="stat-total-due" class="text-2xl sm:text-3xl font-bold text-amber-600 mt-1">৳৫,৯০০</p>
         </div>
       </div>
 
-      <!-- SUB-TAB 1: ATTENDANCE MACHINE -->
-      <div id="subtab-attendance" class="admin-subtab space-y-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Left: Scanner & Manual Punch -->
-          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h3 class="text-lg font-bold text-slate-800">হাজিরা মেশিন সিমুলেটর</h3>
-                <p class="text-xs text-slate-500">
-                  ক্যামেরা QR স্ক্যান অথবা রোল/আইডি পাঞ্চ • প্রথম স্ক্যানে প্রবেশ, দ্বিতীয় স্ক্যানে ছুটি
-                </p>
-              </div>
-              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
-                অনলাইন
-              </span>
+      <!-- SUB-TAB 1: ATTENDANCE -->
+      <div id="subtab-attendance" class="admin-subtab grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-slate-800">হাজিরা মেশিন সিমুলেটর</h3>
+              <p class="text-xs text-slate-500">প্রথম স্ক্যানে প্রবেশ, দ্বিতীয় স্ক্যানে ছুটি • ১০ সেকেন্ড কুলডাউন</p>
             </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">অনলাইন</span>
+          </div>
 
-            <!-- Scanner Box -->
-            <div class="bg-slate-900 rounded-xl p-3.5 text-white space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold">
-                  <i data-lucide="camera" class="w-4 h-4 text-emerald-400"></i>
-                  <span>মোবাইল ক্যামেরা QR স্ক্যানার</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button onclick="startQrCamera()" id="btn-start-cam"
-                          class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
-                    ক্যামেরা চালু
-                  </button>
-                  <button onclick="stopQrCamera()" id="btn-stop-cam"
-                          class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-semibold transition">
-                    বন্ধ
-                  </button>
-                </div>
-              </div>
-
-              <div id="qr-reader" class="w-full min-h-[230px] bg-slate-950 rounded-lg overflow-hidden flex items-center justify-center text-xs text-slate-400">
-                ক্যামেরা চালু করতে "ক্যামেরা চালু" বাটনে চাপুন
-              </div>
-            </div>
-
-            <!-- Manual Punch -->
-            <form onsubmit="handleManualPunch(event)" class="space-y-2 pt-1">
-              <label for="manual-punch-input" class="block text-sm font-semibold text-slate-700">
-                ম্যানুয়াল রোল বা আইডি পাঞ্চ (যেমন: 101 বা PEHS-102)
-              </label>
+          <div class="bg-slate-900 rounded-xl p-3.5 text-white space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-semibold">মোবাইল ক্যামেরা QR স্ক্যানার</span>
               <div class="flex gap-2">
-                <input type="text" id="manual-punch-input" placeholder="রোল বা আইডি লিখুন..."
-                       class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" />
-                <button type="submit"
-                        class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow transition">
-                  পাঞ্চ করুন
+                <button type="button" onclick="startQrCamera()"
+                        class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+                  ক্যামেরা চালু
+                </button>
+                <button type="button" onclick="stopQrCamera()"
+                        class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-semibold">
+                  বন্ধ
                 </button>
               </div>
-            </form>
-
-            <!-- Quick Test Chips -->
-            <div class="pt-1">
-              <p class="text-xs text-slate-500 mb-2">দ্রুত পরীক্ষার রোল নম্বর (কুলডাউন ১০ সেকেন্ড):</p>
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="quickPunch('101')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-slate-700 text-xs font-semibold">101 (রাহিম)</button>
-                <button type="button" onclick="quickPunch('102')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-slate-700 text-xs font-semibold">102 (মিম)</button>
-                <button type="button" onclick="quickPunch('103')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-slate-700 text-xs font-semibold">103 (তানভীর)</button>
-                <button type="button" onclick="quickPunch('104')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-slate-700 text-xs font-semibold">104 (নুসরাত)</button>
-                <button type="button" onclick="quickPunch('105')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-slate-700 text-xs font-semibold">105 (সাকিব)</button>
-                <button type="button" onclick="quickPunch('106')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-slate-700 text-xs font-semibold">106 (ফাতেমা)</button>
-              </div>
+            </div>
+            <div id="qr-reader" class="w-full min-h-[220px] bg-slate-950 rounded-lg overflow-hidden flex items-center justify-center text-xs text-slate-400">
+              ক্যামেরা চালু করতে "ক্যামেরা চালু" বাটনে চাপুন
             </div>
           </div>
 
-          <!-- Right: Live Attendance Log -->
-          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 class="text-lg font-bold text-slate-800">আজকের হাজিরা তালিকা</h3>
-              <button onclick="resetTodayAttendanceDemo()"
-                      class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">
-                রিসেট ডেমো
-              </button>
-            </div>
-            <div id="attendance-log-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SUB-TAB 2: FEES & DUES -->
-      <div id="subtab-fees" class="admin-subtab hidden space-y-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Left: Dedicated Fee Payment Form -->
-          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-            <div>
-              <h3 class="text-lg font-bold text-slate-800">বেতন জমা দিন (আলাদা ফর্ম)</h3>
-              <p class="text-xs text-slate-500">
-                শিক্ষার্থীর নাম, রোল/আইডি, শ্রেণি, পেমেন্ট মাধ্যম ও TrxID বসিয়ে বেতন জমা দিন
-              </p>
-            </div>
-
-            <form onsubmit="submitDedicatedFeePayment(event)" class="space-y-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম *</label>
-                <input type="text" id="fee-student-name" list="student-name-datalist" required
-                       placeholder="শিক্ষার্থীর নাম লিখুন বা সিলেক্ট করুন"
-                       onchange="autofillStudentByName(this.value)"
-                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-                <datalist id="student-name-datalist"></datalist>
-              </div>
-
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">ক্লাস রোল / আইডি নং *</label>
-                  <input type="text" id="fee-roll-id" required
-                         placeholder="যেমন: 101 বা PEHS-101"
-                         onchange="autofillStudentByRollOrId(this.value)"
-                         class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-                </div>
-
-                <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">শ্রেণি *</label>
-                  <select id="fee-class" required
-                          class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    <option value="">শ্রেণি নির্বাচন করুন</option>
-                    <option value="প্লে">প্লে</option>
-                    <option value="নার্সারি">নার্সারি</option>
-                    <option value="১ম শ্রেণি">১ম শ্রেণি</option>
-                    <option value="২য় শ্রেণি">২য় শ্রেণি</option>
-                    <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
-                    <option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
-                    <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">পেমেন্ট সিস্টেম *</label>
-                  <select id="fee-payment-method" required
-                          class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    <option value="নগদ (Cash)">নগদ (Cash)</option>
-                    <option value="বিকাশ (bKash)">বিকাশ (bKash)</option>
-                    <option value="নগদ ওয়ালেট (Nagad)">নগদ ওয়ালেট (Nagad)</option>
-                    <option value="রকেট (Rocket)">রকেট (Rocket)</option>
-                    <option value="ব্যাংক ট্রান্সফার">ব্যাংক ট্রান্সফার</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">জমার পরিমাণ (টাকা) *</label>
-                  <input type="text" id="fee-amount" required
-                         placeholder="যেমন: 500 বা ৫০০"
-                         class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">TrxID / রেফারেন্স নম্বর</label>
-                <input type="text" id="fee-trx-id"
-                       placeholder="যেমন: TRX987654321 (নগদ হলে CASH লিখতে পারেন)"
-                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-              </div>
-
+          <form onsubmit="handleManualPunch(event)" class="space-y-2">
+            <label for="manual-punch-input" class="block text-sm font-semibold text-slate-700">
+              ম্যানুয়াল রোল বা আইডি পাঞ্চ
+            </label>
+            <div class="flex gap-2">
+              <input type="text" id="manual-punch-input" placeholder="যেমন: 105 বা PEHS-105"
+                     class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               <button type="submit"
-                      class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow transition">
-                বেতন জমা নিশ্চিত করুন
+                      class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">
+                পাঞ্চ করুন
               </button>
-            </form>
+            </div>
+          </form>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="quickPunch('101')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">101</button>
+            <button type="button" onclick="quickPunch('102')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">102</button>
+            <button type="button" onclick="quickPunch('103')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">103</button>
+            <button type="button" onclick="quickPunch('104')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">104</button>
+            <button type="button" onclick="quickPunch('105')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">105</button>
+            <button type="button" onclick="quickPunch('106')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">106</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-slate-800">আজকের হাজিরা তালিকা</h3>
+            <button type="button" onclick="resetTodayAttendanceDemo()"
+                    class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">
+              রিসেট ডেমো
+            </button>
+          </div>
+          <div id="attendance-log-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 2: FEES -->
+      <div id="subtab-fees" class="admin-subtab hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-800">বেতন জমা দিন</h3>
+            <p class="text-xs text-slate-500">শিক্ষার্থীর নাম, রোল/আইডি, শ্রেণি, পেমেন্ট মাধ্যম ও TrxID দিন</p>
           </div>
 
-          <!-- Right: Student Dues & Payment Receipt History -->
-          <div class="lg:col-span-7 space-y-6">
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="text-lg font-bold text-slate-800">শিক্ষার্থীদের বকেয়া তালিকা</h3>
-                <span class="text-xs text-slate-500">নাম বা রোলে চাপলে ফর্মে অটো-ফিল হবে</span>
+          <form onsubmit="submitDedicatedFeePayment(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম *</label>
+              <input type="text" id="fee-student-name" list="student-name-datalist" required
+                     placeholder="শিক্ষার্থীর নাম" onchange="autofillStudentByName(this.value)"
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+              <datalist id="student-name-datalist"></datalist>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">ক্লাস রোল / আইডি নং *</label>
+                <input type="text" id="fee-roll-id" required placeholder="যেমন: 101"
+                       onchange="autofillStudentByRollOrId(this.value)"
+                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
               </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                  <thead>
-                    <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
-                      <th class="py-2.5 px-3">রোল / আইডি</th>
-                      <th class="py-2.5 px-3">নাম</th>
-                      <th class="py-2.5 px-3">শ্রেণি</th>
-                      <th class="py-2.5 px-3">মাসিক</th>
-                      <th class="py-2.5 px-3">বকেয়া</th>
-                      <th class="py-2.5 px-3 text-right">ফর্মে নিন</th>
-                    </tr>
-                  </thead>
-                  <tbody id="fees-table-body" class="divide-y divide-slate-100"></tbody>
-                </table>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">শ্রেণি *</label>
+                <select id="fee-class" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                  <option value="">শ্রেণি নির্বাচন</option>
+                  <option value="প্লে">প্লে</option>
+                  <option value="নার্সারি">নার্সারি</option>
+                  <option value="১ম শ্রেণি">১ম শ্রেণি</option>
+                  <option value="২য় শ্রেণি">২য় শ্রেণি</option>
+                  <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
+                  <option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
+                  <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
+                </select>
               </div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-              <h3 class="text-base font-bold text-slate-800">সাম্প্রতিক বেতন জমার তালিকা (TrxID সহ)</h3>
-              <div id="fee-transactions-list" class="space-y-2.5 max-h-[260px] overflow-y-auto pr-1"></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">পেমেন্ট সিস্টেম *</label>
+                <select id="fee-payment-method" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                  <option value="নগদ (Cash)">নগদ (Cash)</option>
+                  <option value="বিকাশ (bKash)">বিকাশ (bKash)</option>
+                  <option value="নগদ ওয়ালেট (Nagad)">নগদ ওয়ালেট (Nagad)</option>
+                  <option value="রকেট (Rocket)">রকেট (Rocket)</option>
+                  <option value="ব্যাংক ট্রান্সফার">ব্যাংক ট্রান্সফার</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">টাকার পরিমাণ *</label>
+                <input type="text" id="fee-amount" required placeholder="যেমন: 500 বা ৫০০"
+                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+              </div>
             </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">TrxID / রেফারেন্স</label>
+              <input type="text" id="fee-trx-id" placeholder="যেমন: TRX123456"
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            </div>
+
+            <button type="submit"
+                    class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">
+              বেতন জমা নিশ্চিত করুন
+            </button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <h3 class="text-lg font-bold text-slate-800">শিক্ষার্থীদের বকেয়া তালিকা</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
+                    <th class="py-2.5 px-3">রোল</th>
+                    <th class="py-2.5 px-3">নাম</th>
+                    <th class="py-2.5 px-3">শ্রেণি</th>
+                    <th class="py-2.5 px-3">বকেয়া</th>
+                    <th class="py-2.5 px-3 text-right">নির্বাচন</th>
+                  </tr>
+                </thead>
+                <tbody id="fees-table-body" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <h3 class="text-base font-bold text-slate-800">বেতন জমার তালিকা (TrxID সহ)</h3>
+            <div id="fee-transactions-list" class="space-y-2.5 max-h-[250px] overflow-y-auto pr-1"></div>
           </div>
         </div>
       </div>
 
-      <!-- SUB-TAB 3: NOTICE BOARD -->
+      <!-- SUB-TAB 3: NOTICES -->
       <div id="subtab-notices" class="admin-subtab hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
           <h3 class="text-lg font-bold text-slate-800">নতুন নোটিশ প্রকাশ করুন</h3>
           <form onsubmit="addNotice(event)" class="space-y-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">নোটিশের শিরোনাম</label>
-              <input type="text" id="notice-title" required placeholder="যেমন: বার্ষিক পরীক্ষার সময়সূচি"
-                     class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">বিস্তারিত বিবরণ</label>
-              <textarea id="notice-body" rows="3" required placeholder="নোটিশের বিস্তারিত লিখুন..."
-                        class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
-            </div>
-            <button type="submit"
-                    class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition">
+            <input type="text" id="notice-title" required placeholder="নোটিশের শিরোনাম"
+                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <textarea id="notice-body" rows="3" required placeholder="নোটিশের বিস্তারিত..."
+                      class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">
               নোটিশ প্রকাশ করুন
             </button>
           </form>
@@ -534,83 +412,59 @@
         </div>
       </div>
 
-      <!-- SUB-TAB 4: RESULTS & QR ID CARDS -->
-      <div id="subtab-results" class="admin-subtab hidden space-y-6">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-lg font-bold text-slate-800">শিক্ষার্থী রেজাল্ট ও ডিজিটাল QR আইডি কার্ড</h3>
-              <p class="text-xs text-slate-500">প্রতিটি শিক্ষার্থীর QR কোড স্ক্যান করে হাজিরা পরীক্ষা করা যাবে</p>
-            </div>
-          </div>
-          <div id="student-qr-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-        </div>
+      <!-- SUB-TAB 4: RESULTS & QR -->
+      <div id="subtab-results" class="admin-subtab hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <h3 class="text-lg font-bold text-slate-800">শিক্ষার্থী রেজাল্ট ও QR আইডি কার্ড</h3>
+        <div id="student-qr-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
       <!-- SUB-TAB 5: ADMISSION -->
       <div id="subtab-admission" class="admin-subtab hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-          <h3 class="text-lg font-bold text-slate-800">নতুন ভর্তি আবেদন ফর্ম</h3>
+          <h3 class="text-lg font-bold text-slate-800">নতুন শিক্ষার্থী যুক্ত করুন</h3>
           <form onsubmit="submitAdmission(event)" class="space-y-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">শিক্ষার্থীর নাম</label>
-              <input type="text" id="adm-name" required placeholder="শিক্ষার্থীর পূর্ণ নাম"
-                     class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-            </div>
+            <input type="text" id="adm-name" required placeholder="শিক্ষার্থীর নাম"
+                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
             <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">শ্রেণি</label>
-                <select id="adm-class" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
-                  <option value="প্লে">প্লে</option>
-                  <option value="নার্সারি">নার্সারি</option>
-                  <option value="১ম শ্রেণি">১ম শ্রেণি</option>
-                  <option value="২য় শ্রেণি">২য় শ্রেণি</option>
-                  <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
-                  <option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
-                  <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">অভিভাবকের মোবাইল</label>
-                <input type="tel" id="adm-phone" required placeholder="017XXXXXXXX"
-                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">অভিভাবকের নাম</label>
-              <input type="text" id="adm-guardian" required placeholder="পিতা বা মাতার নাম"
+              <select id="adm-class" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                <option value="প্লে">প্লে</option>
+                <option value="নার্সারি">নার্সারি</option>
+                <option value="১ম শ্রেণি">১ম শ্রেণি</option>
+                <option value="২য় শ্রেণি">২য় শ্রেণি</option>
+                <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
+                <option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
+                <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
+              </select>
+              <input type="tel" id="adm-phone" required placeholder="017XXXXXXXX"
                      class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
             </div>
-            <button type="submit"
-                    class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm transition">
-              ভর্তি আবেদন জমা দিন
+            <input type="text" id="adm-guardian" required placeholder="অভিভাবকের নাম"
+                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm">
+              শিক্ষার্থী যুক্ত করুন
             </button>
           </form>
         </div>
         <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-          <h3 class="text-lg font-bold text-slate-800">প্রাপ্ত ভর্তি আবেদন তালিকা</h3>
+          <h3 class="text-lg font-bold text-slate-800">ভর্তি তালিকা</h3>
           <div id="admission-list" class="space-y-2.5"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 3: BANNER / SYSTEM DEMO ==================== -->
-    <section id="view-demo" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-        <h2 class="text-xl font-bold text-slate-800">ব্যানার ও সিস্টেম ওভারভিউ</h2>
-        <p class="text-sm text-slate-600">
-          প্যানাসিয়া এডুকেয়ার হোম স্কুলের ডিজিটাল সিস্টেমে মূল লিংকেই অভিভাবক পোর্টাল এবং আলাদা বাটনে QR হাজিরা মেশিন ও অ্যাডমিন প্যানেল রয়েছে।
-        </p>
-        <div class="flex flex-wrap gap-3">
-          <button onclick="switchMainMode('guardian')"
-                  class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm transition">
-            অভিভাবক পোর্টালে যান
-          </button>
-          <button onclick="switchMainMode('admin'); openAdminTab('attendance');"
-                  class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition">
-            হাজিরা সিমুলেটরে যান
-          </button>
-        </div>
+    <!-- ==================== DEMO VIEW ==================== -->
+    <section id="view-demo" class="hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold text-slate-800">সিস্টেম ডেমো</h2>
+      <p class="text-sm text-slate-600">
+        মূল লিংকে অভিভাবক পোর্টাল এবং বাটনে চাপলে হাজিরা মেশিন ও অ্যাডমিন প্যানেল সক্রিয় হয়।
+      </p>
+      <div class="flex gap-3">
+        <button type="button" onclick="switchMainMode('guardian')" class="px-4 py-2 rounded-xl bg-blue-700 text-white text-sm font-bold">
+          অভিভাবক পোর্টাল
+        </button>
+        <button type="button" onclick="switchMainMode('admin')" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold">
+          অ্যাডমিন প্যানেল
+        </button>
       </div>
     </section>
 
@@ -621,155 +475,45 @@
     প্যানাসিয়া এডুকেয়ার হোম স্কুল • শিমুলবাড়ী, জলঢাকা, নীলফামারী • প্রধান শিক্ষক: মো: আমজাদ হোসেন • 01780840847
   </footer>
 
-  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <!-- ==================== SCRIPT ==================== -->
   <script>
-    const PUNCH_COOLDOWN_MS = 10000; // একই শিক্ষার্থীতে ১০ সেকেন্ড ডুপ্লিকেট লক
-    const MAX_SMS_CARDS = 2;         // একসাথে সর্বোচ্চ ২টি SMS কার্ড দেখাবে
+    const PUNCH_COOLDOWN_MS = 10000;
+    const MAX_SMS_CARDS = 2;
     const lastPunchTimeMap = new Map();
 
     let html5QrScanner = null;
     let isCameraRunning = false;
 
     const initialStudents = [
-      {
-        id: 'PEHS-101',
-        roll: '101',
-        name: 'মো: রাহিম ইসলাম',
-        className: '৩য় শ্রেণি',
-        guardianName: 'মো: করিমুল ইসলাম',
-        phone: '01712-456781',
-        monthlyFee: 600,
-        due: 1200,
-        gpa: '5.00',
-        attendanceByDate: {}
-      },
-      {
-        id: 'PEHS-102',
-        roll: '102',
-        name: 'মোছা: মিম আক্তার',
-        className: '৩য় শ্রেণি',
-        guardianName: 'মো: রফিকুল ইসলাম',
-        phone: '01712-456782',
-        monthlyFee: 600,
-        due: 600,
-        gpa: '4.85',
-        attendanceByDate: {}
-      },
-      {
-        id: 'PEHS-103',
-        roll: '103',
-        name: 'মো: তানভীর আহমেদ',
-        className: '৪র্থ শ্রেণি',
-        guardianName: 'মো: শফিকুল ইসলাম',
-        phone: '01712-456783',
-        monthlyFee: 700,
-        due: 1400,
-        gpa: '4.70',
-        attendanceByDate: {}
-      },
-      {
-        id: 'PEHS-104',
-        roll: '104',
-        name: 'মোছা: নুসরাত জাহান',
-        className: '৪র্থ শ্রেণি',
-        guardianName: 'মো: আনোয়ার হোসেন',
-        phone: '01712-456784',
-        monthlyFee: 700,
-        due: 0,
-        gpa: '5.00',
-        attendanceByDate: {}
-      },
-      {
-        id: 'PEHS-105',
-        roll: '105',
-        name: 'মো: সাকিব হাসান',
-        className: '৫ম শ্রেণি',
-        guardianName: 'মো: জাহিদুল ইসলাম',
-        phone: '01712-456785',
-        monthlyFee: 800,
-        due: 1600,
-        gpa: '4.60',
-        attendanceByDate: {}
-      },
-      {
-        id: 'PEHS-106',
-        roll: '106',
-        name: 'মোছা: ফাতেমা খাতুন',
-        className: '৫ম শ্রেণি',
-        guardianName: 'মো: মিজানুর রহমান',
-        phone: '01712-456786',
-        monthlyFee: 800,
-        due: 1100,
-        gpa: '4.92',
-        attendanceByDate: {}
-      }
+      { id: 'PEHS-101', roll: '101', name: 'মো: রাহিম ইসলাম', className: '৩য় শ্রেণি', guardianName: 'মো: করিমুল ইসলাম', phone: '01712-456781', monthlyFee: 600, due: 1200, gpa: '5.00', attendanceByDate: {} },
+      { id: 'PEHS-102', roll: '102', name: 'মোছা: মিম আক্তার', className: '৩য় শ্রেণি', guardianName: 'মো: রফিকুল ইসলাম', phone: '01712-456782', monthlyFee: 600, due: 600, gpa: '4.85', attendanceByDate: {} },
+      { id: 'PEHS-103', roll: '103', name: 'মো: তানভীর আহমেদ', className: '৪র্থ শ্রেণি', guardianName: 'মো: শফিকুল ইসলাম', phone: '01712-456783', monthlyFee: 700, due: 1400, gpa: '4.70', attendanceByDate: {} },
+      { id: 'PEHS-104', roll: '104', name: 'মোছা: নুসরাত জাহান', className: '৪র্থ শ্রেণি', guardianName: 'মো: আনোয়ার হোসেন', phone: '01712-456784', monthlyFee: 700, due: 0, gpa: '5.00', attendanceByDate: {} },
+      { id: 'PEHS-105', roll: '105', name: 'মো: সাকিব হাসান', className: '৫ম শ্রেণি', guardianName: 'মো: জাহিদুল ইসলাম', phone: '01712-456785', monthlyFee: 800, due: 1600, gpa: '4.60', attendanceByDate: {} },
+      { id: 'PEHS-106', roll: '106', name: 'মোছা: ফাতেমা খাতুন', className: '৫ম শ্রেণি', guardianName: 'মো: মিজানুর রহমান', phone: '01712-456786', monthlyFee: 800, due: 1100, gpa: '4.92', attendanceByDate: {} }
     ];
 
     const appState = {
       students: JSON.parse(JSON.stringify(initialStudents)),
       feeTransactions: [
-        {
-          id: 'TXN-1',
-          studentName: 'মোছা: নুসরাত জাহান',
-          rollOrId: '104 / PEHS-104',
-          className: '৪র্থ শ্রেণি',
-          method: 'বিকাশ (bKash)',
-          trxId: 'BKS84920174',
-          amount: 700,
-          time: 'আজ সকাল ০৯:১৫ AM'
-        }
+        { id: 'TXN-1', studentName: 'মোছা: নুসরাত জাহান', rollOrId: '104', className: '৪র্থ শ্রেণি', method: 'বিকাশ (bKash)', trxId: 'BKS84920174', amount: 700, time: 'আজ সকাল ০৯:১৫ AM' }
       ],
       notices: [
-        {
-          id: 1,
-          title: 'QR হাজিরা কার্ড ব্যবহার নির্দেশিকা',
-          body: 'সকল শিক্ষার্থীকে নিয়মিত নিজ নিজ QR আইডি কার্ড সাথে আনতে হবে। প্রবেশ ও ছুটির সময় কার্ড স্ক্যান করতে হবে।',
-          date: 'আজ'
-        },
-        {
-          id: 2,
-          title: 'অভিভাবক সমাবেশ নোটিশ',
-          body: 'আগামী শনিবার সকাল ১০টায় শিমুলবাড়ী স্কুল প্রাঙ্গণে অভিভাবক মতবিনিময় সভা অনুষ্ঠিত হবে।',
-          date: 'গতকাল'
-        }
+        { id: 1, title: 'QR হাজিরা কার্ড ব্যবহার নির্দেশিকা', body: 'সকল শিক্ষার্থীকে নিয়মিত নিজ নিজ QR আইডি কার্ড সাথে আনতে হবে।', date: 'আজ' },
+        { id: 2, title: 'অভিভাবক সমাবেশ নোটিশ', body: 'আগামী শনিবার সকাল ১০টায় স্কুল প্রাঙ্গণে অভিভাবক সভা অনুষ্ঠিত হবে।', date: 'গতকাল' }
       ],
       admissions: [
-        {
-          id: 'ADM-01',
-          name: 'মো: আরিফুর রহমান',
-          className: '২য় শ্রেণি',
-          guardianName: 'মো: সাইফুল ইসলাম',
-          phone: '01819-223344',
-          status: 'অপেক্ষমাণ'
-        }
+        { id: 'ADM-1', name: 'মো: আরিফুর রহমান', className: '২য় শ্রেণি', guardianName: 'মো: সাইফুল ইসলাম', phone: '01819-223344', status: 'অপেক্ষমাণ' }
       ]
     };
 
-    function seedInitialTodayDemoAttendance() {
-      const today = getTodayKey();
-      ['PEHS-101', 'PEHS-102', 'PEHS-103', 'PEHS-104'].forEach((id, idx) => {
-        const st = appState.students.find((s) => s.id === id);
-        if (st) {
-          st.attendanceByDate[today] = {
-            status: 'in',
-            inTime: `সকাল ০৮:${45 + idx * 3} AM`,
-            outTime: null
-          };
-        }
-      });
-    }
-
     function getTodayKey() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function formatNowTime() {
-      return new Date().toLocaleTimeString('bn-BD', {
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: true
-      });
+      return new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit', hour12: true });
     }
 
     function toBanglaDigits(num) {
@@ -780,89 +524,45 @@
     function parseFlexibleNumber(val) {
       const map = { '০': '0', '১': '1', '২': '2', '৩': '3', '৪': '4', '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9' };
       const normalized = String(val || '').replace(/[০-৯]/g, (ch) => map[ch] || ch).trim();
-      const num = Number(normalized);
-      return Number.isFinite(num) ? num : NaN;
+      const n = Number(normalized);
+      return Number.isFinite(n) ? n : NaN;
     }
 
     function formatMoneyBn(amount) {
       return '৳' + toBanglaDigits(Number(amount || 0).toLocaleString('en-US'));
     }
 
-    function getStudentTodayStatus(student) {
+    function seedInitialTodayDemoAttendance() {
       const today = getTodayKey();
-      const rec = student?.attendanceByDate?.[today];
-      if (!rec) return 'none';
-      return rec.status || 'none';
+      ['PEHS-101', 'PEHS-102', 'PEHS-103', 'PEHS-104'].forEach((id, idx) => {
+        const st = appState.students.find((s) => s.id === id);
+        if (st) {
+          st.attendanceByDate[today] = { status: 'in', inTime: `সকাল ০৮:${45 + idx * 3} AM`, outTime: null };
+        }
+      });
     }
 
-    function canProcessPunch(cleanKey) {
-      const now = Date.now();
-      const lastTime = lastPunchTimeMap.get(cleanKey) || 0;
-      if (now - lastTime < PUNCH_COOLDOWN_MS) {
-        const remainSec = Math.ceil((PUNCH_COOLDOWN_MS - (now - lastTime)) / 1000);
-        showSystemNotice(`অপেক্ষা করুন: ${cleanKey} কিছুক্ষণ আগেই স্ক্যান হয়েছে (${toBanglaDigits(remainSec)} সেকেন্ড বাকি)।`);
-        return false;
-      }
-      lastPunchTimeMap.set(cleanKey, now);
-      return true;
+    function getStudentTodayStatus(student) {
+      const rec = student?.attendanceByDate?.[getTodayKey()];
+      return rec?.status || 'none';
     }
 
     function findStudentByRollOrId(rawInput) {
       const map = { '০': '0', '১': '1', '২': '2', '৩': '3', '৪': '4', '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9' };
-      const query = String(rawInput || '')
-        .replace(/[০-৯]/g, (ch) => map[ch] || ch)
-        .trim()
-        .toUpperCase();
-      if (!query) return null;
+      const q = String(rawInput || '').replace(/[০-৯]/g, (ch) => map[ch] || ch).trim().toUpperCase();
+      if (!q) return null;
       return appState.students.find(
-        (s) =>
-          String(s.roll || '').trim().toUpperCase() === query ||
-          String(s.id || '').trim().toUpperCase() === query
+        (s) => String(s.roll).trim().toUpperCase() === q || String(s.id).trim().toUpperCase() === q
       ) || null;
     }
 
-    function processAttendancePunch(rawInput) {
-      const cleanRaw = String(rawInput || '').trim().toUpperCase();
-      if (!cleanRaw) {
-        showSystemNotice('অনুগ্রহ করে রোল নম্বর বা আইডি লিখুন।');
-        return;
-      }
-
-      const student = findStudentByRollOrId(cleanRaw);
-      if (!student) {
-        showSystemNotice(`"${cleanRaw}" রোল বা আইডি খুঁজে পাওয়া যায়নি।`);
-        return;
-      }
-
-      const lockKey = student.id;
-      if (!canProcessPunch(lockKey)) return;
-
-      const today = getTodayKey();
-      student.attendanceByDate = student.attendanceByDate || {};
-      const currentStatus = getStudentTodayStatus(student);
-      const timeStr = formatNowTime();
-
-      if (currentStatus === 'none') {
-        student.attendanceByDate[today] = {
-          status: 'in',
-          inTime: timeStr,
-          outTime: null
-        };
-        const smsText = `${student.name} (রোল: ${toBanglaDigits(student.roll)}) প্রবেশ করেছে আজ ${timeStr} মিনিটে প্যানাসিয়া এডুকেয়ার হোম স্কুলে।`;
-        pushLimitedSmsNotification(student, smsText);
-        showSystemNotice(`${student.name}-এর উপস্থিতি (প্রবেশ) রেকর্ড হয়েছে।`);
-      } else if (currentStatus === 'in') {
-        student.attendanceByDate[today].status = 'out';
-        student.attendanceByDate[today].outTime = timeStr;
-        const smsText = `${student.name} (রোল: ${toBanglaDigits(student.roll)}) ছুটি গেছে আজ ${timeStr} মিনিটে প্যানাসিয়া এডুকেয়ার হোম স্কুল থেকে।`;
-        pushLimitedSmsNotification(student, smsText);
-        showSystemNotice(`${student.name}-এর ছুটি রেকর্ড হয়েছে।`);
-      } else {
-        showSystemNotice(`${student.name}-এর আজকের প্রবেশ ও ছুটি উভয়ই ইতিমধ্যে রেকর্ড হয়েছে।`);
-        return;
-      }
-
-      renderAll();
+    function showSystemNotice(text) {
+      const bar = document.getElementById('system-status-bar');
+      if (!bar) return;
+      bar.textContent = text;
+      bar.classList.remove('hidden');
+      clearTimeout(bar._t);
+      bar._t = setTimeout(() => bar.classList.add('hidden'), 3500);
     }
 
     function pushLimitedSmsNotification(student, messageText) {
@@ -870,8 +570,7 @@
       if (!container) return;
 
       const card = document.createElement('div');
-      card.className =
-        'bg-white border border-emerald-200 shadow-xl rounded-xl p-3 mb-2 text-xs w-72 sm:w-80 transition-all duration-300';
+      card.className = 'bg-white border border-emerald-200 shadow-xl rounded-xl p-3 mb-2 text-xs w-72 sm:w-80';
       card.innerHTML = `
         <div class="flex items-center justify-between gap-2 mb-1">
           <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold text-[10px]">SMS</span>
@@ -882,84 +581,96 @@
       `;
 
       container.prepend(card);
-
       while (container.children.length > MAX_SMS_CARDS) {
         container.removeChild(container.lastElementChild);
       }
-
       setTimeout(() => {
-        if (card && card.parentNode) {
-          card.remove();
-        }
+        if (card.parentNode) card.remove();
       }, 6000);
     }
 
-    function showSystemNotice(text) {
-      const bar = document.getElementById('system-status-bar');
-      if (!bar) return;
-      bar.textContent = text;
-      bar.classList.remove('hidden');
-      clearTimeout(bar._timer);
-      bar._timer = setTimeout(() => {
-        bar.classList.add('hidden');
-      }, 3500);
+    function processAttendancePunch(rawInput) {
+      const student = findStudentByRollOrId(rawInput);
+      if (!student) {
+        showSystemNotice(`"${rawInput}" রোল বা আইডি পাওয়া যায়নি।`);
+        return;
+      }
+
+      const now = Date.now();
+      const last = lastPunchTimeMap.get(student.id) || 0;
+      if (now - last < PUNCH_COOLDOWN_MS) {
+        const sec = Math.ceil((PUNCH_COOLDOWN_MS - (now - last)) / 1000);
+        showSystemNotice(`অপেক্ষা করুন: ${student.name} কিছুক্ষণ আগেই স্ক্যান হয়েছে (${toBanglaDigits(sec)}s)।`);
+        return;
+      }
+      lastPunchTimeMap.set(student.id, now);
+
+      const today = getTodayKey();
+      student.attendanceByDate = student.attendanceByDate || {};
+      const status = getStudentTodayStatus(student);
+      const timeStr = formatNowTime();
+
+      if (status === 'none') {
+        student.attendanceByDate[today] = { status: 'in', inTime: timeStr, outTime: null };
+        pushLimitedSmsNotification(student, `${student.name} (রোল: ${toBanglaDigits(student.roll)}) প্রবেশ করেছে আজ ${timeStr} মিনিটে।`);
+        showSystemNotice(`${student.name}-এর প্রবেশ রেকর্ড হয়েছে।`);
+      } else if (status === 'in') {
+        student.attendanceByDate[today].status = 'out';
+        student.attendanceByDate[today].outTime = timeStr;
+        pushLimitedSmsNotification(student, `${student.name} (রোল: ${toBanglaDigits(student.roll)}) ছুটি গেছে আজ ${timeStr} মিনিটে।`);
+        showSystemNotice(`${student.name}-এর ছুটি রেকর্ড হয়েছে।`);
+      } else {
+        showSystemNotice(`${student.name}-এর আজকের প্রবেশ ও ছুটি উভয়ই রেকর্ড হয়েছে।`);
+        return;
+      }
+
+      renderAll();
     }
 
-    function handleManualPunch(event) {
-      event.preventDefault();
-      const input = document.getElementById('manual-punch-input');
-      if (!input) return;
-      const val = input.value;
-      processAttendancePunch(val);
-      input.value = '';
+    function handleManualPunch(e) {
+      e.preventDefault();
+      const inp = document.getElementById('manual-punch-input');
+      if (!inp) return;
+      processAttendancePunch(inp.value);
+      inp.value = '';
     }
 
-    function quickPunch(rollOrId) {
-      processAttendancePunch(rollOrId);
+    function quickPunch(roll) {
+      processAttendancePunch(roll);
     }
 
     function resetTodayAttendanceDemo() {
       const today = getTodayKey();
       appState.students.forEach((s) => {
-        if (s.attendanceByDate && s.attendanceByDate[today]) {
-          delete s.attendanceByDate[today];
-        }
+        if (s.attendanceByDate?.[today]) delete s.attendanceByDate[today];
       });
       lastPunchTimeMap.clear();
       seedInitialTodayDemoAttendance();
       renderAll();
-      showSystemNotice('আজকের হাজিরা ডেমো পূর্বাবস্থায় রিসেট করা হয়েছে।');
+      showSystemNotice('আজকের হাজিরা ডেমো রিসেট হয়েছে।');
     }
 
     async function startQrCamera() {
       const readerEl = document.getElementById('qr-reader');
-      if (!readerEl) return;
-
-      if (typeof Html5Qrcode === 'undefined') {
-        showSystemNotice('QR স্ক্যানার লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।');
+      if (!readerEl || typeof Html5Qrcode === 'undefined') {
+        showSystemNotice('QR স্ক্যানার লোড হয়নি।');
         return;
       }
-
-      if (isCameraRunning) {
-        showSystemNotice('ক্যামেরা ইতিমধ্যেই চালু আছে।');
-        return;
-      }
+      if (isCameraRunning) return;
 
       try {
         html5QrScanner = new Html5Qrcode('qr-reader');
         await html5QrScanner.start(
           { facingMode: 'environment' },
           { fps: 6, qrbox: { width: 200, height: 200 } },
-          (decodedText) => {
-            processAttendancePunch(decodedText);
-          },
+          (decodedText) => processAttendancePunch(decodedText),
           () => {}
         );
         isCameraRunning = true;
-        showSystemNotice('ক্যামেরা চালু হয়েছে। QR কোডের সামনে ধরুন।');
+        showSystemNotice('ক্যামেরা চালু হয়েছে।');
       } catch (err) {
         isCameraRunning = false;
-        showSystemNotice('ক্যামেরা চালু করা যায়নি। HTTPS লিংক ও ব্রাউজারের ক্যামেরা অনুমতি চেক করুন।');
+        showSystemNotice('ক্যামেরা চালু করা যায়নি। ক্যামেরা অনুমতি চেক করুন।');
       }
     }
 
@@ -971,4 +682,352 @@
         } catch (e) {}
       }
       isCameraRunning = false;
-      
+      const readerEl = document.getElementById('qr-reader');
+      if (readerEl) readerEl.innerHTML = 'ক্যামেরা বন্ধ';
+    }
+
+    function switchMainMode(mode) {
+      const vGuardian = document.getElementById('view-guardian');
+      const vAdmin = document.getElementById('view-admin');
+      const vDemo = document.getElementById('view-demo');
+
+      if (vGuardian) vGuardian.classList.toggle('hidden', mode !== 'guardian');
+      if (vAdmin) vAdmin.classList.toggle('hidden', mode !== 'admin');
+      if (vDemo) vDemo.classList.toggle('hidden', mode !== 'demo');
+
+      const badge = document.getElementById('top-view-badge');
+      if (badge) {
+        badge.textContent =
+          mode === 'admin' ? 'অ্যাডমিন / হাজিরা প্যানেল' :
+          mode === 'demo' ? 'ব্যানার / ডেমো' :
+          'অভিভাবক পোর্টাল';
+      }
+    }
+
+    function openAdminTab(tabName) {
+      document.querySelectorAll('.admin-subtab').forEach((el) => {
+        el.classList.toggle('hidden', el.id !== `subtab-${tabName}`);
+      });
+
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        const active = btn.id === `tab-${tabName}`;
+        btn.className = active
+          ? 'admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800'
+          : 'admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100';
+      });
+
+      if (tabName === 'results') renderStudentQrCards();
+      if (tabName === 'fees') renderStudentDatalist();
+    }
+
+    function handleGuardianLookup(e) {
+      e.preventDefault();
+      const inp = document.getElementById('guardian-lookup-input');
+      const resBox = document.getElementById('guardian-student-result');
+      if (!inp || !resBox) return;
+
+      const st = findStudentByRollOrId(inp.value);
+      if (!st) {
+        resBox.innerHTML = `<div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-700 font-medium">"${inp.value}" পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      const rec = st.attendanceByDate?.[getTodayKey()];
+      const status = rec?.status || 'none';
+      const attText =
+        status === 'in' ? `প্রবেশ করেছে (${rec.inTime || ''})` :
+        status === 'out' ? `প্রবেশ: ${rec.inTime || '-'} • ছুটি: ${rec.outTime || ''}` :
+        'আজ এখনো প্রবেশ করেনি';
+
+      resBox.innerHTML = `
+        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div><span class="text-slate-500 text-xs">শিক্ষার্থী</span><p class="font-bold text-slate-900">${st.name}</p><p class="text-xs text-slate-600">${st.className} • রোল: ${toBanglaDigits(st.roll)}</p></div>
+          <div><span class="text-slate-500 text-xs">আজকের হাজিরা</span><p class="font-bold text-emerald-800">${attText}</p></div>
+          <div><span class="text-slate-500 text-xs">বকেয়া</span><p class="font-bold ${st.due > 0 ? 'text-rose-600' : 'text-emerald-700'}">${formatMoneyBn(st.due)}</p></div>
+          <div><span class="text-slate-500 text-xs">GPA</span><p class="font-bold text-blue-800">${toBanglaDigits(st.gpa)}</p></div>
+        </div>
+      `;
+    }
+
+    function autofillStudentByName(nameVal) {
+      const found = appState.students.find((s) => s.name === String(nameVal || '').trim());
+      if (found) {
+        document.getElementById('fee-roll-id').value = found.roll;
+        document.getElementById('fee-class').value = found.className;
+      }
+    }
+
+    function autofillStudentByRollOrId(val) {
+      const found = findStudentByRollOrId(val);
+      if (found) {
+        document.getElementById('fee-student-name').value = found.name;
+        document.getElementById('fee-class').value = found.className;
+      }
+    }
+
+    function loadStudentIntoFeeForm(studentId) {
+      const st = appState.students.find((s) => s.id === studentId);
+      if (!st) return;
+      document.getElementById('fee-student-name').value = st.name;
+      document.getElementById('fee-roll-id').value = st.roll;
+      document.getElementById('fee-class').value = st.className;
+      document.getElementById('fee-amount').value = st.due > 0 ? Math.min(st.due, st.monthlyFee) : st.monthlyFee;
+      showSystemNotice(`${st.name}-এর তথ্য ফর্মে নেওয়া হয়েছে।`);
+    }
+
+    function submitDedicatedFeePayment(e) {
+      e.preventDefault();
+      const studentName = document.getElementById('fee-student-name').value.trim();
+      const rollOrIdRaw = document.getElementById('fee-roll-id').value.trim();
+      const className = document.getElementById('fee-class').value.trim();
+      const method = document.getElementById('fee-payment-method').value;
+      const amount = parseFlexibleNumber(document.getElementById('fee-amount').value);
+      const trxInput = document.getElementById('fee-trx-id').value.trim();
+
+      if (!studentName || !rollOrIdRaw || !className || !Number.isFinite(amount) || amount <= 0) {
+        showSystemNotice('সব প্রয়োজনীয় তথ্য সঠিকভাবে দিন।');
+        return;
+      }
+
+      const matched = findStudentByRollOrId(rollOrIdRaw) || appState.students.find((s) => s.name === studentName);
+      if (matched) {
+        matched.className = className;
+        matched.due = Math.max(0, Number(matched.due || 0) - amount);
+      }
+
+      const trxId = trxInput || (method.includes('নগদ') ? `CASH-${Math.floor(100000 + Math.random() * 900000)}` : `TRX-${Math.floor(10000000 + Math.random() * 90000000)}`);
+
+      appState.feeTransactions.unshift({
+        id: `TXN-${Date.now()}`,
+        studentName,
+        rollOrId: matched ? `${matched.roll} (${matched.id})` : rollOrIdRaw,
+        className,
+        method,
+        trxId,
+        amount,
+        time: formatNowTime()
+      });
+
+      e.target.reset();
+      renderAll();
+      showSystemNotice(`${studentName}-এর ${formatMoneyBn(amount)} জমা হয়েছে (TrxID: ${trxId})।`);
+    }
+
+    function addNotice(e) {
+      e.preventDefault();
+      const title = document.getElementById('notice-title').value.trim();
+      const body = document.getElementById('notice-body').value.trim();
+      if (!title || !body) return;
+      appState.notices.unshift({ id: Date.now(), title, body, date: 'এইমাত্র' });
+      e.target.reset();
+      renderNotices();
+      showSystemNotice('নোটিশ প্রকাশিত হয়েছে।');
+    }
+
+    function submitAdmission(e) {
+      e.preventDefault();
+      const name = document.getElementById('adm-name').value.trim();
+      const className = document.getElementById('adm-class').value;
+      const phone = document.getElementById('adm-phone').value.trim();
+      const guardianName = document.getElementById('adm-guardian').value.trim();
+      if (!name || !phone || !guardianName) return;
+
+      const nextRoll = String(100 + appState.students.length + 1);
+      appState.students.push({
+        id: `PEHS-${nextRoll}`,
+        roll: nextRoll,
+        name,
+        className,
+        guardianName,
+        phone,
+        monthlyFee: 600,
+        due: 600,
+        gpa: 'নতুন',
+        attendanceByDate: {}
+      });
+      appState.admissions.unshift({ id: `ADM-${appState.admissions.length + 1}`, name, className, guardianName, phone, status: 'যুক্ত হয়েছে' });
+      e.target.reset();
+      renderAll();
+      showSystemNotice(`${name} যুক্ত হয়েছে (রোল: ${toBanglaDigits(nextRoll)})।`);
+    }
+
+    function renderStats() {
+      const total = appState.students.length;
+      const present = appState.students.filter((s) => ['in', 'out'].includes(getStudentTodayStatus(s))).length;
+      const absent = Math.max(0, total - present);
+      const due = appState.students.reduce((sum, s) => sum + Number(s.due || 0), 0);
+
+      document.getElementById('stat-total-students').textContent = `${toBanglaDigits(total)} জন`;
+      document.getElementById('stat-present-today').textContent = `${toBanglaDigits(present)} জন`;
+      document.getElementById('stat-absent-today').textContent = `${toBanglaDigits(absent)} জন`;
+      document.getElementById('stat-total-due').textContent = formatMoneyBn(due);
+      document.getElementById('admission-badge').textContent = toBanglaDigits(appState.admissions.length);
+    }
+
+    function renderAttendanceLog() {
+      const list = document.getElementById('attendance-log-list');
+      const today = getTodayKey();
+      list.innerHTML = '';
+
+      appState.students.forEach((s) => {
+        const rec = s.attendanceByDate?.[today];
+        const status = rec?.status || 'none';
+        const badge =
+          status === 'in' ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">প্রবেশ করেছে</span>` :
+          status === 'out' ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">ছুটি গেছে</span>` :
+          `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">অনুপস্থিত</span>`;
+
+        const timeTxt =
+          status === 'in' ? `প্রবেশ: ${rec.inTime || ''}` :
+          status === 'out' ? `প্রবেশ: ${rec.inTime || '-'} • ছুটি: ${rec.outTime || ''}` :
+          'আজ কোনো পাঞ্চ হয়নি';
+
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-100 bg-slate-50';
+        row.innerHTML = `
+          <div>
+            <p class="text-sm font-bold text-slate-800">${s.name} <span class="text-xs font-normal text-slate-500">(রোল: ${toBanglaDigits(s.roll)})</span></p>
+            <p class="text-[11px] text-slate-500">${s.className} • ${timeTxt}</p>
+          </div>
+          ${badge}
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function renderStudentDatalist() {
+      const dl = document.getElementById('student-name-datalist');
+      if (!dl) return;
+      dl.innerHTML = '';
+      appState.students.forEach((s) => {
+        const opt = document.createElement('option');
+        opt.value = s.name;
+        dl.appendChild(opt);
+      });
+    }
+
+    function renderFeesTable() {
+      const tbody = document.getElementById('fees-table-body');
+      tbody.innerHTML = '';
+      appState.students.forEach((s) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 font-semibold">${toBanglaDigits(s.roll)}</td>
+          <td class="py-2.5 px-3 font-medium">${s.name}</td>
+          <td class="py-2.5 px-3 text-slate-600">${s.className}</td>
+          <td class="py-2.5 px-3 font-bold ${s.due > 0 ? 'text-rose-600' : 'text-emerald-700'}">${formatMoneyBn(s.due)}</td>
+          <td class="py-2.5 px-3 text-right">
+            <button type="button" onclick="loadStudentIntoFeeForm('${s.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-800">
+              ফর্মে নিন
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderFeeTransactions() {
+      const box = document.getElementById('fee-transactions-list');
+      box.innerHTML = '';
+      appState.feeTransactions.forEach((t) => {
+        const div = document.createElement('div');
+        div.className = 'p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2 text-xs';
+        div.innerHTML = `
+          <div>
+            <p class="font-bold text-slate-800 text-sm">${t.studentName} <span class="text-xs font-normal text-slate-500">(${t.className} • ${t.rollOrId})</span></p>
+            <p class="text-slate-600">${t.method} • TrxID: <span class="font-mono font-bold text-emerald-700">${t.trxId}</span></p>
+            <p class="text-[11px] text-slate-400">${t.time}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-sm">${formatMoneyBn(t.amount)}</span>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function renderNotices() {
+      [document.getElementById('notice-list'), document.getElementById('guardian-notice-list')].filter(Boolean).forEach((el) => {
+        el.innerHTML = '';
+        appState.notices.forEach((n) => {
+          const div = document.createElement('div');
+          div.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1';
+          div.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-bold text-sm text-slate-800">${n.title}</h4>
+              <span class="text-[11px] text-slate-400">${n.date}</span>
+            </div>
+            <p class="text-xs text-slate-600">${n.body}</p>
+          `;
+          el.appendChild(div);
+        });
+      });
+    }
+
+    function renderAdmissions() {
+      const el = document.getElementById('admission-list');
+      el.innerHTML = '';
+      appState.admissions.forEach((a) => {
+        const div = document.createElement('div');
+        div.className = 'p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2';
+        div.innerHTML = `
+          <div>
+            <p class="text-sm font-bold text-slate-800">${a.name} <span class="text-xs font-normal text-slate-500">(${a.className})</span></p>
+            <p class="text-xs text-slate-500">${a.guardianName} • ${a.phone}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">${a.status}</span>
+        `;
+        el.appendChild(div);
+      });
+    }
+
+    function renderStudentQrCards() {
+      const grid = document.getElementById('student-qr-grid');
+      grid.innerHTML = '';
+      appState.students.forEach((s) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3';
+
+        const info = document.createElement('div');
+        info.className = 'space-y-1';
+        info.innerHTML = `
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">${s.id}</span>
+          <h4 class="text-sm font-bold text-slate-800">${s.name}</h4>
+          <p class="text-xs text-slate-500">রোল: ${toBanglaDigits(s.roll)} • ${s.className}</p>
+          <p class="text-xs font-semibold text-blue-700">GPA: ${toBanglaDigits(s.gpa)}</p>
+          <button type="button" onclick="openAdminTab('attendance'); processAttendancePunch('${s.roll}');"
+                  class="mt-1 px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-[11px] font-bold">
+            টেস্ট পাঞ্চ (${toBanglaDigits(s.roll)})
+          </button>
+        `;
+
+        const qrBox = document.createElement('div');
+        qrBox.className = 'p-2 bg-white rounded-lg border border-slate-200 shrink-0';
+        if (typeof QRCode !== 'undefined') {
+          new QRCode(qrBox, { text: s.roll, width: 72, height: 72 });
+        } else {
+          qrBox.textContent = s.roll;
+        }
+
+        card.appendChild(info);
+        card.appendChild(qrBox);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      renderStats();
+      renderAttendanceLog();
+      renderStudentDatalist();
+      renderFeesTable();
+      renderFeeTransactions();
+      renderNotices();
+      renderAdmissions();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      seedInitialTodayDemoAttendance();
+      renderAll();
+      switchMainMode('guardian');
+    });
+  </script>
+</body>
+</html>
