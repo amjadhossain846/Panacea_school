@@ -7,6 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -91,7 +92,7 @@
       <div class="flex items-center justify-between">
         <div>
           <h2 class="text-lg font-bold text-slate-900">অ্যাডমিন লগইন ও হাজিরা মেশিন</h2>
-          <p class="text-xs text-slate-500">স্কুল থেকে হাজিরা স্ক্যান/পাঞ্চ ও নোটিশ প্রকাশ করতে লগইন করুন</p>
+          <p class="text-xs text-slate-500">স্কুল থেকে হাজিরা স্ক্যান/পাঞ্চ করতে লগইন করুন</p>
         </div>
         <button type="button" onclick="closeAdminLoginModal()"
                 class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">
@@ -252,7 +253,7 @@
       <!-- 5 Main Tabs -->
       <div class="bg-white p-2 rounded-xl border border-slate-200 shadow-sm flex flex-wrap gap-2 no-print">
         <button type="button" id="ptab-attendance" onclick="openPortalTab('attendance')"
-                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800">
+                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100">
           আজকের হাজিরা সিরিয়াল
         </button>
         <button type="button" id="ptab-fees" onclick="openPortalTab('fees')"
@@ -260,7 +261,7 @@
           বেতন ও বকেয়া
         </button>
         <button type="button" id="ptab-notices" onclick="openPortalTab('notices')"
-                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100">
+                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800">
           নোটিশ বোর্ড
         </button>
         <button type="button" id="ptab-results" onclick="openPortalTab('results')"
@@ -294,7 +295,7 @@
       </div>
 
       <!-- TAB 1: TODAY'S ATTENDANCE SERIAL LIST -->
-      <div id="ptab-view-attendance" class="portal-subtab bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+      <div id="ptab-view-attendance" class="portal-subtab hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-lg font-bold text-slate-800">আজ যারা হাজিরা দিয়েছে (সিরিয়াল তালিকা)</h3>
@@ -322,7 +323,7 @@
         </div>
       </div>
 
-      <!-- TAB 2: FEES & DUES (NO ACTION COLUMN) -->
+      <!-- TAB 2: FEES & DUES -->
       <div id="ptab-view-fees" class="portal-subtab hidden space-y-6">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
           <div>
@@ -414,39 +415,55 @@
         </div>
       </div>
 
-      <!-- TAB 3: NOTICES (PUBLISH FORM ADMIN ONLY) -->
-      <div id="ptab-view-notices" class="portal-subtab hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-          <div id="notice-admin-locked" class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-2.5">
-            <h3 class="text-base font-bold text-slate-800">নোটিশ প্রকাশ (শুধু অ্যাডমিন)</h3>
-            <p class="text-xs text-slate-600">
-              নতুন নোটিশ প্রকাশ করার অংশটি অ্যাডমিন প্যানেলে সংরক্ষিত। নোটিশ প্রকাশ করতে অ্যাডমিন লগইন করুন।
-            </p>
-            <button type="button" onclick="openAdminLoginModal()"
-                    class="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
-              Admin Login করুন
-            </button>
+      <!-- TAB 3: NOTICES (DATE DESCRIPTION FILTER + PDF DOWNLOAD, NO ADMIN BOX) -->
+      <div id="ptab-view-notices" class="portal-subtab bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-800">প্রকাশিত নোটিশসমূহ (তারিখ ও বিবরণ)</h3>
+            <p class="text-xs text-slate-500">তারিখ অনুযায়ী নোটিশের বিবরণ দেখুন এবং PDF ফাইল ডাউনলোড করুন</p>
           </div>
-
-          <div id="notice-admin-publish-box" class="hidden space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-lg font-bold text-slate-800">নতুন নোটিশ প্রকাশ করুন</h3>
-              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold">অ্যাডমিন</span>
-            </div>
-            <form onsubmit="addNotice(event)" class="space-y-3">
-              <input type="text" id="notice-title" required placeholder="নোটিশের শিরোনাম"
-                     class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-              <textarea id="notice-body" rows="3" required placeholder="নোটিশের বিস্তারিত..."
-                        class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
-              <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">
-                নোটিশ প্রকাশ করুন
-              </button>
-            </form>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button type="button" onclick="downloadNoticesPdf()"
+                    class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+              নোটিশ PDF ডাউনলোড
+            </button>
           </div>
         </div>
 
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-          <h3 class="text-lg font-bold text-slate-800">প্রকাশিত নোটিশসমূহ</h3>
+        <!-- Date Description Filter Bar -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end no-print">
+          <div>
+            <label for="notice-from-date" class="block text-xs font-semibold text-slate-700 mb-1">শুরুর তারিখ</label>
+            <input type="date" id="notice-from-date" onchange="renderNotices()"
+                   class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+          </div>
+          <div>
+            <label for="notice-to-date" class="block text-xs font-semibold text-slate-700 mb-1">শেষ তারিখ</label>
+            <input type="date" id="notice-to-date" onchange="renderNotices()"
+                   class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+          </div>
+          <div>
+            <label for="notice-search-desc" class="block text-xs font-semibold text-slate-700 mb-1">বিবরণ / শিরোনাম খুঁজুন</label>
+            <input type="text" id="notice-search-desc" oninput="renderNotices()" placeholder="যেমন: QR বা সমাবেশ..."
+                   class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="resetNoticeFilters()"
+                    class="w-full px-3.5 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold">
+              সব তারিখ দেখুন
+            </button>
+          </div>
+        </div>
+
+        <!-- Printable / PDF Target Area -->
+        <div id="notice-pdf-area" class="space-y-4">
+          <div class="border-b border-slate-200 pb-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-base font-bold text-slate-900">প্যানাসিয়া এডুকেয়ার হোম স্কুল — নোটিশ বিবরণ</h4>
+              <p id="notice-date-range-summary" class="text-xs text-slate-500">সকল তারিখের নোটিশ</p>
+            </div>
+            <span class="text-xs text-slate-500">শিমুলবাড়ী, জলঢাকা, নীলফামারী</span>
+          </div>
           <div id="notice-list" class="space-y-3"></div>
         </div>
       </div>
@@ -539,8 +556,24 @@
         { id: 'TXN-1', studentName: 'মোছা: নুসরাত জাহান', rollOrId: '104 (PEHS-104)', className: '৪র্থ শ্রেণি', method: 'বিকাশ (bKash)', trxId: 'BKS84920174', amount: 700, time: 'আজ সকাল ০৯:১৫ AM' }
       ],
       notices: [
-        { id: 1, title: 'QR হাজিরা কার্ড ব্যবহার নির্দেশিকা', body: 'সকল শিক্ষার্থীকে নিয়মিত নিজ নিজ QR আইডি কার্ড সাথে আনতে হবে।', date: 'আজ' },
-        { id: 2, title: 'অভিভাবক সমাবেশ নোটিশ', body: 'আগামী শনিবার সকাল ১০টায় স্কুল প্রাঙ্গণে অভিভাবক সভা অনুষ্ঠিত হবে।', date: 'গতকাল' }
+        {
+          id: 1,
+          title: 'QR হাজিরা কার্ড ব্যবহার নির্দেশিকা',
+          date: '2026-12-02',
+          body: 'সকল শিক্ষার্থীকে নিয়মিত নিজ নিজ QR আইডি কার্ড সাথে আনতে হবে। সকাল ৮:৪৫-এর মধ্যে স্কুলে উপস্থিত থাকতে হবে।'
+        },
+        {
+          id: 2,
+          title: 'অভিভাবক সমাবেশ নোটিশ',
+          date: '2026-12-01',
+          body: 'আগামী শনিবার সকাল ১০টায় স্কুল প্রাঙ্গণে অভিভাবক সভা অনুষ্ঠিত হবে। সকল অভিভাবককে উপস্থিত থাকার জন্য অনুরোধ করা হলো।'
+        },
+        {
+          id: 3,
+          title: 'বার্ষিক পরীক্ষার সময়সূচি ও ফি পরিশোধ',
+          date: '2026-11-28',
+          body: 'আগামী সপ্তাহ থেকে শ্রেণিভিত্তিক মূল্যায়ন ও পরীক্ষা শুরু হবে। বকেয়া বেতন নির্ধারিত তারিখের মধ্যে পরিশোধ করতে হবে।'
+        }
       ],
       admissions: [
         { id: 'ADM-1', name: 'মো: আরিফুর রহমান', className: '২য় শ্রেণি', guardianName: 'মো: সাইফুল ইসলাম', phone: '01819-223344', status: 'অপেক্ষমাণ' }
@@ -559,6 +592,13 @@
     function toBanglaDigits(num) {
       const map = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
       return String(num).replace(/\d/g, (d) => map[Number(d)]);
+    }
+
+    function formatDateBn(isoDate) {
+      if (!isoDate) return '';
+      const parts = String(isoDate).split('-');
+      if (parts.length !== 3) return toBanglaDigits(isoDate);
+      return `${toBanglaDigits(parts[2])}-${toBanglaDigits(parts[1])}-${toBanglaDigits(parts[0])}`;
     }
 
     function parseFlexibleNumber(val) {
@@ -608,36 +648,23 @@
       bar._t = setTimeout(() => bar.classList.add('hidden'), 3500);
     }
 
-    function syncAdminRoleUI() {
+    function syncAdminModalUI() {
       const loginForm = document.getElementById('admin-login-form');
       const punchBox = document.getElementById('admin-punch-box');
-      const noticeLocked = document.getElementById('notice-admin-locked');
-      const noticePublishBox = document.getElementById('notice-admin-publish-box');
+      if (!loginForm || !punchBox) return;
 
-      if (loginForm && punchBox) {
-        if (isAdminLoggedIn) {
-          loginForm.classList.add('hidden');
-          punchBox.classList.remove('hidden');
-        } else {
-          stopQrCamera();
-          loginForm.classList.remove('hidden');
-          punchBox.classList.add('hidden');
-        }
-      }
-
-      if (noticeLocked && noticePublishBox) {
-        if (isAdminLoggedIn) {
-          noticeLocked.classList.add('hidden');
-          noticePublishBox.classList.remove('hidden');
-        } else {
-          noticeLocked.classList.remove('hidden');
-          noticePublishBox.classList.add('hidden');
-        }
+      if (isAdminLoggedIn) {
+        loginForm.classList.add('hidden');
+        punchBox.classList.remove('hidden');
+      } else {
+        stopQrCamera();
+        loginForm.classList.remove('hidden');
+        punchBox.classList.add('hidden');
       }
     }
 
     function openAdminLoginModal() {
-      syncAdminRoleUI();
+      syncAdminModalUI();
       document.getElementById('admin-login-modal').classList.remove('hidden');
       if (!isAdminLoggedIn) {
         document.getElementById('admin-username').focus();
@@ -659,8 +686,8 @@
         document.getElementById('btn-admin-login-top').classList.add('hidden');
         document.getElementById('btn-admin-logout-top').classList.remove('hidden');
         document.getElementById('admin-status-pill').classList.remove('hidden');
-        syncAdminRoleUI();
-        showSystemNotice('অ্যাডমিন লগইন সফল হয়েছে। হাজিরা পাঞ্চ ও নোটিশ প্রকাশ সক্রিয়।');
+        syncAdminModalUI();
+        showSystemNotice('অ্যাডমিন লগইন সফল হয়েছে। এখন পাঞ্চ বা QR স্ক্যান করতে পারেন।');
       } else {
         showSystemNotice('ভুল ইউজার বা পাসওয়ার্ড! (ডেমো: admin / 1234)');
       }
@@ -672,7 +699,7 @@
       document.getElementById('btn-admin-login-top').classList.remove('hidden');
       document.getElementById('btn-admin-logout-top').classList.add('hidden');
       document.getElementById('admin-status-pill').classList.add('hidden');
-      syncAdminRoleUI();
+      syncAdminModalUI();
       showSystemNotice('অ্যাডমিন লগআউট হয়েছে।');
     }
 
@@ -694,7 +721,7 @@
           : 'portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100';
       });
 
-      if (tabName === 'notices') syncAdminRoleUI();
+      if (tabName === 'notices') renderNotices();
       if (tabName === 'results') renderStudentQrCards();
       if (tabName === 'fees') renderStudentDatalist();
     }
@@ -908,20 +935,50 @@
       showSystemNotice(`${studentName}-এর ${formatMoneyBn(amount)} জমা হয়েছে (TrxID: ${trxId})।`);
     }
 
-    function addNotice(e) {
-      e.preventDefault();
-      if (!isAdminLoggedIn) {
-        showSystemNotice('নোটিশ প্রকাশ করতে আগে Admin Login করুন।');
-        openAdminLoginModal();
+    function resetNoticeFilters() {
+      document.getElementById('notice-from-date').value = '';
+      document.getElementById('notice-to-date').value = '';
+      document.getElementById('notice-search-desc').value = '';
+      renderNotices();
+    }
+
+    function getFilteredNotices() {
+      const fromVal = document.getElementById('notice-from-date')?.value || '';
+      const toVal = document.getElementById('notice-to-date')?.value || '';
+      const qVal = String(document.getElementById('notice-search-desc')?.value || '').trim().toLowerCase();
+
+      return appState.notices.filter((n) => {
+        if (fromVal && n.date < fromVal) return false;
+        if (toVal && n.date > toVal) return false;
+        if (qVal) {
+          const hay = `${n.title} ${n.body} ${n.date}`.toLowerCase();
+          if (!hay.includes(qVal)) return false;
+        }
+        return true;
+      });
+    }
+
+    function downloadNoticesPdf() {
+      const filtered = getFilteredNotices();
+      if (filtered.length === 0) {
+        showSystemNotice('PDF তৈরি করার জন্য কোনো নোটিশ পাওয়া যায়নি।');
         return;
       }
-      const title = document.getElementById('notice-title').value.trim();
-      const body = document.getElementById('notice-body').value.trim();
-      if (!title || !body) return;
-      appState.notices.unshift({ id: Date.now(), title, body, date: 'এইমাত্র' });
-      e.target.reset();
-      renderNotices();
-      showSystemNotice('নোটিশ প্রকাশিত হয়েছে।');
+
+      const area = document.getElementById('notice-pdf-area');
+      if (typeof html2pdf !== 'undefined' && area) {
+        const opt = {
+          margin: 10,
+          filename: `Panacea-Notices-${getTodayKey()}.pdf`,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        html2pdf().set(opt).from(area).save();
+        showSystemNotice('নোটিশ PDF ডাউনলোড শুরু হয়েছে।');
+      } else {
+        window.print();
+      }
     }
 
     function submitAdmission(e) {
@@ -1057,17 +1114,40 @@
 
     function renderNotices() {
       const el = document.getElementById('notice-list');
+      const summaryEl = document.getElementById('notice-date-range-summary');
       if (!el) return;
+
+      const fromVal = document.getElementById('notice-from-date')?.value || '';
+      const toVal = document.getElementById('notice-to-date')?.value || '';
+      const filtered = getFilteredNotices();
+
+      if (summaryEl) {
+        if (fromVal || toVal) {
+          summaryEl.textContent = `তারিখের বিবরণ: ${fromVal ? formatDateBn(fromVal) : 'শুরু'} থেকে ${toVal ? formatDateBn(toVal) : 'বর্তমান'} (${toBanglaDigits(filtered.length)}টি নোটিশ)`;
+        } else {
+          summaryEl.textContent = `সকল তারিখের নোটিশ (${toBanglaDigits(filtered.length)}টি নোটিশ)`;
+        }
+      }
+
       el.innerHTML = '';
-      appState.notices.forEach((n) => {
-        const div = document.createElement('div');
-        div.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1';
-        div.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <h4 class="font-bold text-sm text-slate-800">${n.title}</h4>
-            <span class="text-[11px] text-slate-400">${n.date}</span>
+      if (filtered.length === 0) {
+        el.innerHTML = `
+          <div class="p-5 rounded-xl border border-slate-200 bg-slate-50 text-center text-xs sm:text-sm text-slate-500">
+            নির্বাচিত তারিখ বা বিবরণের সাথে মিলে এমন কোনো নোটিশ পাওয়া যায়নি।
           </div>
-          <p class="text-xs text-slate-600">${n.body}</p>
+        `;
+        return;
+      }
+
+      filtered.forEach((n, idx) => {
+        const div = document.createElement('div');
+        div.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5';
+        div.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-bold text-sm sm:text-base text-slate-900">${toBanglaDigits(idx + 1)}. ${n.title}</h4>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">তারিখ: ${formatDateBn(n.date)}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${n.body}</p>
         `;
         el.appendChild(div);
       });
@@ -1133,8 +1213,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       seedInitialTodayDemoAttendance();
       renderAll();
-      syncAdminRoleUI();
-      openPortalTab('attendance');
+      openPortalTab('notices');
     });
   </script>
 </body>
