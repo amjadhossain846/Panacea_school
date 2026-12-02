@@ -84,14 +84,14 @@
     </div>
   </header>
 
-  <!-- Admin Login Modal -->
+  <!-- Admin Login Modal (Includes Scanner & Manual Punch Only After Login) -->
   <div id="admin-login-modal"
-       class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4 no-print">
-    <div class="bg-white w-full max-w-sm rounded-2xl border border-slate-200 shadow-2xl p-5 space-y-4">
+       class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4 overflow-y-auto no-print">
+    <div class="bg-white w-full max-w-md rounded-2xl border border-slate-200 shadow-2xl p-5 space-y-4 my-auto">
       <div class="flex items-center justify-between">
         <div>
-          <h2 class="text-lg font-bold text-slate-900">অ্যাডমিন লগইন</h2>
-          <p class="text-xs text-slate-500">হাজিরা মেশিন ও অ্যাডমিন প্যানেল খুলুন</p>
+          <h2 class="text-lg font-bold text-slate-900">অ্যাডমিন লগইন ও হাজিরা মেশিন</h2>
+          <p class="text-xs text-slate-500">স্কুল থেকে হাজিরা স্ক্যান/পাঞ্চ করতে লগইন করুন</p>
         </div>
         <button type="button" onclick="closeAdminLoginModal()"
                 class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">
@@ -99,7 +99,8 @@
         </button>
       </div>
 
-      <form onsubmit="handleAdminLoginSubmit(event)" class="space-y-3">
+      <!-- Login Form -->
+      <form id="admin-login-form" onsubmit="handleAdminLoginSubmit(event)" class="space-y-3">
         <div>
           <label for="admin-username" class="block text-xs font-semibold text-slate-700 mb-1">ইউজার / আইডি</label>
           <input type="text" id="admin-username" required placeholder="admin"
@@ -124,6 +125,47 @@
           </button>
         </div>
       </form>
+
+      <!-- Active Admin Punch Controls (Visible Only After Login) -->
+      <div id="admin-punch-box" class="hidden space-y-3 border-t border-slate-200 pt-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-emerald-800">অ্যাডমিন হাজিরা পাঞ্চ চালু</span>
+          <button type="button" onclick="logoutAdmin()"
+                  class="text-xs px-2.5 py-1 rounded bg-rose-100 text-rose-700 font-bold">
+            Logout
+          </button>
+        </div>
+
+        <div class="bg-slate-900 rounded-xl p-2.5 text-white space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold">QR ক্যামেরা স্ক্যানার</span>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="startQrCamera()" class="px-2.5 py-1 rounded bg-emerald-600 text-white text-xs font-bold">চালু</button>
+              <button type="button" onclick="stopQrCamera()" class="px-2.5 py-1 rounded bg-slate-700 text-slate-200 text-xs font-semibold">বন্ধ</button>
+            </div>
+          </div>
+          <div id="qr-reader" class="w-full min-h-[170px] bg-slate-950 rounded-lg overflow-hidden flex items-center justify-center text-xs text-slate-400">
+            ক্যামেরা চালু করতে "চালু" চাপুন
+          </div>
+        </div>
+
+        <form onsubmit="handleManualPunch(event)" class="flex gap-2">
+          <input type="text" id="manual-punch-input" placeholder="রোল বা আইডি (যেমন: 105)"
+                 class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-700 text-white text-xs font-bold">
+            পাঞ্চ
+          </button>
+        </form>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="quickPunch('101')" class="px-2 py-1 rounded bg-slate-100 text-xs font-semibold">101</button>
+          <button type="button" onclick="quickPunch('102')" class="px-2 py-1 rounded bg-slate-100 text-xs font-semibold">102</button>
+          <button type="button" onclick="quickPunch('103')" class="px-2 py-1 rounded bg-slate-100 text-xs font-semibold">103</button>
+          <button type="button" onclick="quickPunch('104')" class="px-2 py-1 rounded bg-slate-100 text-xs font-semibold">104</button>
+          <button type="button" onclick="quickPunch('105')" class="px-2 py-1 rounded bg-slate-100 text-xs font-semibold">105</button>
+          <button type="button" onclick="quickPunch('106')" class="px-2 py-1 rounded bg-slate-100 text-xs font-semibold">106</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -144,9 +186,9 @@
               class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow-sm">
         অভিভাবক পোর্টাল
       </button>
-      <button type="button" onclick="handleAttendanceMachineAccess()" id="quick-btn-attendance"
+      <button type="button" onclick="openAdminLoginModal()" id="quick-btn-attendance"
               class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">
-        হাজিরা মেশিন (শুধু অ্যাডমিন)
+        হাজিরা পাঞ্চ (অ্যাডমিন)
       </button>
       <button type="button" onclick="switchTopSection('demo')" id="quick-btn-demo"
               class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-sm">
@@ -156,10 +198,10 @@
 
     <!-- ==================== PORTAL SECTION ==================== -->
     <section id="section-portal" class="space-y-6">
-      <!-- Guardian Student Lookup Card (Read-Only Info) -->
+      <!-- Guardian Student Lookup Card -->
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
         <div>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-800">অভিভাবক তথ্য অনুসন্ধান (শুধু দেখার জন্য)</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-800">অভিভাবক তথ্য অনুসন্ধান</h2>
           <p class="text-xs text-slate-500">সন্তানের রোল (যেমন: 101 থেকে 106) বা আইডি (যেমন: PEHS-101) দিয়ে আজকের উপস্থিতি/ছুটি, বকেয়া ও GPA দেখুন</p>
         </div>
 
@@ -175,7 +217,7 @@
 
         <div id="guardian-student-result">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-600">
-            রোল বা আইডি লিখে <strong>"তথ্য দেখুন"</strong> চাপলে শিক্ষার্থীর তথ্য এখানে দেখাবে। (বাড়ি থেকে হাজিরা দেওয়ার সুবিধা বন্ধ রাখা হয়েছে।)
+            রোল বা আইডি লিখে <strong>"তথ্য দেখুন"</strong> চাপলে শিক্ষার্থীর তথ্য এখানে দেখাবে।
           </div>
         </div>
       </div>
@@ -188,10 +230,10 @@
               প্যানাসিয়া এডুকেয়ার হোম স্কুল • শিমুলবাড়ী, জলঢাকা, নীলফামারী • 01780840847
             </span>
             <h2 class="text-xl sm:text-2xl md:text-3xl font-bold">
-              প্যানাসিয়া এডুকেয়ার হোম স্কুল — ডিজিটাল কন্ট্রোল সেন্টার
+              প্যানাসিয়া এডুকেয়ার হোম স্কুল — ডিজিটাল পোর্টাল
             </h2>
             <p class="text-xs sm:text-sm text-emerald-100">
-              প্রধান শিক্ষক: মো: আমজাদ হোসেন • স্কুলের হাজিরা মেশিন শুধুমাত্র অ্যাডমিন লগইনের অধীনে সুরক্ষিত
+              প্রধান শিক্ষক: মো: আমজাদ হোসেন • আজকের হাজিরার সিরিয়াল, বেতন-বকেয়া, নোটিশ, রেজাল্ট ও ভর্তি তথ্য
             </p>
           </div>
           <div class="flex flex-wrap gap-2 shrink-0">
@@ -209,12 +251,12 @@
 
       <!-- 5 Main Tabs -->
       <div class="bg-white p-2 rounded-xl border border-slate-200 shadow-sm flex flex-wrap gap-2 no-print">
-        <button type="button" id="ptab-attendance" onclick="handleAttendanceMachineAccess()"
-                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100">
-          হাজিরা মেশিন (QR ও পাঞ্চ) 🔒
+        <button type="button" id="ptab-attendance" onclick="openPortalTab('attendance')"
+                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800">
+          আজকের হাজিরা সিরিয়াল
         </button>
         <button type="button" id="ptab-fees" onclick="openPortalTab('fees')"
-                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800">
+                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100">
           বেতন ও বকেয়া
         </button>
         <button type="button" id="ptab-notices" onclick="openPortalTab('notices')"
@@ -251,87 +293,37 @@
         </div>
       </div>
 
-      <!-- TAB 1: ATTENDANCE (ADMIN ONLY) -->
-      <div id="ptab-view-attendance" class="portal-subtab hidden space-y-4">
-        <div id="attendance-locked-card" class="bg-white rounded-2xl border border-amber-200 p-6 shadow-sm text-center space-y-3">
-          <h3 class="text-lg font-bold text-slate-800">হাজিরা মেশিন শুধুমাত্র অ্যাডমিনের জন্য সংরক্ষিত</h3>
-          <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
-            বাড়ি থেকে কেউ যাতে হাজিরা দিতে না পারে, সেজন্য QR ক্যামেরা স্ক্যানার ও পাঞ্চ মেশিন লক রাখা হয়েছে। স্কুল থেকে হাজিরা নিতে অ্যাডমিন লগইন করুন।
-          </p>
-          <button type="button" onclick="openAdminLoginModal()"
-                  class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">
-            Admin Login করুন
-          </button>
+      <!-- TAB 1: TODAY'S ATTENDANCE SERIAL LIST (NO ADMIN PANEL BELOW) -->
+      <div id="ptab-view-attendance" class="portal-subtab bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-slate-800">আজ যারা হাজিরা দিয়েছে (সিরিয়াল তালিকা)</h3>
+            <p class="text-xs text-slate-500">হাজিরা দেওয়ার ক্রমানুসারে শিক্ষার্থীদের সিরিয়াল দেখানো হচ্ছে</p>
+          </div>
+          <span id="attended-count-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+            মোট হাজিরা: ৪ জন
+          </span>
         </div>
 
-        <div id="attendance-machine-panel" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h3 class="text-lg font-bold text-slate-800">হাজিরা মেশিন (QR ও পাঞ্চ)</h3>
-                <p class="text-xs text-slate-500">প্রথম স্ক্যানে প্রবেশ, দ্বিতীয় স্ক্যানে ছুটি • ১০ সেকেন্ড কুলডাউন</p>
-              </div>
-              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">অ্যাডমিন সক্রিয়</span>
-            </div>
-
-            <div class="bg-slate-900 rounded-xl p-3.5 text-white space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs sm:text-sm font-semibold">মোবাইল ক্যামেরা QR স্ক্যানার</span>
-                <div class="flex gap-2">
-                  <button type="button" onclick="startQrCamera()"
-                          class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
-                    ক্যামেরা চালু
-                  </button>
-                  <button type="button" onclick="stopQrCamera()"
-                          class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-semibold">
-                    বন্ধ
-                  </button>
-                </div>
-              </div>
-              <div id="qr-reader" class="w-full min-h-[220px] bg-slate-950 rounded-lg overflow-hidden flex items-center justify-center text-xs text-slate-400">
-                ক্যামেরা চালু করতে "ক্যামেরা চালু" বাটনে চাপুন
-              </div>
-            </div>
-
-            <form onsubmit="handleManualPunch(event)" class="space-y-2">
-              <label for="manual-punch-input" class="block text-sm font-semibold text-slate-700">
-                ম্যানুয়াল রোল বা আইডি পাঞ্চ
-              </label>
-              <div class="flex gap-2">
-                <input type="text" id="manual-punch-input" placeholder="যেমন: 105 বা PEHS-105"
-                       class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-                <button type="submit"
-                        class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">
-                  পাঞ্চ করুন
-                </button>
-              </div>
-            </form>
-
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="quickPunch('101')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">101</button>
-              <button type="button" onclick="quickPunch('102')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">102</button>
-              <button type="button" onclick="quickPunch('103')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">103</button>
-              <button type="button" onclick="quickPunch('104')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">104</button>
-              <button type="button" onclick="quickPunch('105')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">105</button>
-              <button type="button" onclick="quickPunch('106')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">106</button>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 class="text-lg font-bold text-slate-800">আজকের হাজিরা তালিকা</h3>
-              <button type="button" onclick="resetTodayAttendanceDemo()"
-                      class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">
-                রিসেট ডেমো
-              </button>
-            </div>
-            <div id="attendance-log-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
-          </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
+                <th class="py-3 px-3">সিরিয়াল</th>
+                <th class="py-3 px-3">রোল / আইডি</th>
+                <th class="py-3 px-3">শিক্ষার্থীর নাম</th>
+                <th class="py-3 px-3">শ্রেণি</th>
+                <th class="py-3 px-3">প্রবেশ / ছুটি সময়</th>
+                <th class="py-3 px-3 text-right">অবস্থা</th>
+              </tr>
+            </thead>
+            <tbody id="attendance-serial-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
         </div>
       </div>
 
       <!-- TAB 2: FEES & DUES -->
-      <div id="ptab-view-fees" class="portal-subtab space-y-6">
+      <div id="ptab-view-fees" class="portal-subtab hidden space-y-6">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
           <div>
             <h3 class="text-lg font-bold text-slate-800">শিক্ষার্থীদের বেতন ও বকেয়া হিসাব</h3>
@@ -487,7 +479,7 @@
     <section id="section-demo" class="hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
       <h2 class="text-xl font-bold text-slate-800">ব্যানার ও সিস্টেম ডেমো</h2>
       <p class="text-sm text-slate-600">
-        প্যানাসিয়া এডুকেয়ার হোম স্কুলের ডিজিটাল পোর্টালে অভিভাবকরা সন্তানের তথ্য দেখতে পারেন এবং অ্যাডমিন লগইনের মাধ্যমে হাজিরা মেশিন পরিচালনা করা হয়।
+        প্যানাসিয়া এডুকেয়ার হোম স্কুলের ডিজিটাল পোর্টালে আজকের হাজিরার সিরিয়াল, বেতন-বকেয়া, নোটিশ ও রেজাল্ট দেখা যায়।
       </p>
       <button type="button" onclick="switchTopSection('portal')"
               class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold">
@@ -526,6 +518,8 @@
 
     const appState = {
       students: JSON.parse(JSON.stringify(initialStudents)),
+      // সিরিয়াল অনুযায়ী আজ হাজিরা দেওয়া শিক্ষার্থীদের আইডি তালিকা
+      attendanceSerialIds: [],
       feeTransactions: [
         { id: 'TXN-1', studentName: 'মোছা: নুসরাত জাহান', rollOrId: '104 (PEHS-104)', className: '৪র্থ শ্রেণি', method: 'বিকাশ (bKash)', trxId: 'BKS84920174', amount: 700, time: 'আজ সকাল ০৯:১৫ AM' }
       ],
@@ -565,10 +559,13 @@
 
     function seedInitialTodayDemoAttendance() {
       const today = getTodayKey();
-      ['PEHS-101', 'PEHS-102', 'PEHS-103', 'PEHS-104'].forEach((id, idx) => {
+      const seededIds = ['PEHS-101', 'PEHS-102', 'PEHS-103', 'PEHS-104'];
+      appState.attendanceSerialIds = [];
+      seededIds.forEach((id, idx) => {
         const st = appState.students.find((s) => s.id === id);
         if (st) {
           st.attendanceByDate[today] = { status: 'in', inTime: `সকাল ০৮:${45 + idx * 3} AM`, outTime: null };
+          appState.attendanceSerialIds.push(id);
         }
       });
     }
@@ -596,28 +593,31 @@
       bar._t = setTimeout(() => bar.classList.add('hidden'), 3500);
     }
 
-    function syncAttendanceLockUI() {
-      const lockedCard = document.getElementById('attendance-locked-card');
-      const machinePanel = document.getElementById('attendance-machine-panel');
-      if (!lockedCard || !machinePanel) return;
+    function syncAdminModalUI() {
+      const loginForm = document.getElementById('admin-login-form');
+      const punchBox = document.getElementById('admin-punch-box');
+      if (!loginForm || !punchBox) return;
 
       if (isAdminLoggedIn) {
-        lockedCard.classList.add('hidden');
-        machinePanel.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+        punchBox.classList.remove('hidden');
       } else {
         stopQrCamera();
-        lockedCard.classList.remove('hidden');
-        machinePanel.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+        punchBox.classList.add('hidden');
       }
     }
 
-    // Admin Login Controls
     function openAdminLoginModal() {
+      syncAdminModalUI();
       document.getElementById('admin-login-modal').classList.remove('hidden');
-      document.getElementById('admin-username').focus();
+      if (!isAdminLoggedIn) {
+        document.getElementById('admin-username').focus();
+      }
     }
 
     function closeAdminLoginModal() {
+      stopQrCamera();
       document.getElementById('admin-login-modal').classList.add('hidden');
     }
 
@@ -627,15 +627,12 @@
       const p = String(document.getElementById('admin-password').value || '').trim();
       if (u === ADMIN_USER && p === ADMIN_PASS) {
         isAdminLoggedIn = true;
-        closeAdminLoginModal();
         document.getElementById('admin-password').value = '';
         document.getElementById('btn-admin-login-top').classList.add('hidden');
         document.getElementById('btn-admin-logout-top').classList.remove('hidden');
         document.getElementById('admin-status-pill').classList.remove('hidden');
-        syncAttendanceLockUI();
-        switchTopSection('portal');
-        openPortalTab('attendance');
-        showSystemNotice('অ্যাডমিন লগইন সম্পন্ন হয়েছে। হাজিরা মেশিন সক্রিয়।');
+        syncAdminModalUI();
+        showSystemNotice('অ্যাডমিন লগইন সফল হয়েছে। এখন পাঞ্চ বা QR স্ক্যান করতে পারেন।');
       } else {
         showSystemNotice('ভুল ইউজার বা পাসওয়ার্ড! (ডেমো: admin / 1234)');
       }
@@ -643,21 +640,12 @@
 
     function logoutAdmin() {
       isAdminLoggedIn = false;
+      stopQrCamera();
       document.getElementById('btn-admin-login-top').classList.remove('hidden');
       document.getElementById('btn-admin-logout-top').classList.add('hidden');
       document.getElementById('admin-status-pill').classList.add('hidden');
-      syncAttendanceLockUI();
-      openPortalTab('fees');
-      showSystemNotice('অ্যাডমিন লগআউট হয়েছে এবং হাজিরা মেশিন লক করা হয়েছে।');
-    }
-
-    function handleAttendanceMachineAccess() {
-      switchTopSection('portal');
-      openPortalTab('attendance');
-      syncAttendanceLockUI();
-      if (!isAdminLoggedIn) {
-        showSystemNotice('বাড়ি থেকে হাজিরা বন্ধ রাখতে হাজিরা মেশিন শুধু অ্যাডমিনের জন্য সংরক্ষিত।');
-      }
+      syncAdminModalUI();
+      showSystemNotice('অ্যাডমিন লগআউট হয়েছে।');
     }
 
     function switchTopSection(sec) {
@@ -666,6 +654,7 @@
     }
 
     function openPortalTab(tabName) {
+      switchTopSection('portal');
       document.querySelectorAll('.portal-subtab').forEach((el) => {
         el.classList.toggle('hidden', el.id !== `ptab-view-${tabName}`);
       });
@@ -677,7 +666,6 @@
           : 'portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100';
       });
 
-      if (tabName === 'attendance') syncAttendanceLockUI();
       if (tabName === 'results') renderStudentQrCards();
       if (tabName === 'fees') renderStudentDatalist();
     }
@@ -708,7 +696,7 @@
 
     function processAttendancePunch(rawInput) {
       if (!isAdminLoggedIn) {
-        showSystemNotice('অনুমতি নেই: হাজিরা পাঞ্চ করতে Admin Login প্রয়োজন।');
+        showSystemNotice('হাজিরা দিতে আগে Admin Login করুন।');
         openAdminLoginModal();
         return;
       }
@@ -735,8 +723,11 @@
 
       if (status === 'none') {
         student.attendanceByDate[today] = { status: 'in', inTime: timeStr, outTime: null };
+        if (!appState.attendanceSerialIds.includes(student.id)) {
+          appState.attendanceSerialIds.push(student.id);
+        }
         pushLimitedSmsNotification(student, `${student.name} (রোল: ${toBanglaDigits(student.roll)}) প্রবেশ করেছে আজ ${timeStr} মিনিটে।`);
-        showSystemNotice(`${student.name}-এর প্রবেশ রেকর্ড হয়েছে।`);
+        showSystemNotice(`${student.name}-এর প্রবেশ সিরিয়াল #${toBanglaDigits(appState.attendanceSerialIds.indexOf(student.id) + 1)}-এ যুক্ত হয়েছে।`);
       } else if (status === 'in') {
         student.attendanceByDate[today].status = 'out';
         student.attendanceByDate[today].outTime = timeStr;
@@ -762,21 +753,6 @@
       processAttendancePunch(roll);
     }
 
-    function resetTodayAttendanceDemo() {
-      if (!isAdminLoggedIn) {
-        openAdminLoginModal();
-        return;
-      }
-      const today = getTodayKey();
-      appState.students.forEach((s) => {
-        if (s.attendanceByDate?.[today]) delete s.attendanceByDate[today];
-      });
-      lastPunchTimeMap.clear();
-      seedInitialTodayDemoAttendance();
-      renderAll();
-      showSystemNotice('আজকের হাজিরা ডেমো রিসেট হয়েছে।');
-    }
-
     async function startQrCamera() {
       if (!isAdminLoggedIn) {
         openAdminLoginModal();
@@ -793,7 +769,7 @@
         html5QrScanner = new Html5Qrcode('qr-reader');
         await html5QrScanner.start(
           { facingMode: 'environment' },
-          { fps: 6, qrbox: { width: 200, height: 200 } },
+          { fps: 6, qrbox: { width: 180, height: 180 } },
           (decodedText) => processAttendancePunch(decodedText),
           () => {}
         );
@@ -801,7 +777,7 @@
         showSystemNotice('ক্যামেরা চালু হয়েছে।');
       } catch (err) {
         isCameraRunning = false;
-        showSystemNotice('ক্যামেরা চালু করা যায়নি। ক্যামেরা অনুমতি চেক করুন।');
+        showSystemNotice('ক্যামেরা চালু করা যায়নি।');
       }
     }
 
@@ -829,17 +805,20 @@
         return;
       }
 
+      const serialIdx = appState.attendanceSerialIds.indexOf(st.id);
+      const serialText = serialIdx >= 0 ? `সিরিয়াল #${toBanglaDigits(serialIdx + 1)}` : 'আজ হাজিরা দেয়নি';
+
       const rec = st.attendanceByDate?.[getTodayKey()];
       const status = rec?.status || 'none';
       const attText =
-        status === 'in' ? `প্রবেশ করেছে (${rec.inTime || ''})` :
-        status === 'out' ? `প্রবেশ: ${rec.inTime || '-'} • ছুটি: ${rec.outTime || ''}` :
-        'আজ এখনো প্রবেশ করেনি';
+        status === 'in' ? `প্রবেশ (${rec.inTime || ''}) • ${serialText}` :
+        status === 'out' ? `প্রবেশ: ${rec.inTime || '-'} • ছুটি: ${rec.outTime || ''} • ${serialText}` :
+        'আজ এখনো হাজিরা দেয়নি';
 
       resBox.innerHTML = `
         <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
           <div><span class="text-slate-500 text-xs">শিক্ষার্থী</span><p class="font-bold text-slate-900">${st.name}</p><p class="text-xs text-slate-600">${st.className} • রোল: ${toBanglaDigits(st.roll)}</p></div>
-          <div><span class="text-slate-500 text-xs">আজকের হাজিরা</span><p class="font-bold text-emerald-800">${attText}</p></div>
+          <div><span class="text-slate-500 text-xs">আজকের হাজিরা ও সিরিয়াল</span><p class="font-bold text-emerald-800">${attText}</p></div>
           <div><span class="text-slate-500 text-xs">বকেয়া</span><p class="font-bold ${st.due > 0 ? 'text-rose-600' : 'text-emerald-700'}">${formatMoneyBn(st.due)}</p></div>
           <div><span class="text-slate-500 text-xs">GPA</span><p class="font-bold text-blue-800">${toBanglaDigits(st.gpa)}</p></div>
         </div>
@@ -971,36 +950,51 @@
       document.getElementById('stat-absent-today').textContent = `${toBanglaDigits(absent)} জন`;
       document.getElementById('stat-total-due').textContent = formatMoneyBn(due);
       document.getElementById('admission-badge').textContent = toBanglaDigits(appState.admissions.length);
+      document.getElementById('attended-count-badge').textContent = `মোট হাজিরা: ${toBanglaDigits(appState.attendanceSerialIds.length)} জন`;
     }
 
-    function renderAttendanceLog() {
-      const list = document.getElementById('attendance-log-list');
+    function renderAttendanceSerialList() {
+      const tbody = document.getElementById('attendance-serial-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
       const today = getTodayKey();
-      list.innerHTML = '';
+      const attendedStudents = appState.attendanceSerialIds
+        .map((id) => appState.students.find((s) => s.id === id))
+        .filter((s) => s && ['in', 'out'].includes(getStudentTodayStatus(s)));
 
-      appState.students.forEach((s) => {
-        const rec = s.attendanceByDate?.[today];
-        const status = rec?.status || 'none';
-        const badge =
-          status === 'in' ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">প্রবেশ করেছে</span>` :
-          status === 'out' ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">ছুটি গেছে</span>` :
-          `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">অনুপস্থিত</span>`;
-
-        const timeTxt =
-          status === 'in' ? `প্রবেশ: ${rec.inTime || ''}` :
-          status === 'out' ? `প্রবেশ: ${rec.inTime || '-'} • ছুটি: ${rec.outTime || ''}` :
-          'আজ কোনো পাঞ্চ হয়নি';
-
-        const row = document.createElement('div');
-        row.className = 'flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-100 bg-slate-50';
-        row.innerHTML = `
-          <div>
-            <p class="text-sm font-bold text-slate-800">${s.name} <span class="text-xs font-normal text-slate-500">(রোল: ${toBanglaDigits(s.roll)})</span></p>
-            <p class="text-[11px] text-slate-500">${s.className} • ${timeTxt}</p>
-          </div>
-          ${badge}
+      if (attendedStudents.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-6 px-3 text-center text-slate-500">আজ এখনো কোনো শিক্ষার্থীর হাজিরা রেকর্ড হয়নি।</td>
+          </tr>
         `;
-        list.appendChild(row);
+        return;
+      }
+
+      attendedStudents.forEach((s, index) => {
+        const rec = s.attendanceByDate[today];
+        const status = rec.status;
+        const timeText =
+          status === 'out'
+            ? `প্রবেশ: ${rec.inTime || '-'} • ছুটি: ${rec.outTime || ''}`
+            : `প্রবেশ: ${rec.inTime || ''}`;
+
+        const badge =
+          status === 'out'
+            ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">ছুটি গেছে</span>`
+            : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">উপস্থিত</span>`;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-3 px-3 font-bold text-emerald-800">${toBanglaDigits(index + 1)}</td>
+          <td class="py-3 px-3 font-semibold">${toBanglaDigits(s.roll)} <span class="text-xs text-slate-400">(${s.id})</span></td>
+          <td class="py-3 px-3 font-medium text-slate-800">${s.name}</td>
+          <td class="py-3 px-3 text-slate-600">${s.className}</td>
+          <td class="py-3 px-3 text-slate-600">${timeText}</td>
+          <td class="py-3 px-3 text-right">${badge}</td>
+        `;
+        tbody.appendChild(tr);
       });
     }
 
@@ -1122,7 +1116,7 @@
 
     function renderAll() {
       renderStats();
-      renderAttendanceLog();
+      renderAttendanceSerialList();
       renderStudentDatalist();
       renderFeesTable();
       renderFeeTransactions();
@@ -1133,8 +1127,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       seedInitialTodayDemoAttendance();
       renderAll();
-      syncAttendanceLockUI();
-      openPortalTab('fees');
+      openPortalTab('attendance');
     });
   </script>
 </body>
