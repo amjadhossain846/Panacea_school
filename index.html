@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -63,11 +63,11 @@
           অ্যাডমিন সক্রিয়
         </span>
         <button type="button" id="btn-admin-login-top" onclick="openAdminLoginModal()"
-                class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm">
+                class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm cursor-pointer">
           Admin Login
         </button>
         <button type="button" id="btn-admin-logout-top" onclick="logoutAdmin()"
-                class="hidden px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm">
+                class="hidden px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm cursor-pointer">
           Logout
         </button>
       </div>
@@ -84,7 +84,7 @@
           <p class="text-xs text-slate-500">রোল বা আইডি দিয়ে হাজিরা রেকর্ড করুন</p>
         </div>
         <button type="button" onclick="closeAdminLoginModal()"
-                class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">
+                class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm cursor-pointer">
           ✕
         </button>
       </div>
@@ -105,11 +105,11 @@
         </p>
         <div class="flex items-center justify-end gap-2 pt-1">
           <button type="button" onclick="closeAdminLoginModal()"
-                  class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">
+                  class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
             বাতিল
           </button>
           <button type="submit"
-                  class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white">
+                  class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white cursor-pointer">
             লগইন
           </button>
         </div>
@@ -119,7 +119,7 @@
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-emerald-800">অ্যাডমিন হাজিরা পাঞ্চ চালু</span>
           <button type="button" onclick="logoutAdmin()"
-                  class="text-xs px-2.5 py-1 rounded bg-rose-100 text-rose-700 font-bold">
+                  class="text-xs px-2.5 py-1 rounded bg-rose-100 text-rose-700 font-bold cursor-pointer">
             Logout
           </button>
         </div>
@@ -127,18 +127,18 @@
         <form onsubmit="handleManualPunch(event)" class="flex gap-2">
           <input type="text" id="manual-punch-input" placeholder="রোল বা আইডি (যেমন: 105)"
                  class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-          <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-700 text-white text-xs font-bold">
+          <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-700 text-white text-xs font-bold cursor-pointer">
             পাঞ্চ
           </button>
         </form>
 
         <div class="flex flex-wrap gap-1.5">
-          <button type="button" onclick="quickPunch('101')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs font-semibold">101</button>
-          <button type="button" onclick="quickPunch('102')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs font-semibold">102</button>
-          <button type="button" onclick="quickPunch('103')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs font-semibold">103</button>
-          <button type="button" onclick="quickPunch('104')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs font-semibold">104</button>
-          <button type="button" onclick="quickPunch('105')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs font-semibold">105</button>
-          <button type="button" onclick="quickPunch('106')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs font-semibold">106</button>
+          <button type="button" onclick="quickPunch('101')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs font-semibold cursor-pointer">101</button>
+          <button type="button" onclick="quickPunch('102')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs font-semibold cursor-pointer">102</button>
+          <button type="button" onclick="quickPunch('103')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs font-semibold cursor-pointer">103</button>
+          <button type="button" onclick="quickPunch('104')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs font-semibold cursor-pointer">104</button>
+          <button type="button" onclick="quickPunch('105')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs font-semibold cursor-pointer">105</button>
+          <button type="button" onclick="quickPunch('106')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs font-semibold cursor-pointer">106</button>
         </div>
       </div>
     </div>
@@ -158,15 +158,15 @@
     <!-- Top Quick Action Strip -->
     <div class="flex flex-wrap items-center gap-2 no-print">
       <button type="button" onclick="switchTopSection('portal')" id="quick-btn-portal"
-              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow-sm">
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow-sm cursor-pointer">
         অভিভাবক পোর্টাল
       </button>
       <button type="button" onclick="openAdminLoginModal()" id="quick-btn-attendance"
-              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer">
         হাজিরা পাঞ্চ (অ্যাডমিন)
       </button>
       <button type="button" onclick="switchTopSection('demo')" id="quick-btn-demo"
-              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-sm">
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-sm cursor-pointer">
         ব্যানার/সিস্টেম ডেমো
       </button>
     </div>
@@ -184,42 +184,42 @@
               প্যানাসিয়া এডুকেয়ার হোম স্কুল — ডিজিটাল পোর্টাল
             </h2>
             <p class="text-xs sm:text-sm text-emerald-100">
-              প্রধান শিক্ষক: মো: আমজাদ হোসেন • আজকের হাজিরার সিরিয়াল, বেতন জমা, নোটিশ, রেজাল্ট ও ভর্তি তথ্য
+              প্রধান শিক্ষক: মো: আমজাদ হোসেন • আজকের হাজিরা, বেতন ও বকেয়া, নোটিশ, রেজাল্ট ও ভর্তি আবেদন
             </p>
           </div>
           <div class="flex flex-wrap gap-2 shrink-0">
-            <button type="button" onclick="openPortalTab('admission')"
-                    class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm">
-              + নতুন শিক্ষার্থী
+            <button type="button" onclick="openPortalTab('admission', true)"
+                    class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm cursor-pointer">
+              + ভর্তি আবেদন
             </button>
-            <button type="button" onclick="openPortalTab('fees')"
-                    class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm border border-white/20">
-              বেতন জমা ফর্ম
+            <button type="button" onclick="openPortalTab('fees', true)"
+                    class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm border border-white/20 cursor-pointer">
+              বেতন ও বকেয়া
             </button>
           </div>
         </div>
       </div>
 
-      <!-- 5 Main Tabs -->
-      <div class="bg-white p-2 rounded-xl border border-slate-200 shadow-sm flex flex-wrap gap-2 no-print">
-        <button type="button" id="ptab-attendance" onclick="openPortalTab('attendance')"
-                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800">
-          আজকের হাজিরা সিরিয়াল
+      <!-- 5 Main Navigation Options -->
+      <div id="portal-tabs-bar" class="bg-white p-2 rounded-xl border border-slate-200 shadow-sm flex flex-wrap gap-2 no-print">
+        <button type="button" id="ptab-attendance" onclick="openPortalTab('attendance', true)"
+                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800 cursor-pointer">
+          আজকের হাজিরা
         </button>
-        <button type="button" id="ptab-fees" onclick="openPortalTab('fees')"
-                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100">
+        <button type="button" id="ptab-fees" onclick="openPortalTab('fees', true)"
+                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
           বেতন ও বকেয়া
         </button>
-        <button type="button" id="ptab-notices" onclick="openPortalTab('notices')"
-                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100">
-          নোটিশ বোর্ড
+        <button type="button" id="ptab-notices" onclick="openPortalTab('notices', true)"
+                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
+          নোটিশ
         </button>
-        <button type="button" id="ptab-results" onclick="openPortalTab('results')"
-                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100">
+        <button type="button" id="ptab-results" onclick="openPortalTab('results', true)"
+                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
           রেজাল্ট
         </button>
-        <button type="button" id="ptab-admission" onclick="openPortalTab('admission')"
-                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100">
+        <button type="button" id="ptab-admission" onclick="openPortalTab('admission', true)"
+                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
           ভর্তি আবেদন <span id="admission-badge" class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500 text-white">১</span>
         </button>
       </div>
@@ -244,11 +244,11 @@
         </div>
       </div>
 
-      <!-- TAB 1: TODAY'S ATTENDANCE SERIAL LIST -->
+      <!-- OPTION 1: TODAY'S ATTENDANCE SERIAL LIST -->
       <div id="ptab-view-attendance" class="portal-subtab bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-lg font-bold text-slate-800">আজ যারা হাজিরা দিয়েছে (সিরিয়াল তালিকা)</h3>
+            <h3 class="text-lg font-bold text-slate-800">আজকের হাজিরা (সিরিয়াল তালিকা)</h3>
             <p class="text-xs text-slate-500">হাজিরা দেওয়ার ক্রমানুসারে শিক্ষার্থীদের সিরিয়াল দেখানো হচ্ছে</p>
           </div>
           <span id="attended-count-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
@@ -273,10 +273,10 @@
         </div>
       </div>
 
-      <!-- TAB 2: FEES PAYMENT FORM ONLY -->
+      <!-- OPTION 2: FEES PAYMENT FORM ONLY -->
       <div id="ptab-view-fees" class="portal-subtab hidden">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 max-w-2xl">
-          <h3 class="text-lg font-bold text-slate-800">বেতন জমা ফর্ম (পেমেন্ট মাধ্যম ও TrxID)</h3>
+          <h3 class="text-lg font-bold text-slate-800">বেতন ও বকেয়া জমা ফর্ম</h3>
           <form onsubmit="submitDedicatedFeePayment(event)" class="space-y-3">
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম *</label>
@@ -329,17 +329,17 @@
                      class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
             </div>
             <button type="submit"
-                    class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">
+                    class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer">
               বেতন জমা নিশ্চিত করুন
             </button>
           </form>
         </div>
       </div>
 
-      <!-- TAB 3: NOTICES -->
+      <!-- OPTION 3: NOTICES -->
       <div id="ptab-view-notices" class="portal-subtab hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
         <div class="border-b border-slate-100 pb-3">
-          <h3 class="text-lg font-bold text-slate-800">প্রকাশিত নোটিশসমূহ (তারিখ ও বিবরণ)</h3>
+          <h3 class="text-lg font-bold text-slate-800">নোটিশ (তারিখ ও বিবরণ)</h3>
           <p class="text-xs text-slate-500">তারিখ ও শিরোনামের পর প্রতিটি নোটিশের শেষে Notice PDF Download বাটন রয়েছে</p>
         </div>
 
@@ -361,7 +361,7 @@
           </div>
           <div>
             <button type="button" onclick="resetNoticeFilters()"
-                    class="w-full px-3.5 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold">
+                    class="w-full px-3.5 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer">
               সব তারিখ দেখুন
             </button>
           </div>
@@ -371,10 +371,10 @@
         <div id="notice-list" class="space-y-3.5"></div>
       </div>
 
-      <!-- TAB 4: RESULTS ONLY (SEARCH BY NAME, CLASS & ID) -->
+      <!-- OPTION 4: RESULTS ONLY (SEARCH BY NAME, CLASS & ID) -->
       <div id="ptab-view-results" class="portal-subtab hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
         <div>
-          <h3 class="text-lg font-bold text-slate-800">শিক্ষার্থী রেজাল্ট</h3>
+          <h3 class="text-lg font-bold text-slate-800">রেজাল্ট</h3>
           <p class="text-xs text-slate-500">শিক্ষার্থীর নাম, শ্রেণি ও আইডি দিয়ে রেজাল্ট বের করুন</p>
         </div>
 
@@ -404,7 +404,7 @@
           </div>
           <div>
             <button type="submit"
-                    class="w-full px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold">
+                    class="w-full px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
               রেজাল্ট দেখুন
             </button>
           </div>
@@ -417,10 +417,10 @@
         </div>
       </div>
 
-      <!-- TAB 5: ADMISSION -->
+      <!-- OPTION 5: ADMISSION -->
       <div id="ptab-view-admission" class="portal-subtab hidden">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 max-w-2xl">
-          <h3 class="text-lg font-bold text-slate-800">নতুন ভর্তি আবেদন ফর্ম</h3>
+          <h3 class="text-lg font-bold text-slate-800">ভর্তি আবেদন ফর্ম</h3>
           <form onsubmit="submitAdmission(event)" class="space-y-3">
             <input type="text" id="adm-name" required placeholder="শিক্ষার্থীর নাম"
                    class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
@@ -439,7 +439,7 @@
             </div>
             <input type="text" id="adm-guardian" required placeholder="অভিভাবকের নাম"
                    class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm">
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm cursor-pointer">
               ভর্তি আবেদন জমা দিন
             </button>
           </form>
@@ -458,7 +458,7 @@
                  placeholder="রোল বা আইডি লিখুন (যেমন: 101 বা PEHS-101)..."
                  class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
           <button type="submit"
-                  class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm">
+                  class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm cursor-pointer">
             তথ্য দেখুন
           </button>
         </form>
@@ -475,10 +475,10 @@
     <section id="section-demo" class="hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
       <h2 class="text-xl font-bold text-slate-800">ব্যানার ও সিস্টেম ডেমো</h2>
       <p class="text-sm text-slate-600">
-        প্যানাসিয়া এডুকেয়ার হোম স্কুলের ডিজিটাল পোর্টালে আজকের হাজিরার সিরিয়াল, বেতন জমা, নোটিশ ও রেজাল্ট দেখা যায়।
+        প্যানাসিয়া এডুকেয়ার হোম স্কুলের ডিজিটাল পোর্টালে আজকের হাজিরা, বেতন ও বকেয়া, নোটিশ, রেজাল্ট ও ভর্তি আবেদন দেখা যায়।
       </p>
       <button type="button" onclick="switchTopSection('portal')"
-              class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold">
+              class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold cursor-pointer">
         মূল পোর্টালে ফিরুন
       </button>
     </section>
@@ -671,8 +671,10 @@
       document.getElementById('section-demo').classList.toggle('hidden', sec !== 'demo');
     }
 
-    function openPortalTab(tabName) {
+    function openPortalTab(tabName, shouldScroll = false) {
       switchTopSection('portal');
+
+      const targetView = document.getElementById(`ptab-view-${tabName}`);
       document.querySelectorAll('.portal-subtab').forEach((el) => {
         el.classList.toggle('hidden', el.id !== `ptab-view-${tabName}`);
       });
@@ -680,12 +682,16 @@
       document.querySelectorAll('.portal-tab-btn').forEach((btn) => {
         const active = btn.id === `ptab-${tabName}`;
         btn.className = active
-          ? 'portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800'
-          : 'portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100';
+          ? 'portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800 cursor-pointer'
+          : 'portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer';
       });
 
       if (tabName === 'notices') renderNotices();
       if (tabName === 'fees') renderStudentDatalist();
+
+      if (shouldScroll && targetView) {
+        targetView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     }
 
     function pushLimitedSmsNotification(student, messageText) {
@@ -1109,7 +1115,7 @@
           <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(n.body)}</p>
           <div class="pt-1 flex items-center justify-end no-print">
             <button type="button" onclick="downloadSingleNoticePdf(${n.id})"
-                    class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm">
+                    class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm cursor-pointer">
               Notice PDF Download
             </button>
           </div>
@@ -1128,7 +1134,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       seedInitialTodayDemoAttendance();
       renderAll();
-      openPortalTab('attendance');
+      openPortalTab('attendance', false);
     });
   </script>
 </body>
