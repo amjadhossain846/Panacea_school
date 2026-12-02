@@ -67,7 +67,7 @@
         </div>
       </div>
 
-      <!-- Top Right Corner: Admin Login / Status -->
+      <!-- Top Right Corner: Admin Login / Logout -->
       <div class="flex items-center gap-2 shrink-0">
         <span id="admin-status-pill" class="hidden sm:inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
           অ্যাডমিন সক্রিয়
@@ -91,7 +91,7 @@
       <div class="flex items-center justify-between">
         <div>
           <h2 class="text-lg font-bold text-slate-900">অ্যাডমিন লগইন</h2>
-          <p class="text-xs text-slate-500">অ্যাডমিন মোড চালু করতে তথ্য দিন</p>
+          <p class="text-xs text-slate-500">হাজিরা মেশিন ও অ্যাডমিন প্যানেল খুলুন</p>
         </div>
         <button type="button" onclick="closeAdminLoginModal()"
                 class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">
@@ -138,15 +138,15 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
 
-    <!-- Top Quick Action Strip (As in Screenshot) -->
+    <!-- Top Quick Action Strip -->
     <div class="flex flex-wrap items-center gap-2 no-print">
       <button type="button" onclick="switchTopSection('portal')" id="quick-btn-portal"
               class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow-sm">
-        স্কুল ওয়েবসাইট / অভিভাবক পোর্টাল
+        অভিভাবক পোর্টাল
       </button>
-      <button type="button" onclick="switchTopSection('portal'); openPortalTab('attendance');" id="quick-btn-attendance"
+      <button type="button" onclick="handleAttendanceMachineAccess()" id="quick-btn-attendance"
               class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">
-        হাজিরা মেশিন ও প্যানেল
+        হাজিরা মেশিন (শুধু অ্যাডমিন)
       </button>
       <button type="button" onclick="switchTopSection('demo')" id="quick-btn-demo"
               class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-sm">
@@ -154,20 +154,44 @@
       </button>
     </div>
 
-    <!-- ==================== GUARDIAN / SCHOOL PORTAL (DEFAULT VIEW) ==================== -->
+    <!-- ==================== PORTAL SECTION ==================== -->
     <section id="section-portal" class="space-y-6">
+      <!-- Guardian Student Lookup Card (Read-Only Info) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-800">অভিভাবক তথ্য অনুসন্ধান (শুধু দেখার জন্য)</h2>
+          <p class="text-xs text-slate-500">সন্তানের রোল (যেমন: 101 থেকে 106) বা আইডি (যেমন: PEHS-101) দিয়ে আজকের উপস্থিতি/ছুটি, বকেয়া ও GPA দেখুন</p>
+        </div>
+
+        <form onsubmit="handleGuardianLookup(event)" class="flex flex-col sm:flex-row gap-2.5">
+          <input type="text" id="guardian-lookup-input" required
+                 placeholder="রোল বা আইডি লিখুন (যেমন: 101 বা PEHS-101)..."
+                 class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          <button type="submit"
+                  class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm transition">
+            তথ্য দেখুন
+          </button>
+        </form>
+
+        <div id="guardian-student-result">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-600">
+            রোল বা আইডি লিখে <strong>"তথ্য দেখুন"</strong> চাপলে শিক্ষার্থীর তথ্য এখানে দেখাবে। (বাড়ি থেকে হাজিরা দেওয়ার সুবিধা বন্ধ রাখা হয়েছে।)
+          </div>
+        </div>
+      </div>
+
       <!-- Hero Control Banner -->
       <div class="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-800 to-teal-900 text-white p-5 sm:p-7 shadow-lg">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div class="space-y-1.5">
             <span class="inline-block text-xs bg-white/10 px-3 py-1 rounded-full text-amber-200 font-semibold">
-              হাজিরা মেশিন ও অভিভাবক পোর্টাল • শিমুলবাড়ী, জলঢাকা, নীলফামারী • 01780840847
+              প্যানাসিয়া এডুকেয়ার হোম স্কুল • শিমুলবাড়ী, জলঢাকা, নীলফামারী • 01780840847
             </span>
             <h2 class="text-xl sm:text-2xl md:text-3xl font-bold">
               প্যানাসিয়া এডুকেয়ার হোম স্কুল — ডিজিটাল কন্ট্রোল সেন্টার
             </h2>
             <p class="text-xs sm:text-sm text-emerald-100">
-              প্রধান শিক্ষক: মো: আমজাদ হোসেন • QR হাজিরা, উপস্থিতি/ছুটি ট্র্যাকিং, বেতন-বকেয়া, রেজাল্ট ও ভর্তি ব্যবস্থাপনা
+              প্রধান শিক্ষক: মো: আমজাদ হোসেন • স্কুলের হাজিরা মেশিন শুধুমাত্র অ্যাডমিন লগইনের অধীনে সুরক্ষিত
             </p>
           </div>
           <div class="flex flex-wrap gap-2 shrink-0">
@@ -183,11 +207,11 @@
         </div>
       </div>
 
-      <!-- 5 Main Tabs (As in Screenshot) -->
+      <!-- 5 Main Tabs -->
       <div class="bg-white p-2 rounded-xl border border-slate-200 shadow-sm flex flex-wrap gap-2 no-print">
-        <button type="button" id="ptab-attendance" onclick="openPortalTab('attendance')"
+        <button type="button" id="ptab-attendance" onclick="handleAttendanceMachineAccess()"
                 class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100">
-          হাজিরা মেশিন (QR ও পাঞ্চ)
+          হাজিরা মেশিন (QR ও পাঞ্চ) 🔒
         </button>
         <button type="button" id="ptab-fees" onclick="openPortalTab('fees')"
                 class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800">
@@ -207,7 +231,7 @@
         </button>
       </div>
 
-      <!-- 4 Summary Cards (As in Screenshot) -->
+      <!-- 4 Summary Cards -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
           <p class="text-xs text-slate-500">মোট শিক্ষার্থী</p>
@@ -223,84 +247,95 @@
         </div>
         <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
           <p class="text-xs text-slate-500">মোট বকেয়া</p>
-          <p id="stat-total-due" class="text-2xl sm:text-3xl font-bold text-amber-600 mt-1">৳৬৫,৯০০</p>
+          <p id="stat-total-due" class="text-2xl sm:text-3xl font-bold text-amber-600 mt-1">৳৫,৯০০</p>
         </div>
       </div>
 
-      <!-- TAB 1: ATTENDANCE -->
-      <div id="ptab-view-attendance" class="portal-subtab hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h3 class="text-lg font-bold text-slate-800">হাজিরা মেশিন (QR ও পাঞ্চ)</h3>
-              <p class="text-xs text-slate-500">প্রথম স্ক্যানে প্রবেশ, দ্বিতীয় স্ক্যানে ছুটি • ১০ সেকেন্ড কুলডাউন</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">অনলাইন</span>
-          </div>
+      <!-- TAB 1: ATTENDANCE (ADMIN ONLY) -->
+      <div id="ptab-view-attendance" class="portal-subtab hidden space-y-4">
+        <div id="attendance-locked-card" class="bg-white rounded-2xl border border-amber-200 p-6 shadow-sm text-center space-y-3">
+          <h3 class="text-lg font-bold text-slate-800">হাজিরা মেশিন শুধুমাত্র অ্যাডমিনের জন্য সংরক্ষিত</h3>
+          <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
+            বাড়ি থেকে কেউ যাতে হাজিরা দিতে না পারে, সেজন্য QR ক্যামেরা স্ক্যানার ও পাঞ্চ মেশিন লক রাখা হয়েছে। স্কুল থেকে হাজিরা নিতে অ্যাডমিন লগইন করুন।
+          </p>
+          <button type="button" onclick="openAdminLoginModal()"
+                  class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">
+            Admin Login করুন
+          </button>
+        </div>
 
-          <div class="bg-slate-900 rounded-xl p-3.5 text-white space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs sm:text-sm font-semibold">মোবাইল ক্যামেরা QR স্ক্যানার</span>
-              <div class="flex gap-2">
-                <button type="button" onclick="startQrCamera()"
-                        class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
-                  ক্যামেরা চালু
-                </button>
-                <button type="button" onclick="stopQrCamera()"
-                        class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-semibold">
-                  বন্ধ
-                </button>
+        <div id="attendance-machine-panel" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-slate-800">হাজিরা মেশিন (QR ও পাঞ্চ)</h3>
+                <p class="text-xs text-slate-500">প্রথম স্ক্যানে প্রবেশ, দ্বিতীয় স্ক্যানে ছুটি • ১০ সেকেন্ড কুলডাউন</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">অ্যাডমিন সক্রিয়</span>
+            </div>
+
+            <div class="bg-slate-900 rounded-xl p-3.5 text-white space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm font-semibold">মোবাইল ক্যামেরা QR স্ক্যানার</span>
+                <div class="flex gap-2">
+                  <button type="button" onclick="startQrCamera()"
+                          class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+                    ক্যামেরা চালু
+                  </button>
+                  <button type="button" onclick="stopQrCamera()"
+                          class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-semibold">
+                    বন্ধ
+                  </button>
+                </div>
+              </div>
+              <div id="qr-reader" class="w-full min-h-[220px] bg-slate-950 rounded-lg overflow-hidden flex items-center justify-center text-xs text-slate-400">
+                ক্যামেরা চালু করতে "ক্যামেরা চালু" বাটনে চাপুন
               </div>
             </div>
-            <div id="qr-reader" class="w-full min-h-[220px] bg-slate-950 rounded-lg overflow-hidden flex items-center justify-center text-xs text-slate-400">
-              ক্যামেরা চালু করতে "ক্যামেরা চালু" বাটনে চাপুন
+
+            <form onsubmit="handleManualPunch(event)" class="space-y-2">
+              <label for="manual-punch-input" class="block text-sm font-semibold text-slate-700">
+                ম্যানুয়াল রোল বা আইডি পাঞ্চ
+              </label>
+              <div class="flex gap-2">
+                <input type="text" id="manual-punch-input" placeholder="যেমন: 105 বা PEHS-105"
+                       class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <button type="submit"
+                        class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">
+                  পাঞ্চ করুন
+                </button>
+              </div>
+            </form>
+
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="quickPunch('101')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">101</button>
+              <button type="button" onclick="quickPunch('102')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">102</button>
+              <button type="button" onclick="quickPunch('103')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">103</button>
+              <button type="button" onclick="quickPunch('104')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">104</button>
+              <button type="button" onclick="quickPunch('105')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">105</button>
+              <button type="button" onclick="quickPunch('106')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">106</button>
             </div>
           </div>
 
-          <form onsubmit="handleManualPunch(event)" class="space-y-2">
-            <label for="manual-punch-input" class="block text-sm font-semibold text-slate-700">
-              ম্যানুয়াল রোল বা আইডি পাঞ্চ
-            </label>
-            <div class="flex gap-2">
-              <input type="text" id="manual-punch-input" placeholder="যেমন: 105 বা PEHS-105"
-                     class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-              <button type="submit"
-                      class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">
-                পাঞ্চ করুন
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-slate-800">আজকের হাজিরা তালিকা</h3>
+              <button type="button" onclick="resetTodayAttendanceDemo()"
+                      class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">
+                রিসেট ডেমো
               </button>
             </div>
-          </form>
-
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="quickPunch('101')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">101</button>
-            <button type="button" onclick="quickPunch('102')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">102</button>
-            <button type="button" onclick="quickPunch('103')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">103</button>
-            <button type="button" onclick="quickPunch('104')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">104</button>
-            <button type="button" onclick="quickPunch('105')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">105</button>
-            <button type="button" onclick="quickPunch('106')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 text-xs font-semibold">106</button>
+            <div id="attendance-log-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
           </div>
-        </div>
-
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold text-slate-800">আজকের হাজিরা তালিকা</h3>
-            <button type="button" onclick="resetTodayAttendanceDemo()"
-                    class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">
-              রিসেট ডেমো
-            </button>
-          </div>
-          <div id="attendance-log-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
         </div>
       </div>
 
-      <!-- TAB 2: FEES & DUES (DEFAULT OPEN TAB LIKE SCREENSHOT) -->
+      <!-- TAB 2: FEES & DUES -->
       <div id="ptab-view-fees" class="portal-subtab space-y-6">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-lg font-bold text-slate-800">শিক্ষার্থীদের বেতন ও বকেয়া হিসাব</h3>
-              <p class="text-xs text-slate-500">বকেয়া পরিশোধ বা নতুন বেতন যুক্ত করলে সাথে সাথে সারসংক্ষেপ আপডেট হবে</p>
-            </div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-800">শিক্ষার্থীদের বেতন ও বকেয়া হিসাব</h3>
+            <p class="text-xs text-slate-500">বকেয়া পরিশোধ করলে সাথে সাথে সারসংক্ষেপ আপডেট হবে</p>
           </div>
 
           <div class="overflow-x-auto">
@@ -320,7 +355,6 @@
           </div>
         </div>
 
-        <!-- Dedicated Fee Collection Form Below Table -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
             <h4 class="text-base font-bold text-slate-800">বেতন জমা ফর্ম (পেমেন্ট মাধ্যম ও TrxID)</h4>
@@ -453,7 +487,7 @@
     <section id="section-demo" class="hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
       <h2 class="text-xl font-bold text-slate-800">ব্যানার ও সিস্টেম ডেমো</h2>
       <p class="text-sm text-slate-600">
-        প্যানাসিয়া এডুকেয়ার হোম স্কুলের ডিজিটাল পোর্টালে হাজিরা মেশিন, বেতন-বকেয়া, নোটিশ, রেজাল্ট ও ভর্তি ব্যবস্থা একসাথে কাজ করে।
+        প্যানাসিয়া এডুকেয়ার হোম স্কুলের ডিজিটাল পোর্টালে অভিভাবকরা সন্তানের তথ্য দেখতে পারেন এবং অ্যাডমিন লগইনের মাধ্যমে হাজিরা মেশিন পরিচালনা করা হয়।
       </p>
       <button type="button" onclick="switchTopSection('portal')"
               class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold">
@@ -562,6 +596,21 @@
       bar._t = setTimeout(() => bar.classList.add('hidden'), 3500);
     }
 
+    function syncAttendanceLockUI() {
+      const lockedCard = document.getElementById('attendance-locked-card');
+      const machinePanel = document.getElementById('attendance-machine-panel');
+      if (!lockedCard || !machinePanel) return;
+
+      if (isAdminLoggedIn) {
+        lockedCard.classList.add('hidden');
+        machinePanel.classList.remove('hidden');
+      } else {
+        stopQrCamera();
+        lockedCard.classList.remove('hidden');
+        machinePanel.classList.add('hidden');
+      }
+    }
+
     // Admin Login Controls
     function openAdminLoginModal() {
       document.getElementById('admin-login-modal').classList.remove('hidden');
@@ -583,7 +632,10 @@
         document.getElementById('btn-admin-login-top').classList.add('hidden');
         document.getElementById('btn-admin-logout-top').classList.remove('hidden');
         document.getElementById('admin-status-pill').classList.remove('hidden');
-        showSystemNotice('অ্যাডমিন লগইন সম্পন্ন হয়েছে।');
+        syncAttendanceLockUI();
+        switchTopSection('portal');
+        openPortalTab('attendance');
+        showSystemNotice('অ্যাডমিন লগইন সম্পন্ন হয়েছে। হাজিরা মেশিন সক্রিয়।');
       } else {
         showSystemNotice('ভুল ইউজার বা পাসওয়ার্ড! (ডেমো: admin / 1234)');
       }
@@ -594,7 +646,18 @@
       document.getElementById('btn-admin-login-top').classList.remove('hidden');
       document.getElementById('btn-admin-logout-top').classList.add('hidden');
       document.getElementById('admin-status-pill').classList.add('hidden');
-      showSystemNotice('অ্যাডমিন সেশন লগআউট হয়েছে।');
+      syncAttendanceLockUI();
+      openPortalTab('fees');
+      showSystemNotice('অ্যাডমিন লগআউট হয়েছে এবং হাজিরা মেশিন লক করা হয়েছে।');
+    }
+
+    function handleAttendanceMachineAccess() {
+      switchTopSection('portal');
+      openPortalTab('attendance');
+      syncAttendanceLockUI();
+      if (!isAdminLoggedIn) {
+        showSystemNotice('বাড়ি থেকে হাজিরা বন্ধ রাখতে হাজিরা মেশিন শুধু অ্যাডমিনের জন্য সংরক্ষিত।');
+      }
     }
 
     function switchTopSection(sec) {
@@ -614,6 +677,7 @@
           : 'portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100';
       });
 
+      if (tabName === 'attendance') syncAttendanceLockUI();
       if (tabName === 'results') renderStudentQrCards();
       if (tabName === 'fees') renderStudentDatalist();
     }
@@ -643,6 +707,12 @@
     }
 
     function processAttendancePunch(rawInput) {
+      if (!isAdminLoggedIn) {
+        showSystemNotice('অনুমতি নেই: হাজিরা পাঞ্চ করতে Admin Login প্রয়োজন।');
+        openAdminLoginModal();
+        return;
+      }
+
       const student = findStudentByRollOrId(rawInput);
       if (!student) {
         showSystemNotice(`"${rawInput}" রোল বা আইডি পাওয়া যায়নি।`);
@@ -693,6 +763,10 @@
     }
 
     function resetTodayAttendanceDemo() {
+      if (!isAdminLoggedIn) {
+        openAdminLoginModal();
+        return;
+      }
       const today = getTodayKey();
       appState.students.forEach((s) => {
         if (s.attendanceByDate?.[today]) delete s.attendanceByDate[today];
@@ -704,6 +778,10 @@
     }
 
     async function startQrCamera() {
+      if (!isAdminLoggedIn) {
+        openAdminLoginModal();
+        return;
+      }
       const readerEl = document.getElementById('qr-reader');
       if (!readerEl || typeof Html5Qrcode === 'undefined') {
         showSystemNotice('QR স্ক্যানার লোড হয়নি।');
@@ -737,6 +815,35 @@
       isCameraRunning = false;
       const readerEl = document.getElementById('qr-reader');
       if (readerEl) readerEl.innerHTML = 'ক্যামেরা বন্ধ';
+    }
+
+    function handleGuardianLookup(e) {
+      e.preventDefault();
+      const inp = document.getElementById('guardian-lookup-input');
+      const resBox = document.getElementById('guardian-student-result');
+      if (!inp || !resBox) return;
+
+      const st = findStudentByRollOrId(inp.value);
+      if (!st) {
+        resBox.innerHTML = `<div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-700 font-medium">"${inp.value}" পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      const rec = st.attendanceByDate?.[getTodayKey()];
+      const status = rec?.status || 'none';
+      const attText =
+        status === 'in' ? `প্রবেশ করেছে (${rec.inTime || ''})` :
+        status === 'out' ? `প্রবেশ: ${rec.inTime || '-'} • ছুটি: ${rec.outTime || ''}` :
+        'আজ এখনো প্রবেশ করেনি';
+
+      resBox.innerHTML = `
+        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div><span class="text-slate-500 text-xs">শিক্ষার্থী</span><p class="font-bold text-slate-900">${st.name}</p><p class="text-xs text-slate-600">${st.className} • রোল: ${toBanglaDigits(st.roll)}</p></div>
+          <div><span class="text-slate-500 text-xs">আজকের হাজিরা</span><p class="font-bold text-emerald-800">${attText}</p></div>
+          <div><span class="text-slate-500 text-xs">বকেয়া</span><p class="font-bold ${st.due > 0 ? 'text-rose-600' : 'text-emerald-700'}">${formatMoneyBn(st.due)}</p></div>
+          <div><span class="text-slate-500 text-xs">GPA</span><p class="font-bold text-blue-800">${toBanglaDigits(st.gpa)}</p></div>
+        </div>
+      `;
     }
 
     function payStudentDueDirectly(studentId) {
@@ -997,10 +1104,6 @@
           <h4 class="text-sm font-bold text-slate-800">${s.name}</h4>
           <p class="text-xs text-slate-500">রোল: ${toBanglaDigits(s.roll)} • ${s.className}</p>
           <p class="text-xs font-semibold text-blue-700">GPA: ${toBanglaDigits(s.gpa)}</p>
-          <button type="button" onclick="openPortalTab('attendance'); processAttendancePunch('${s.roll}');"
-                  class="mt-1 px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-[11px] font-bold">
-            টেস্ট পাঞ্চ (${toBanglaDigits(s.roll)})
-          </button>
         `;
 
         const qrBox = document.createElement('div');
@@ -1030,6 +1133,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       seedInitialTodayDemoAttendance();
       renderAll();
+      syncAttendanceLockUI();
       openPortalTab('fees');
     });
   </script>
