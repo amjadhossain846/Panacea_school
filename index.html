@@ -925,6 +925,8 @@
   <script>
     const STORAGE_KEY_DATE_RECORDS = 'pehs_attendance_date_records_v1';
     const STORAGE_KEY_STUDENTS = 'pehs_students_roster_v1';
+    const STORAGE_KEY_SERIAL_IDS = 'pehs_attendance_serial_v1';
+    const STORAGE_KEY_META = 'pehs_portal_meta_v1';
     const PUNCH_COOLDOWN_MS = 4000;
     const MAX_SMS_CARDS = 2;
     const lastPunchTimeMap = new Map();
@@ -1072,6 +1074,41 @@
       } catch (e) {}
     }
 
+    function persistSerialAndMetaToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_SERIAL_IDS, JSON.stringify({
+          date: getTodayKey(),
+          ids: appState.attendanceSerialIds
+        }));
+        localStorage.setItem(STORAGE_KEY_META, JSON.stringify({
+          admissionCount: appState.admissionCount,
+          activeAdminOption
+        }));
+      } catch (e) {}
+    }
+
+    function loadSerialAndMetaFromStorage() {
+      try {
+        const rawSerial = localStorage.getItem(STORAGE_KEY_SERIAL_IDS);
+        if (rawSerial) {
+          const parsed = JSON.parse(rawSerial);
+          if (parsed && parsed.date === getTodayKey() && Array.isArray(parsed.ids)) {
+            appState.attendanceSerialIds = parsed.ids;
+          }
+        }
+        const rawMeta = localStorage.getItem(STORAGE_KEY_META);
+        if (rawMeta) {
+          const meta = JSON.parse(rawMeta);
+          if (typeof meta.admissionCount === 'number' && meta.admissionCount >= 1) {
+            appState.admissionCount = meta.admissionCount;
+          }
+          if (['scan', 'result', 'student', 'records'].includes(meta.activeAdminOption)) {
+            activeAdminOption = meta.activeAdminOption;
+          }
+        }
+      } catch (e) {}
+    }
+
     function upsertDateRecordEntry(dateKey, entry) {
       if (!appState.savedRecordsByDate[dateKey]) {
         appState.savedRecordsByDate[dateKey] = [];
@@ -1088,6 +1125,21 @@
 
     function seedInitialTodayDemoAttendance() {
       const today = getTodayKey();
+      const hasAnySavedToday =
+        (Array.isArray(appState.savedRecordsByDate[today]) && appState.savedRecordsByDate[today].length > 0) ||
+        appState.students.some((s) => s.attendanceByDate && s.attendanceByDate[today]);
+
+      if (hasAnySavedToday) {
+        appState.students.forEach((s) => {
+          const stToday = s.attendanceByDate?.[today];
+          if (stToday && ['in', 'out'].includes(stToday.status) && !appState.attendanceSerialIds.includes(s.id)) {
+            appState.attendanceSerialIds.push(s.id);
+          }
+        });
+        persistSerialAndMetaToStorage();
+        return;
+      }
+
       const seededIds = ['PEHS-101', 'PEHS-102', 'PEHS-103', 'PEHS-104'];
       appState.attendanceSerialIds = [];
 
@@ -1124,6 +1176,9 @@
           outTime: null
         });
       }
+
+      persistStudentsToStorage();
+      persistSerialAndMetaToStorage();
     }
 
     function getStudentTodayStatus(student) {
@@ -1195,12 +1250,11 @@
       const p = String(document.getElementById('admin-password').value || '').trim();
       if (u === ADMIN_USER && p === ADMIN_PASS) {
         isAdminLoggedIn = true;
-        activeAdminOption = 'scan';
         document.getElementById('admin-password').value = '';
         closeAdminLoginModal();
         syncAdminHeaderUI();
         switchTopSection('admin');
-        openAdminOption('scan');
+        openAdminOption(activeAdminOption || 'scan');
         showSystemNotice('অ্যাডমিন লগইন সফল! আলাদা বাটনে ক্লিক করে অপশনগুলো চালু করুন।');
       } else {
         showSystemNotice('ভুল ইউজার বা পাসওয়ার্ড! (ডেমো: admin / 1234)');
@@ -1234,6 +1288,7 @@
       }
 
       activeAdminOption = optionKey;
+      persistSerialAndMetaToStorage();
 
       const panels = {
         scan: document.getElementById('admin-panel-scan'),
@@ -1842,6 +1897,7 @@
 
         student.attendanceByDate[today] = cur;
         persistStudentsToStorage();
+        persistSerialAndMetaToStorage();
 
         upsertDateRecordEntry(today, {
           type: 'student',
@@ -2378,8 +2434,9 @@
         totalMarks: '-',
         attendanceByDate: {}
       });
-      persistStudentsToStorage();
       appState.admissionCount += 1;
+      persistStudentsToStorage();
+      persistSerialAndMetaToStorage();
       e.target.reset();
       renderAll();
       showSystemNotice(`${name}-এর ভর্তি আবেদন সম্পন্ন হয়েছে (রোল: ${toBanglaDigits(nextRoll)})।`);
@@ -2608,6 +2665,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       loadStudentsFromStorage();
       loadDateRecordsFromStorage();
+      loadSerialAndMetaFromStorage();
       seedInitialTodayDemoAttendance();
       document.getElementById('admin-record-date').value = getTodayKey();
       renderAll();
