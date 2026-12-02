@@ -321,31 +321,117 @@
         </div>
       </div>
 
-      <!-- SUB-TAB 2: FEES & DUES -->
-      <div id="subtab-fees" class="admin-subtab hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-lg font-bold text-slate-800">শিক্ষার্থীদের বেতন ও বকেয়া হিসাব</h3>
-            <p class="text-xs text-slate-500">
-              টাকার পরিমাণ লিখে "জমা দিন" চাপুন, অথবা "+ মাসিক বেতন" দিয়ে নতুন বেতন যোগ করুন
-            </p>
+      <!-- SUB-TAB 2: FEES & DUES (Dedicated Payment Option) -->
+      <div id="subtab-fees" class="admin-subtab hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Dedicated Fee Payment Form -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div>
+              <h3 class="text-lg font-bold text-slate-800">বেতন জমা দিন (আলাদা ফর্ম)</h3>
+              <p class="text-xs text-slate-500">
+                শিক্ষার্থীর নাম, রোল/আইডি, শ্রেণি, পেমেন্ট মাধ্যম ও TrxID বসিয়ে বেতন জমা দিন
+              </p>
+            </div>
+
+            <form onsubmit="submitDedicatedFeePayment(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম *</label>
+                <input type="text" id="fee-student-name" list="student-name-datalist" required
+                       placeholder="শিক্ষার্থীর নাম লিখুন বা সিলেক্ট করুন"
+                       onchange="autofillStudentByName(this.value)"
+                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <datalist id="student-name-datalist"></datalist>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">ক্লাস রোল / আইডি নং *</label>
+                  <input type="text" id="fee-roll-id" required
+                         placeholder="যেমন: 101 বা PEHS-101"
+                         onchange="autofillStudentByRollOrId(this.value)"
+                         class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">শ্রেণি *</label>
+                  <select id="fee-class" required
+                          class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <option value="">শ্রেণি নির্বাচন করুন</option>
+                    <option value="প্লে">প্লে</option>
+                    <option value="নার্সারি">নার্সারি</option>
+                    <option value="১ম শ্রেণি">১ম শ্রেণি</option>
+                    <option value="২য় শ্রেণি">২য় শ্রেণি</option>
+                    <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
+                    <option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
+                    <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">পেমেন্ট সিস্টেম *</label>
+                  <select id="fee-payment-method" required
+                          class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <option value="নগদ (Cash)">নগদ (Cash)</option>
+                    <option value="বিকাশ (bKash)">বিকাশ (bKash)</option>
+                    <option value="নগদ ওয়ালেট (Nagad)">নগদ ওয়ালেট (Nagad)</option>
+                    <option value="রকেট (Rocket)">রকেট (Rocket)</option>
+                    <option value="ব্যাংক ট্রান্সফার">ব্যাংক ট্রান্সফার</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">জমার পরিমাণ (টাকা) *</label>
+                  <input type="text" id="fee-amount" required
+                         placeholder="যেমন: 500 বা ৫০০"
+                         class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">TrxID / রেফারেন্স নম্বর</label>
+                <input type="text" id="fee-trx-id"
+                       placeholder="যেমন: TRX987654321 (নগদ হলে CASH লিখতে পারেন)"
+                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+
+              <button type="submit"
+                      class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow transition">
+                বেতন জমা নিশ্চিত করুন
+              </button>
+            </form>
           </div>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
-                <th class="py-3 px-3">রোল</th>
-                <th class="py-3 px-3">শিক্ষার্থীর নাম</th>
-                <th class="py-3 px-3">শ্রেণি</th>
-                <th class="py-3 px-3">মাসিক বেতন</th>
-                <th class="py-3 px-3">বকেয়া</th>
-                <th class="py-3 px-3">বেতন জমা দিন</th>
-                <th class="py-3 px-3 text-right">অন্যান্য</th>
-              </tr>
-            </thead>
-            <tbody id="fees-table-body" class="divide-y divide-slate-100"></tbody>
-          </table>
+
+          <!-- Right: Student Dues & Payment Receipt History -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-slate-800">শিক্ষার্থীদের বকেয়া তালিকা</h3>
+                <span class="text-xs text-slate-500">নাম বা রোলে চাপলে ফর্মে অটো-ফিল হবে</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
+                      <th class="py-2.5 px-3">রোল / আইডি</th>
+                      <th class="py-2.5 px-3">নাম</th>
+                      <th class="py-2.5 px-3">শ্রেণি</th>
+                      <th class="py-2.5 px-3">মাসিক</th>
+                      <th class="py-2.5 px-3">বকেয়া</th>
+                      <th class="py-2.5 px-3 text-right">ফর্মে নিন</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fees-table-body" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+              <h3 class="text-base font-bold text-slate-800">সাম্প্রতিক বেতন জমার তালিকা (TrxID সহ)</h3>
+              <div id="fee-transactions-list" class="space-y-2.5 max-h-[260px] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -594,6 +680,18 @@
 
     const appState = {
       students: JSON.parse(JSON.stringify(initialStudents)),
+      feeTransactions: [
+        {
+          id: 'TXN-1',
+          studentName: 'মোছা: নুসরাত জাহান',
+          rollOrId: '104 / PEHS-104',
+          className: '৪র্থ শ্রেণি',
+          method: 'বিকাশ (bKash)',
+          trxId: 'BKS84920174',
+          amount: 700,
+          time: 'আজ সকাল ০৯:১৫ AM'
+        }
+      ],
       notices: [
         {
           id: 1,
@@ -887,51 +985,89 @@
 
       if (tabName === 'results') {
         renderStudentQrCards();
+      } else if (tabName === 'fees') {
+        renderStudentDatalist();
       }
     }
 
-    // Fees Actions: কাস্টম টাকা জমা, মাসিক বেতন যোগ ও পূর্ণ পরিশোধ
-    function payCustomFee(studentId) {
+    // Dedicated Fee Payment Logic
+    function autofillStudentByName(nameVal) {
+      const clean = String(nameVal || '').trim();
+      if (!clean) return;
+      const found = appState.students.find((s) => s.name === clean);
+      if (found) {
+        document.getElementById('fee-roll-id').value = found.roll;
+        document.getElementById('fee-class').value = found.className;
+      }
+    }
+
+    function autofillStudentByRollOrId(val) {
+      const found = findStudentByRollOrId(val);
+      if (found) {
+        document.getElementById('fee-student-name').value = found.name;
+        document.getElementById('fee-class').value = found.className;
+      }
+    }
+
+    function loadStudentIntoFeeForm(studentId) {
       const st = appState.students.find((s) => s.id === studentId);
       if (!st) return;
+      document.getElementById('fee-student-name').value = st.name;
+      document.getElementById('fee-roll-id').value = st.roll;
+      document.getElementById('fee-class').value = st.className;
+      document.getElementById('fee-amount').value = st.due > 0 ? Math.min(st.due, st.monthlyFee) : st.monthlyFee;
+      showSystemNotice(`${st.name}-এর তথ্য ফর্মে বসানো হয়েছে।`);
+    }
 
-      const inputEl = document.getElementById(`fee-input-${studentId}`);
-      const rawVal = inputEl ? inputEl.value : '';
-      const amount = parseFlexibleNumber(rawVal);
+    function submitDedicatedFeePayment(event) {
+      event.preventDefault();
 
+      const studentName = document.getElementById('fee-student-name').value.trim();
+      const rollOrIdRaw = document.getElementById('fee-roll-id').value.trim();
+      const className = document.getElementById('fee-class').value.trim();
+      const paymentMethod = document.getElementById('fee-payment-method').value;
+      const amountRaw = document.getElementById('fee-amount').value;
+      const trxIdRaw = document.getElementById('fee-trx-id').value.trim();
+
+      const amount = parseFlexibleNumber(amountRaw);
+      if (!studentName || !rollOrIdRaw || !className) {
+        showSystemNotice('শিক্ষার্থীর নাম, রোল/আইডি এবং শ্রেণি পূরণ করুন।');
+        return;
+      }
       if (!Number.isFinite(amount) || amount <= 0) {
-        showSystemNotice('অনুগ্রহ করে বৈধ টাকার পরিমাণ লিখুন।');
+        showSystemNotice('সঠিক টাকার পরিমাণ লিখুন।');
         return;
       }
 
-      if (st.due <= 0) {
-        showSystemNotice(`${st.name}-এর কোনো বকেয়া নেই।`);
-        return;
+      let matchedStudent =
+        findStudentByRollOrId(rollOrIdRaw) ||
+        appState.students.find((s) => s.name.trim() === studentName);
+
+      if (matchedStudent) {
+        matchedStudent.className = className;
+        matchedStudent.due = Math.max(0, Number(matchedStudent.due || 0) - amount);
       }
 
-      const paid = Math.min(amount, st.due);
-      st.due -= paid;
-      if (inputEl) inputEl.value = '';
-      renderAll();
-      showSystemNotice(`${st.name}-এর ${formatMoneyBn(paid)} বেতন জমা হয়েছে। অবশিষ্ট বকেয়া: ${formatMoneyBn(st.due)}`);
-    }
+      const finalTrxId =
+        trxIdRaw ||
+        (paymentMethod.includes('নগদ (Cash)')
+          ? `CASH-${Math.floor(100000 + Math.random() * 900000)}`
+          : `TRX-${Math.floor(10000000 + Math.random() * 90000000)}`);
 
-    function addMonthlyFeeToDue(studentId) {
-      const st = appState.students.find((s) => s.id === studentId);
-      if (!st) return;
-      const addAmt = Number(st.monthlyFee || 500);
-      st.due = Number(st.due || 0) + addAmt;
-      renderAll();
-      showSystemNotice(`${st.name}-এর বকেয়ায় ${formatMoneyBn(addAmt)} মাসিক বেতন যুক্ত হয়েছে।`);
-    }
+      appState.feeTransactions.unshift({
+        id: `TXN-${Date.now()}`,
+        studentName,
+        rollOrId: matchedStudent ? `${matchedStudent.roll} (${matchedStudent.id})` : rollOrIdRaw,
+        className,
+        method: paymentMethod,
+        trxId: finalTrxId,
+        amount,
+        time: formatNowTime()
+      });
 
-    function clearFullDue(studentId) {
-      const st = appState.students.find((s) => s.id === studentId);
-      if (!st || st.due <= 0) return;
-      const cleared = st.due;
-      st.due = 0;
+      event.target.reset();
       renderAll();
-      showSystemNotice(`${st.name}-এর সম্পূর্ণ ${formatMoneyBn(cleared)} বকেয়া পরিশোধ দেখানো হয়েছে।`);
+      showSystemNotice(`${studentName}-এর ${formatMoneyBn(amount)} (${paymentMethod}, TrxID: ${finalTrxId}) জমা হয়েছে।`);
     }
 
     // Notices Actions
@@ -1044,41 +1180,63 @@
       });
     }
 
+    function renderStudentDatalist() {
+      const dl = document.getElementById('student-name-datalist');
+      if (!dl) return;
+      dl.innerHTML = '';
+      appState.students.forEach((s) => {
+        const opt = document.createElement('option');
+        opt.value = s.name;
+        dl.appendChild(opt);
+      });
+    }
+
     function renderFeesTable() {
       const tbody = document.getElementById('fees-table-body');
       tbody.innerHTML = '';
       appState.students.forEach((s) => {
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td class="py-2.5 px-3 font-semibold text-slate-700">${toBanglaDigits(s.roll)}</td>
+          <td class="py-2.5 px-3 font-semibold text-slate-700">${toBanglaDigits(s.roll)} <span class="text-[11px] text-slate-400">(${s.id})</span></td>
           <td class="py-2.5 px-3 font-medium text-slate-800">${s.name}</td>
           <td class="py-2.5 px-3 text-slate-600">${s.className}</td>
           <td class="py-2.5 px-3 text-slate-700">${formatMoneyBn(s.monthlyFee)}</td>
           <td class="py-2.5 px-3 font-bold ${s.due > 0 ? 'text-rose-600' : 'text-emerald-700'}">${formatMoneyBn(s.due)}</td>
-          <td class="py-2.5 px-3">
-            <div class="flex items-center gap-1.5">
-              <input type="text" id="fee-input-${s.id}" placeholder="টাকা"
-                     class="w-20 px-2 py-1 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-              <button onclick="payCustomFee('${s.id}')"
-                      class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white whitespace-nowrap">
-                জমা দিন
-              </button>
-            </div>
-          </td>
           <td class="py-2.5 px-3 text-right">
-            <div class="inline-flex items-center gap-1.5">
-              <button onclick="addMonthlyFeeToDue('${s.id}')"
-                      class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-100 hover:bg-amber-200 text-amber-900 whitespace-nowrap">
-                + বেতন
-              </button>
-              <button onclick="clearFullDue('${s.id}')"
-                      class="px-2 py-1 rounded-lg text-[11px] font-semibold ${s.due > 0 ? 'bg-slate-800 hover:bg-slate-700 text-white' : 'bg-slate-100 text-slate-400 cursor-default'} whitespace-nowrap">
-                ${s.due > 0 ? 'সব শোধ' : 'পরিশোধিত'}
-              </button>
-            </div>
+            <button onclick="loadStudentIntoFeeForm('${s.id}')"
+                    class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 whitespace-nowrap">
+              ফর্মে নিন
+            </button>
           </td>
         `;
         tbody.appendChild(tr);
+      });
+    }
+
+    function renderFeeTransactions() {
+      const box = document.getElementById('fee-transactions-list');
+      if (!box) return;
+      box.innerHTML = '';
+
+      if (!appState.feeTransactions.length) {
+        box.innerHTML = `<p class="text-xs text-slate-500">এখনো কোনো বেতন জমার রেকর্ড নেই।</p>`;
+        return;
+      }
+
+      appState.feeTransactions.forEach((t) => {
+        const div = document.createElement('div');
+        div.className = 'p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2 text-xs';
+        div.innerHTML = `
+          <div class="space-y-0.5">
+            <p class="font-bold text-slate-800 text-sm">${t.studentName} <span class="text-xs font-normal text-slate-500">(${t.className} • ${t.rollOrId})</span></p>
+            <p class="text-slate-600">মাধ্যম: <span class="font-semibold text-slate-800">${t.method}</span> • TrxID: <span class="font-mono font-bold text-emerald-700">${t.trxId}</span></p>
+            <p class="text-[11px] text-slate-400">সময়: ${t.time}</p>
+          </div>
+          <div class="text-right">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-sm">${formatMoneyBn(t.amount)}</span>
+          </div>
+        `;
+        box.appendChild(div);
       });
     }
 
@@ -1158,7 +1316,9 @@
     function renderAll() {
       renderStats();
       renderAttendanceLog();
+      renderStudentDatalist();
       renderFeesTable();
+      renderFeeTransactions();
       renderNotices();
       renderAdmissions();
       if (typeof lucide !== 'undefined') {
