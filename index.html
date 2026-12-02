@@ -326,19 +326,22 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-lg font-bold text-slate-800">শিক্ষার্থীদের বেতন ও বকেয়া হিসাব</h3>
-            <p class="text-xs text-slate-500">বকেয়া পরিশোধ বা নতুন বেতন যুক্ত করলে মোট বকেয়া স্বয়ংক্রিয়ভাবে আপডেট হবে</p>
+            <p class="text-xs text-slate-500">
+              টাকার পরিমাণ লিখে "জমা দিন" চাপুন, অথবা "+ মাসিক বেতন" দিয়ে নতুন বেতন যোগ করুন
+            </p>
           </div>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
-                <th class="py-3 px-3">রোল / আইডি</th>
+                <th class="py-3 px-3">রোল</th>
                 <th class="py-3 px-3">শিক্ষার্থীর নাম</th>
                 <th class="py-3 px-3">শ্রেণি</th>
                 <th class="py-3 px-3">মাসিক বেতন</th>
                 <th class="py-3 px-3">বকেয়া</th>
-                <th class="py-3 px-3 text-right">অ্যাকশন</th>
+                <th class="py-3 px-3">বেতন জমা দিন</th>
+                <th class="py-3 px-3 text-right">অন্যান্য</th>
               </tr>
             </thead>
             <tbody id="fees-table-body" class="divide-y divide-slate-100"></tbody>
@@ -619,7 +622,6 @@
 
     function seedInitialTodayDemoAttendance() {
       const today = getTodayKey();
-      // শুরুতে ৪ জন উপস্থিত ('in') এবং ২ জন অনুপস্থিত ('none')
       ['PEHS-101', 'PEHS-102', 'PEHS-103', 'PEHS-104'].forEach((id, idx) => {
         const st = appState.students.find((s) => s.id === id);
         if (st) {
@@ -648,6 +650,13 @@
     function toBanglaDigits(num) {
       const map = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
       return String(num).replace(/\d/g, (d) => map[Number(d)]);
+    }
+
+    function parseFlexibleNumber(val) {
+      const map = { '০': '0', '১': '1', '২': '2', '৩': '3', '৪': '4', '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9' };
+      const normalized = String(val || '').replace(/[০-৯]/g, (ch) => map[ch] || ch).trim();
+      const num = Number(normalized);
+      return Number.isFinite(num) ? num : NaN;
     }
 
     function formatMoneyBn(amount) {
@@ -683,7 +692,6 @@
       ) || null;
     }
 
-    // মূল হাজিরা লজিক: প্রথম স্ক্যানে 'প্রবেশ করেছে', আগে 'in' থাকলে দ্বিতীয় স্ক্যানে 'ছুটি গেছে'
     function processAttendancePunch(rawInput) {
       const cleanRaw = String(rawInput || '').trim().toUpperCase();
       if (!cleanRaw) {
@@ -728,7 +736,6 @@
       renderAll();
     }
 
-    // সর্বোচ্চ ২টি SMS কার্ড দেখাবে
     function pushLimitedSmsNotification(student, messageText) {
       const container = document.getElementById('sms-toast-container');
       if (!container) return;
@@ -795,7 +802,6 @@
       showSystemNotice('আজকের হাজিরা ডেমো পূর্বাবস্থায় রিসেট করা হয়েছে।');
     }
 
-    // Camera QR Scanner
     async function startQrCamera() {
       const readerEl = document.getElementById('qr-reader');
       if (!readerEl) return;
@@ -842,7 +848,6 @@
       }
     }
 
-    // Navigation & Tabs
     function switchMainMode(mode) {
       document.getElementById('view-admin').classList.toggle('hidden', mode !== 'admin');
       document.getElementById('view-website').classList.toggle('hidden', mode !== 'website');
@@ -885,18 +890,48 @@
       }
     }
 
-    // Fees Actions
-    function payStudentDue(studentId) {
+    // Fees Actions: কাস্টম টাকা জমা, মাসিক বেতন যোগ ও পূর্ণ পরিশোধ
+    function payCustomFee(studentId) {
       const st = appState.students.find((s) => s.id === studentId);
       if (!st) return;
+
+      const inputEl = document.getElementById(`fee-input-${studentId}`);
+      const rawVal = inputEl ? inputEl.value : '';
+      const amount = parseFlexibleNumber(rawVal);
+
+      if (!Number.isFinite(amount) || amount <= 0) {
+        showSystemNotice('অনুগ্রহ করে বৈধ টাকার পরিমাণ লিখুন।');
+        return;
+      }
+
       if (st.due <= 0) {
         showSystemNotice(`${st.name}-এর কোনো বকেয়া নেই।`);
         return;
       }
-      const payAmount = Math.min(st.due, st.monthlyFee || 500);
-      st.due -= payAmount;
+
+      const paid = Math.min(amount, st.due);
+      st.due -= paid;
+      if (inputEl) inputEl.value = '';
       renderAll();
-      showSystemNotice(`${st.name}-এর ${formatMoneyBn(payAmount)} বকেয়া পরিশোধ রেকর্ড হয়েছে।`);
+      showSystemNotice(`${st.name}-এর ${formatMoneyBn(paid)} বেতন জমা হয়েছে। অবশিষ্ট বকেয়া: ${formatMoneyBn(st.due)}`);
+    }
+
+    function addMonthlyFeeToDue(studentId) {
+      const st = appState.students.find((s) => s.id === studentId);
+      if (!st) return;
+      const addAmt = Number(st.monthlyFee || 500);
+      st.due = Number(st.due || 0) + addAmt;
+      renderAll();
+      showSystemNotice(`${st.name}-এর বকেয়ায় ${formatMoneyBn(addAmt)} মাসিক বেতন যুক্ত হয়েছে।`);
+    }
+
+    function clearFullDue(studentId) {
+      const st = appState.students.find((s) => s.id === studentId);
+      if (!st || st.due <= 0) return;
+      const cleared = st.due;
+      st.due = 0;
+      renderAll();
+      showSystemNotice(`${st.name}-এর সম্পূর্ণ ${formatMoneyBn(cleared)} বকেয়া পরিশোধ দেখানো হয়েছে।`);
     }
 
     // Notices Actions
@@ -1015,16 +1050,32 @@
       appState.students.forEach((s) => {
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td class="py-2.5 px-3 font-semibold text-slate-700">${toBanglaDigits(s.roll)} (${s.id})</td>
+          <td class="py-2.5 px-3 font-semibold text-slate-700">${toBanglaDigits(s.roll)}</td>
           <td class="py-2.5 px-3 font-medium text-slate-800">${s.name}</td>
           <td class="py-2.5 px-3 text-slate-600">${s.className}</td>
           <td class="py-2.5 px-3 text-slate-700">${formatMoneyBn(s.monthlyFee)}</td>
           <td class="py-2.5 px-3 font-bold ${s.due > 0 ? 'text-rose-600' : 'text-emerald-700'}">${formatMoneyBn(s.due)}</td>
+          <td class="py-2.5 px-3">
+            <div class="flex items-center gap-1.5">
+              <input type="text" id="fee-input-${s.id}" placeholder="টাকা"
+                     class="w-20 px-2 py-1 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <button onclick="payCustomFee('${s.id}')"
+                      class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white whitespace-nowrap">
+                জমা দিন
+              </button>
+            </div>
+          </td>
           <td class="py-2.5 px-3 text-right">
-            <button onclick="payStudentDue('${s.id}')"
-                    class="px-3 py-1 rounded-lg text-xs font-bold ${s.due > 0 ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-slate-100 text-slate-400 cursor-default'}">
-              ${s.due > 0 ? 'বকেয়া পরিশোধ' : 'পরিশোধিত'}
-            </button>
+            <div class="inline-flex items-center gap-1.5">
+              <button onclick="addMonthlyFeeToDue('${s.id}')"
+                      class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-100 hover:bg-amber-200 text-amber-900 whitespace-nowrap">
+                + বেতন
+              </button>
+              <button onclick="clearFullDue('${s.id}')"
+                      class="px-2 py-1 rounded-lg text-[11px] font-semibold ${s.due > 0 ? 'bg-slate-800 hover:bg-slate-700 text-white' : 'bg-slate-100 text-slate-400 cursor-default'} whitespace-nowrap">
+                ${s.due > 0 ? 'সব শোধ' : 'পরিশোধিত'}
+              </button>
+            </div>
           </td>
         `;
         tbody.appendChild(tr);
