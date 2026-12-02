@@ -291,16 +291,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label for="res-up-class" class="block text-xs font-semibold text-slate-700 mb-1">শ্রেণি *</label>
-                  <select id="res-up-class" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm">
-                    <option value="">শ্রেণি নির্বাচন</option>
-                    <option value="প্লে">প্লে</option>
-                    <option value="নার্সারি">নার্সারি</option>
-                    <option value="১ম শ্রেণি">১ম শ্রেণি</option>
-                    <option value="২য় শ্রেণি">২য় শ্রেণি</option>
-                    <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
-                    <option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
-                    <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
-                  </select>
+                  <select id="res-up-class" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm class-select-all"></select>
                 </div>
                 <div>
                   <label for="res-up-exam" class="block text-xs font-semibold text-slate-700 mb-1">পরীক্ষার নাম</label>
@@ -407,16 +398,7 @@
                 </div>
                 <div>
                   <label for="upload-stu-class" class="block text-xs font-semibold text-slate-700 mb-1">শ্রেণি *</label>
-                  <select id="upload-stu-class" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm">
-                    <option value="">শ্রেণি নির্বাচন</option>
-                    <option value="প্লে">প্লে</option>
-                    <option value="নার্সারি">নার্সারি</option>
-                    <option value="১ম শ্রেণি">১ম শ্রেণি</option>
-                    <option value="২য় শ্রেণি">২য় শ্রেণি</option>
-                    <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
-                    <option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
-                    <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
-                  </select>
+                  <select id="upload-stu-class" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm class-select-all"></select>
                 </div>
               </div>
 
@@ -605,10 +587,14 @@
               প্যানাসিয়া এডুকেয়ার হোম স্কুল — ডিজিটাল পোর্টাল
             </h2>
             <p class="text-xs sm:text-sm text-emerald-100">
-              প্রধান শিক্ষক: মো: আমজাদ হোসেন • আজকের হাজিরা, বেতন ও বকেয়া, নোটিশ, রেজাল্ট ও ভর্তি আবেদন
+              প্রধান শিক্ষক: মো: আমজাদ হোসেন • শ্রেণিভিত্তিক শিক্ষার্থী, আজকের হাজিরা, বেতন ও বকেয়া, নোটিশ, রেজাল্ট ও ভর্তি আবেদন
             </p>
           </div>
           <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" onclick="openPortalTab('students', true)"
+                    class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm cursor-pointer">
+              শিক্ষার্থী তালিকা
+            </button>
             <button type="button" onclick="openPortalTab('admission', true)"
                     class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm cursor-pointer">
               + ভর্তি আবেদন
@@ -622,6 +608,10 @@
       </div>
 
       <div id="portal-tabs-bar" class="bg-white p-2 rounded-xl border border-slate-200 shadow-sm flex flex-wrap gap-2 no-print">
+        <button type="button" id="ptab-students" onclick="openPortalTab('students', true)"
+                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
+          শিক্ষার্থী
+        </button>
         <button type="button" id="ptab-attendance" onclick="openPortalTab('attendance', true)"
                 class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
           আজকের হাজিরা
@@ -660,6 +650,45 @@
         <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
           <p class="text-xs text-slate-500">মোট বকেয়া</p>
           <p id="stat-total-due" class="text-2xl sm:text-3xl font-bold text-amber-600 mt-1">৳৫,৯০০</p>
+        </div>
+      </div>
+
+      <!-- NEW SUBTAB: STUDENTS BY CLASS (প্লে থেকে ১০ম শ্রেণি) -->
+      <div id="ptab-view-students" class="portal-subtab hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800">শিক্ষার্থী তালিকা (শ্রেণি অনুযায়ী)</h3>
+            <p class="text-xs text-slate-500">নিচের যেকোনো শ্রেণির বাটনে ক্লিক করে ওই শ্রেণির সকল শিক্ষার্থীর নাম ও তথ্য দেখুন</p>
+          </div>
+          <div class="w-full sm:w-64">
+            <input type="text" id="class-student-search" oninput="renderClassStudentsView()"
+                   placeholder="নাম, রোল বা আইডি দিয়ে খুঁজুন..."
+                   class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+
+        <!-- Class Filter Buttons (প্লে থেকে ১০ম শ্রেণি) -->
+        <div id="class-filter-buttons" class="flex flex-wrap gap-2 no-print"></div>
+
+        <div id="selected-class-summary"
+             class="px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-semibold text-emerald-900">
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
+                <th class="py-3 px-3">ক্রমিক</th>
+                <th class="py-3 px-3">রোল</th>
+                <th class="py-3 px-3">আইডি</th>
+                <th class="py-3 px-3">শিক্ষার্থীর নাম</th>
+                <th class="py-3 px-3">শ্রেণি</th>
+                <th class="py-3 px-3">অভিভাবক ও মোবাইল</th>
+                <th class="py-3 px-3 text-right">বকেয়া / GPA</th>
+              </tr>
+            </thead>
+            <tbody id="class-students-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
         </div>
       </div>
 
@@ -711,16 +740,7 @@
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">শ্রেণি *</label>
-                <select id="fee-class" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
-                  <option value="">শ্রেণি নির্বাচন</option>
-                  <option value="প্লে">প্লে</option>
-                  <option value="নার্সারি">নার্সারি</option>
-                  <option value="১ম শ্রেণি">১ম শ্রেণি</option>
-                  <option value="২য় শ্রেণি">২য় শ্রেণি</option>
-                  <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
-                  <option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
-                  <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
-                </select>
+                <select id="fee-class" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm class-select-all"></select>
               </div>
             </div>
             <div class="grid grid-cols-2 gap-3">
@@ -801,16 +821,7 @@
           </div>
           <div>
             <label for="result-student-class" class="block text-xs font-semibold text-slate-700 mb-1">শ্রেণি *</label>
-            <select id="result-student-class" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm">
-              <option value="">শ্রেণি নির্বাচন</option>
-              <option value="প্লে">প্লে</option>
-              <option value="নার্সারি">নার্সারি</option>
-              <option value="১ম শ্রেণি">১ম শ্রেণি</option>
-              <option value="২য় শ্রেণি">২য় শ্রেণি</option>
-              <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
-              <option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
-              <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
-            </select>
+            <select id="result-student-class" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm class-select-all"></select>
           </div>
           <div>
             <label for="result-student-id" class="block text-xs font-semibold text-slate-700 mb-1">আইডি *</label>
@@ -839,15 +850,7 @@
             <input type="text" id="adm-name" required placeholder="শিক্ষার্থীর নাম"
                    class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
             <div class="grid grid-cols-2 gap-3">
-              <select id="adm-class" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
-                <option value="প্লে">প্লে</option>
-                <option value="নার্সারি">নার্সারি</option>
-                <option value="১ম শ্রেণি">১ম শ্রেণি</option>
-                <option value="২য় শ্রেণি">২য় শ্রেণি</option>
-                <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
-                <option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
-                <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
-              </select>
+              <select id="adm-class" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm class-select-all"></select>
               <input type="tel" id="adm-phone" required placeholder="017XXXXXXXX"
                      class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
             </div>
@@ -901,7 +904,7 @@
     <section id="section-demo" class="hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
       <h2 class="text-xl font-bold text-slate-800">ব্যানার ও সিস্টেম ডেমো</h2>
       <p class="text-sm text-slate-600">
-        প্যানাসিয়া এডুকেয়ার হোম স্কুলের ডিজিটাল পোর্টালে আজকের হাজিরা, বেতন ও বকেয়া, নোটিশ, রেজাল্ট ও ভর্তি আবেদন দেখা যায়।
+        প্যানাসিয়া এডুকেয়ার হোম স্কুলের ডিজিটাল পোর্টালে শ্রেণিভিত্তিক শিক্ষার্থী, আজকের হাজিরা, বেতন ও বকেয়া, নোটিশ, রেজাল্ট ও ভর্তি আবেদন দেখা যায়।
       </p>
       <button type="button" onclick="switchTopSection('portal')"
               class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold cursor-pointer">
@@ -922,6 +925,23 @@
     const PUNCH_COOLDOWN_MS = 4000;
     const MAX_SMS_CARDS = 2;
     const lastPunchTimeMap = new Map();
+
+    const CLASSES_PLAY_TO_10 = [
+      'প্লে',
+      'নার্সারি',
+      '১ম শ্রেণি',
+      '২য় শ্রেণি',
+      '৩য় শ্রেণি',
+      '৪র্থ শ্রেণি',
+      '৫ম শ্রেণি',
+      '৬ষ্ঠ শ্রেণি',
+      '৭ম শ্রেণি',
+      '৮ম শ্রেণি',
+      '৯ম শ্রেণি',
+      '১০ম শ্রেণি'
+    ];
+
+    let selectedClassFilter = 'প্লে';
 
     const ADMIN_USER = 'admin';
     const ADMIN_PASS = '1234';
@@ -969,6 +989,80 @@
       ],
       admissionCount: 1
     };
+
+    function populateAllClassSelects() {
+      document.querySelectorAll('select.class-select-all').forEach((sel) => {
+        const prev = sel.value;
+        sel.innerHTML = `<option value="">শ্রেণি নির্বাচন</option>` + CLASSES_PLAY_TO_10.map(
+          (cls) => `<option value="${escapeHtml(cls)}">${escapeHtml(cls)}</option>`
+        ).join('');
+        if (prev && CLASSES_PLAY_TO_10.includes(prev)) sel.value = prev;
+      });
+    }
+
+    function renderClassFilterButtons() {
+      const wrap = document.getElementById('class-filter-buttons');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+
+      CLASSES_PLAY_TO_10.forEach((cls) => {
+        const count = appState.students.filter((s) => s.className === cls).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          selectedClassFilter = cls;
+          renderClassStudentsView();
+        };
+        const active = selectedClassFilter === cls;
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow-sm cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer';
+        btn.textContent = `${cls} (${toBanglaDigits(count)})`;
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderClassStudentsView() {
+      renderClassFilterButtons();
+      const tbody = document.getElementById('class-students-tbody');
+      const summary = document.getElementById('selected-class-summary');
+      const q = normalizeDigitsToLatin(document.getElementById('class-student-search')?.value || '').toLowerCase();
+
+      const classList = appState.students.filter((s) => s.className === selectedClassFilter);
+      const filtered = q
+        ? classList.filter((s) =>
+            String(s.name).toLowerCase().includes(q) ||
+            String(s.roll).toLowerCase().includes(q) ||
+            String(s.id).toLowerCase().includes(q)
+          )
+        : classList;
+
+      if (summary) {
+        summary.textContent = `নির্বাচিত শ্রেণি: ${selectedClassFilter} • মোট শিক্ষার্থী: ${toBanglaDigits(classList.length)} জন ${q ? `• মিলছে: ${toBanglaDigits(filtered.length)} জন` : ''}`;
+      }
+
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 px-3 text-center text-slate-500">${escapeHtml(selectedClassFilter)}-এ কোনো শিক্ষার্থী পাওয়া যায়নি।</td></tr>`;
+        return;
+      }
+
+      filtered.forEach((s, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-3 px-3 font-bold text-slate-700">${toBanglaDigits(idx + 1)}</td>
+          <td class="py-3 px-3 font-bold text-slate-900">${toBanglaDigits(s.roll)}</td>
+          <td class="py-3 px-3 font-semibold text-emerald-800">${escapeHtml(s.id)}</td>
+          <td class="py-3 px-3 font-bold text-slate-900">${escapeHtml(s.name)}</td>
+          <td class="py-3 px-3 text-slate-600">${escapeHtml(s.className)}</td>
+          <td class="py-3 px-3 text-slate-600">${escapeHtml(s.guardianName)} • ${escapeHtml(toBanglaDigits(s.phone))}</td>
+          <td class="py-3 px-3 text-right font-semibold">${formatMoneyBn(s.due)} • GPA ${toBanglaDigits(s.gpa)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
 
     function getTodayKey() {
       const d = new Date();
@@ -1277,6 +1371,7 @@
           ? 'portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800 cursor-pointer'
           : 'portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer';
       });
+      if (tabName === 'students') renderClassStudentsView();
       if (tabName === 'notices') renderNotices();
       if (tabName === 'fees') renderStudentDatalist();
       if (shouldScroll && targetView) targetView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1502,11 +1597,12 @@
       });
 
       if (!res) { showSystemNotice('শিক্ষার্থীর নাম ও শ্রেণি আবশ্যক।'); return; }
+      selectedClassFilter = res.student.className;
       persistStudentsToStorage();
       e.target.reset();
       renderAll();
 
-      const msg = `${res.student.name} (রোল: ${toBanglaDigits(res.student.roll)}, আইডি: ${res.student.id})-এর তথ্য ও QR কোড তৈরি হয়েছে।`;
+      const msg = `${res.student.name} (${res.student.className}, রোল: ${toBanglaDigits(res.student.roll)})-এর তথ্য ও QR কোড তৈরি হয়েছে।`;
       setUploadFeedback(msg);
       showSystemNotice(msg);
     }
@@ -2139,11 +2235,12 @@
         gpa: 'নতুন', grade: 'Pending', examName: 'মূল্যায়ন ২০২৬', totalMarks: '-', attendanceByDate: {}
       });
       appState.admissionCount += 1;
+      selectedClassFilter = className;
       persistStudentsToStorage();
       persistSerialAndMetaToStorage();
       e.target.reset();
       renderAll();
-      showSystemNotice(`${name}-এর ভর্তি আবেদন সম্পন্ন হয়েছে (রোল: ${toBanglaDigits(nextRoll)})।`);
+      showSystemNotice(`${name}-এর ভর্তি আবেদন সম্পন্ন হয়েছে (${className}, রোল: ${toBanglaDigits(nextRoll)})।`);
     }
 
     function handleResultSearch(e) {
@@ -2321,6 +2418,7 @@
 
     function renderAll() {
       renderStats();
+      renderClassStudentsView();
       renderAttendanceSerialList();
       renderStudentDatalist();
       renderNotices();
@@ -2329,6 +2427,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      populateAllClassSelects();
       loadStudentsFromStorage();
       loadDateRecordsFromStorage();
       loadSerialAndMetaFromStorage();
