@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>প্যানাসিয়া এডুকেয়ার হোম স্কুল | শিমুলবাড়ী, জলঢাকা, নীলফামারী</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- QR Code Generator & Camera Scanner -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <!-- Bangla Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
+                    },
+                    colors: {
+                        emeraldSchool: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        royalSchool: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e3a8a',
+                            900: '#172554',
+                        },
+                        goldSchool: {
+                            100: '#fef3c7',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: '"Hind Siliguri"', '"Noto Sans Bengali"', sans-serif;
+            background-color: #f8fafc;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 28s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); opacity: 0.85; }
+            70% { transform: scale(1.22); opacity: 0; }
+            100% { transform: scale(1.22); opacity: 0; }
+        }
+        .punch-pulse::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 2px solid #059669;
+            animation: pulse-ring 1.8s infinite;
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-document, #printable-document * {
+                visibility: visible;
+            }
+            #printable-document {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #ffffff !important;
+                padding: 24px !important;
+                z-index: 9999;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-emeraldSchool-700 selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- TOP UTILITY BAR                                                       -->
+    <!-- ===================================================================== -->
+    <div class="bg-emeraldSchool-900 text-emeraldSchool-50 text-xs py-2 border-b border-emeraldSchool-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="inline-flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-goldSchool-500"></i>
+                    <span>শিমুলবাড়ী, জলঢাকা, নীলফামারী</span>
+                </span>
+                <span class="hidden sm:inline text-emeraldSchool-700">|</span>
+                <a href="tel:01780840847" class="inline-flex items-center gap-1.5 hover:text-white transition font-semibold">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-goldSchool-500"></i>
+                    <span>01780840847</span>
+                </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <span class="hidden md:inline text-emeraldSchool-200">প্রধান শিক্ষক: মো: আমজাদ হোসেন</span>
+                <span id="top-view-status" class="px-2.5 py-0.5 rounded-full bg-white/15 text-goldSchool-100 font-bold">
+                    বর্তমান ভিউ: স্কুল ওয়েবসাইট
+                </span>
+                <a href="https://wa.me/8801780840847?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A7%9F%E0%A6%BE%20%E0%A6%8F%E0%A6%A1%E0%A7%81%E0%A6%95%E0%A7%87%E0%A7%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%B9%E0%A7%8B%E0%A6%AE%20%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A7%81%E0%A6%B2%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" class="inline-flex items-center gap-1 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-2.5 py-0.5 rounded-full font-bold transition">
+                    <i data-lucide="message-circle" class="w-3 h-3"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- STICKY TOP NAVIGATION BAR (WORKS ACROSS ALL VIEWS)                    -->
+    <!-- ===================================================================== -->
+    <header id="main-navbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+                <!-- School Brand Emblem & Name -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('public')">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-emeraldSchool-800 via-emeraldSchool-700 to-royalSchool-800 p-1.5 shadow-md flex items-center justify-center shrink-0">
+                        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 4L54 13V30C54 44.5 44.5 55.8 32 60C19.5 55.8 10 44.5 10 30V13L32 4Z" fill="#064E3B" stroke="#F59E0B" stroke-width="2.5"/>
+                            <path d="M18 36C22 34 28 34.5 32 37C36 34.5 42 34 46 36V45C42 43 36 43.5 32 46C28 43.5 22 43 18 45V36Z" fill="#FFFFFF"/>
+                            <path d="M32 37V46" stroke="#065F46" stroke-width="1.5"/>
+                            <path d="M32 14C34.5 17.5 35.5 20.5 32 23.5C28.5 20.5 29.5 17.5 32 14Z" fill="#F59E0B"/>
+                            <rect x="30.5" y="24" width="3" height="7" rx="1" fill="#FDE68A"/>
+                            <text x="32" y="53" text-anchor="middle" fill="#FDE68A" font-size="6.5" font-weight="bold" font-family="sans-serif">PEHS</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-xl font-bold text-emeraldSchool-900 leading-tight">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h1>
+                        <p class="text-xs font-medium text-slate-500">শিমুলবাড়ী, জলঢাকা, নীলফামারী • প্রধান শিক্ষক: মো: আমজাদ হোসেন</p>
+                    </div>
+                </div>
+
+                <!-- Public Quick Section Links -->
+                <nav id="public-nav-links" class="hidden xl:flex items-center gap-4 text-sm font-semibold text-slate-700">
+                    <a href="#home" onclick="ensurePublicThenScroll('#home')" class="hover:text-emeraldSchool-700 transition">হোম</a>
+                    <a href="#about" onclick="ensurePublicThenScroll('#about')" class="hover:text-emeraldSchool-700 transition">প্রধান শিক্ষকের বাণী</a>
+                    <a href="#academics" onclick="ensurePublicThenScroll('#academics')" class="hover:text-emeraldSchool-700 transition">একাডেমিক</a>
+                    <a href="#admission" onclick="ensurePublicThenScroll('#admission')" class="hover:text-emeraldSchool-700 transition">ভর্তি আবেদন</a>
+                    <a href="#notices-results" onclick="ensurePublicThenScroll('#notices-results')" class="hover:text-emeraldSchool-700 transition">নোটিশ ও রেজাল্ট</a>
+                    <a href="#contact" onclick="ensurePublicThenScroll('#contact')" class="hover:text-emeraldSchool-700 transition">যোগাযোগ</a>
+                </nav>
+
+                <!-- Persistent Top View Switchers & Demo Action -->
+                <div class="flex flex-wrap items-center gap-2 ml-auto xl:ml-0">
+                    <button id="nav-btn-public" type="button" onclick="switchView('public')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emeraldSchool-700 text-white shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="globe" class="w-4 h-4"></i>
+                        <span>স্কুল ওয়েবসাইট</span>
+                    </button>
+
+                    <button id="nav-btn-admin" type="button" onclick="switchView('admin', 'attendance')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-royalSchool-800 hover:bg-royalSchool-900 text-white shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="fingerprint" class="w-4 h-4 text-goldSchool-500"></i>
+                        <span>হাজিরা মেশিন ও অ্যাডমিন প্যানেল</span>
+                    </button>
+
+                    <button id="nav-btn-demo" type="button" onclick="runSystemDemo()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-goldSchool-600 hover:bg-goldSchool-500 text-white shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="play-circle" class="w-4 h-4"></i>
+                        <span>ব্যানার/সিস্টেম ডেমো</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: PUBLIC SCHOOL WEBSITE                                         -->
+    <!-- ===================================================================== -->
+    <main id="public-website-view" class="block">
+
+        <!-- Breaking Notice Ticker -->
+        <div class="bg-goldSchool-100 border-b border-amber-200 py-2 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-3">
+                <span class="px-3 py-0.5 rounded-lg bg-emeraldSchool-800 text-white text-xs font-bold shrink-0 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-goldSchool-500 animate-ping"></span>
+                    <span>সর্বশেষ ঘোষণা</span>
+                </span>
+                <div class="overflow-hidden flex-1">
+                    <div class="animate-marquee text-sm font-semibold text-slate-800">
+                        প্যানাসিয়া এডুকেয়ার হোম স্কুল — শিমুলবাড়ী, জলঢাকা, নীলফামারী। ২০২৭ শিক্ষাবর্ষে প্লে থেকে ১০ম শ্রেণি পর্যন্ত ভর্তি চলছে! ডিজিটাল হাজিরা, SMS নোটিফিকেশন, অনলাইন রেজাল্ট ও ভর্তি সুবিধাসহ আধুনিক শিক্ষা প্রতিষ্ঠান। যোগাযোগ: 01780840847 (প্রধান শিক্ষক: মো: আমজাদ হোসেন)।
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <section id="home" class="relative overflow-hidden bg-gradient-to-br from-emeraldSchool-900 via-emeraldSchool-800 to-royalSchool-900 text-white py-14 lg:py-20">
+            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-goldSchool-100 text-xs sm:text-sm font-semibold">
+                            <i data-lucide="award" class="w-4 h-4 text-goldSchool-500"></i>
+                            <span>শিমুলবাড়ী, জলঢাকা, নীলফামারী • ফোন: 01780840847</span>
+                        </div>
+
+                        <h2 class="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+                            প্যানাসিয়া এডুকেয়ার <span class="text-goldSchool-500">হোম স্কুল</span>
+                        </h2>
+
+                        <p class="text-base sm:text-lg text-emeraldSchool-100 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            আধুনিক পাঠদান, নিবিড় হোম-স্কুল তত্ত্বাবধান এবং অভিভাবকদের ফোনে তাৎক্ষণিক হাজিরা ও রেজাল্ট SMS সুবিধাসম্পন্ন বিশ্বস্ত শিক্ষা প্রতিষ্ঠান। প্রধান শিক্ষক <strong>মো: আমজাদ হোসেন</strong>-এর নেতৃত্বে সুশৃঙ্খল ও মানসম্মত শিক্ষার অঙ্গীকার।
+                        </p>
+
+                        <!-- Prominent Primary CTA Buttons -->
+                        <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                            <button id="hero-cta-admin-panel" type="button" onclick="switchView('admin', 'attendance')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-goldSchool-600 hover:bg-goldSchool-500 text-white font-bold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                                <i data-lucide="fingerprint" class="w-5 h-5"></i>
+                                <span>হাজিরা মেশিন ও অ্যাডমিন প্যানেল পরীক্ষা করুন</span>
+                            </button>
+
+                            <a href="#admission" onclick="ensurePublicThenScroll('#admission')" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white text-emeraldSchool-900 hover:bg-emeraldSchool-50 font-bold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2">
+                                <i data-lucide="file-pen-line" class="w-5 h-5 text-emeraldSchool-700"></i>
+                                <span>অনলাইন ভর্তি আবেদন</span>
+                            </a>
+
+                            <button type="button" onclick="runSystemDemo()" class="w-full sm:w-auto px-4 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm sm:text-base border border-white/25 transition flex items-center justify-center gap-2 cursor-pointer">
+                                <i data-lucide="play-circle" class="w-5 h-5 text-goldSchool-500"></i>
+                                <span>ব্যানার/সিস্টেম ডেমো</span>
+                            </button>
+                        </div>
+
+                        <!-- Quick Stats -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/15 text-center lg:text-left">
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-extrabold text-goldSchool-500">১০০%</div>
+                                <div class="text-xs text-emeraldSchool-100">পাঠদানে নিবিড় যত্ন</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-extrabold text-white">স্মার্ট SMS</div>
+                                <div class="text-xs text-emeraldSchool-100">হাজিরা ও নোটিশ বার্তা</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-extrabold text-goldSchool-500">QR + পাঞ্চ</div>
+                                <div class="text-xs text-emeraldSchool-100">ডিজিটাল হাজিরা মেশিন</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-extrabold text-white">প্লে - ১০ম</div>
+                                <div class="text-xs text-emeraldSchool-100">সমন্বিত শ্রেণি কার্যক্রম</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Live Parent SMS & Quick Portal Box -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white text-slate-800 rounded-3xl p-6 shadow-2xl border border-emeraldSchool-100 space-y-4">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-2xl bg-emeraldSchool-100 text-emeraldSchool-800 flex items-center justify-center">
+                                        <i data-lucide="smartphone" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-slate-900">অভিভাবকের ফোনে তাৎক্ষণিক SMS</h3>
+                                        <p class="text-xs text-slate-500">প্যানাসিয়া এডুকেয়ার হোম স্কুল হাজিরা সিস্টেম</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-emeraldSchool-100 text-emeraldSchool-800 text-xs font-bold">লাইভ সিমুলেশন</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-emeraldSchool-50 border border-emeraldSchool-200 space-y-1">
+                                <div class="flex items-center justify-between text-xs font-bold text-emeraldSchool-800">
+                                    <span>প্রবেশ বার্তা • তাসনিম জাহান</span>
+                                    <span>সকাল ০৮:০৫ AM</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                    আসসালামু আলাইকুম, আপনার সন্তান <strong>তাসনিম জাহান</strong> (৮ম শ্রেণি, রোল: ১০১) সকাল ০৮:০৫ মিনিটে নিরাপদে স্কুলে প্রবেশ করেছে।
+                                </p>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 space-y-1">
+                                <div class="flex items-center justify-between text-xs font-bold text-goldSchool-700">
+                                    <span>অনুপস্থিত সতর্কতা • রাকিব</span>
+                                    <span>সকাল ১০:০০ AM</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                    জরুরি সতর্কতা: আপনার সন্তান <strong>মো: রাফিউজ্জামান রাকিব</strong> (৯ম শ্রেণি, রোল: ১০২) আজ স্কুলে উপস্থিত হয়নি। যোগাযোগ: 01780840847।
+                                </p>
+                            </div>
+
+                            <button type="button" onclick="switchView('admin', 'attendance')" class="w-full py-3 rounded-xl bg-royalSchool-800 hover:bg-royalSchool-900 text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                                <span>হাজিরা মেশিন ও অ্যাডমিন প্যানেল পরীক্ষা করুন</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Principal's Message & School Overview -->
+        <section id="about" class="py-14 bg-white border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-slate-50 rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        <div class="lg:col-span-4 bg-gradient-to-b from-emeraldSchool-900 to-royalSchool-900 text-white p-8 flex flex-col items-center justify-center text-center space-y-4">
+                            <div class="w-24 h-24 rounded-full bg-white/10 border-4 border-goldSchool-500 flex items-center justify-center shadow-xl">
+                                <i data-lucide="user-check" class="w-12 h-12 text-goldSchool-500"></i>
+                            </div>
+                            <div>
+                                <span class="px-3 py-1 rounded-full bg-goldSchool-600/30 border border-goldSchool-500/50 text-goldSchool-100 text-xs font-bold">প্রধান শিক্ষক</span>
+                                <h3 class="text-2xl font-bold mt-2">মো: আমজাদ হোসেন</h3>
+                                <p class="text-sm text-emeraldSchool-200 mt-1">প্যানাসিয়া এডুকেয়ার হোম স্কুল</p>
+                                <p class="text-xs text-slate-300">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
+                            </div>
+                            <div class="pt-2 w-full border-t border-white/15 space-y-2 text-xs">
+                                <div class="flex items-center justify-center gap-2 font-bold text-sm">
+                                    <i data-lucide="phone" class="w-4 h-4 text-goldSchool-500"></i>
+                                    <span>01780840847</span>
+                                </div>
+                                <a href="https://wa.me/8801780840847" target="_blank" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#25D366] text-white font-bold w-full">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp-এ যোগাযোগ
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-8 p-7 sm:p-10 space-y-4 flex flex-col justify-center">
+                            <div class="inline-flex items-center gap-2 text-emeraldSchool-700 font-bold text-sm">
+                                <i data-lucide="quote" class="w-5 h-5"></i>
+                                <span>প্রধান শিক্ষকের বাণী</span>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">
+                                “সুশৃঙ্খল পরিবেশ, নিবিড় তত্ত্বাবধান ও আধুনিক প্রযুক্তির সমন্বয়ে প্রতিটি শিক্ষার্থীকে আলোকিত মানুষ হিসেবে গড়ে তোলাই আমাদের অঙ্গীকার।”
+                            </h2>
+                            <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                                আসসালামু আলাইকুম। <strong>প্যানাসিয়া এডুকেয়ার হোম স্কুল</strong> (শিমুলবাড়ী, জলঢাকা, নীলফামারী)-এর পক্ষ থেকে সকল শিক্ষার্থী, সম্মানিত অভিভাবক ও শুভাকাঙ্ক্ষীদের জানাই আন্তরিক শুভেচ্ছা। আমাদের প্রতিষ্ঠানে প্রতিটি শিশুর পড়াশোনার অগ্রগতি নিয়মিত পর্যবেক্ষণ করা হয় এবং দুর্বল শিক্ষার্থীদের জন্য বাড়তি যত্ন নেওয়া হয়।
+                            </p>
+                            <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                                অভিভাবকদের নিশ্চিন্ত রাখতে আমরা চালু করেছি ডিজিটাল হাজিরা ব্যবস্থা, যেখানে শিক্ষার্থী স্কুলে প্রবেশ ও ছুটির পর বের হওয়ার তথ্য সাথে সাথে অভিভাবকের ফোনে পৌঁছে যায়। পাশাপাশি বেতন/বকেয়া, নোটিশ ও পরীক্ষার ফলাফলও সহজে পাওয়া যায়।
+                            </p>
+                            <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <p class="font-bold text-slate-900 text-base">মো: আমজাদ হোসেন</p>
+                                    <p class="text-xs text-emeraldSchool-700 font-semibold">প্রধান শিক্ষক, প্যানাসিয়া এডুকেয়ার হোম স্কুল</p>
+                                </div>
+                                <button type="button" onclick="switchView('admin', 'attendance')" class="px-4 py-2.5 rounded-xl bg-emeraldSchool-700 hover:bg-emeraldSchool-800 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                                    হাজিরা মেশিন ও অ্যাডমিন প্যানেল পরীক্ষা করুন →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Academics & Classes Section -->
+        <section id="academics" class="py-14 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10 space-y-2">
+                    <span class="text-royalSchool-800 font-bold text-sm uppercase">একাডেমিক কার্যক্রম</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">আমাদের শ্রেণি ও শিক্ষা ব্যবস্থা</h2>
+                    <p class="text-sm sm:text-base text-slate-600">প্লে থেকে দশম শ্রেণি পর্যন্ত নিয়মিত ক্লাস, সাপ্তাহিক মূল্যায়ন ও ডিজিটাল মনিটরিং।</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="rounded-3xl p-6 bg-emeraldSchool-50/70 border border-emeraldSchool-200 space-y-3">
+                        <span class="px-3 py-1 rounded-full bg-emeraldSchool-800 text-white text-xs font-bold">প্রাক-প্রাথমিক</span>
+                        <h3 class="text-xl font-bold text-slate-900">প্লে, নার্সারি ও কেজি</h3>
+                        <p class="text-sm text-slate-600">আনন্দময় পরিবেশে বাংলা, ইংরেজি ও গণিতের প্রাথমিক ভিত্তি, ছড়া, ছবি আঁকা ও সুন্দর হাতের লেখা।</p>
+                    </div>
+                    <div class="rounded-3xl p-6 bg-royalSchool-50/70 border border-royalSchool-100 space-y-3">
+                        <span class="px-3 py-1 rounded-full bg-royalSchool-800 text-white text-xs font-bold">প্রাথমিক শাখা</span>
+                        <h3 class="text-xl font-bold text-slate-900">১ম শ্রেণি থেকে ৫ম শ্রেণি</h3>
+                        <p class="text-sm text-slate-600">নিয়মিত হোমওয়ার্ক তদারকি, সাপ্তাহিক পরীক্ষা, বৃত্তি প্রস্তুতি ও নৈতিক শিক্ষার বিশেষ গুরুত্ব।</p>
+                    </div>
+                    <div class="rounded-3xl p-6 bg-amber-50/70 border border-amber-200 space-y-3">
+                        <span class="px-3 py-1 rounded-full bg-goldSchool-600 text-white text-xs font-bold">মাধ্যমিক শাখা</span>
+                        <h3 class="text-xl font-bold text-slate-900">৬ষ্ঠ শ্রেণি থেকে ১০ম শ্রেণি</h3>
+                        <p class="text-sm text-slate-600">বিষয়ভিত্তিক অভিজ্ঞ শিক্ষক, বিজ্ঞান ও আইসিটি চর্চা এবং বোর্ড পরীক্ষার জন্য নিয়মিত মডেল টেস্ট।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Online Admission Application Form -->
+        <section id="admission" class="py-14 bg-slate-50 border-t border-slate-200">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden">
+                    <div class="bg-gradient-to-r from-emeraldSchool-800 to-royalSchool-800 text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-goldSchool-500 text-slate-900 text-xs font-extrabold">ভর্তি আবেদন — শিক্ষাবর্ষ ২০২৭</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold mt-2">অনলাইন ভর্তি আবেদন ফরম</h2>
+                            <p class="text-xs sm:text-sm text-emeraldSchool-100 mt-1">ফরম পূরণ করে জমা দিন — সাথে সাথে প্রিন্টযোগ্য ভর্তি আবেদন স্লিপ তৈরি হবে।</p>
+                        </div>
+                        <div class="text-left sm:text-right text-xs text-emeraldSchool-100">
+                            <div>অফিস যোগাযোগ:</div>
+                            <div class="text-lg font-bold text-goldSchool-500">01780840847</div>
+                        </div>
+                    </div>
+
+                    <form id="public-admission-form" onsubmit="submitPublicAdmission(event)" class="p-6 sm:p-8 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1.5">শিক্ষার্থীর পূর্ণ নাম *</label>
+                                <input type="text" id="adm-student-name" required placeholder="যেমন: মোছা: তানজিলা আক্তার" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldSchool-600" />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1.5">ভর্তি হতে ইচ্ছুক শ্রেণি *</label>
+                                <select id="adm-class" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emeraldSchool-600">
+                                    <option value="প্লে">প্লে শ্রেণি</option>
+                                    <option value="নার্সারি">নার্সারি শ্রেণি</option>
+                                    <option value="১ম শ্রেণি">১ম শ্রেণি</option>
+                                    <option value="২য় শ্রেণি">২য় শ্রেণি</option>
+                                    <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
+                                    <option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
+                                    <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
+                                    <option value="৬ষ্ঠ শ্রেণি">৬ষ্ঠ শ্রেণি</option>
+                                    <option value="৭ম শ্রেণি">৭ম শ্রেণি</option>
+                                    <option value="৮ম শ্রেণি">৮ম শ্রেণি</option>
+                                    <option value="৯ম শ্রেণি">৯ম শ্রেণি</option>
+                                    <option value="১০ম শ্রেণি">১০ম শ্রেণি</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1.5">পিতা / অভিভাবকের নাম *</label>
+                                <input type="text" id="adm-guardian-name" required placeholder="যেমন: মো: রফিকুল ইসলাম" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldSchool-600" />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1.5">অভিভাবকের মোবাইল নম্বর *</label>
+                                <input type="tel" id="adm-phone" required placeholder="যেমন: 017XXXXXXXX" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldSchool-600" />
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-sm font-bold text-slate-700 mb-1.5">ঠিকানা *</label>
+                                <input type="text" id="adm-address" required placeholder="যেমন: শিমুলবাড়ী, জলঢাকা, নীলফামারী" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldSchool-600" />
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                            <p class="text-xs text-slate-500">আবেদন জমা দিলে অ্যাডমিন প্যানেলের “ভর্তি আবেদন” ট্যাবেও তা দেখা যাবে।</p>
+                            <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emeraldSchool-700 hover:bg-emeraldSchool-800 text-white font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>আবেদন জমা দিন ও স্লিপ দেখুন</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notices & Online Result Checker -->
+        <section id="notices-results" class="py-14 bg-white border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Notices -->
+                    <div class="lg:col-span-7 bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-10 h-10 rounded-xl bg-emeraldSchool-100 text-emeraldSchool-800 flex items-center justify-center">
+                                    <i data-lucide="megaphone" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-slate-900">বিদ্যালয়ের নোটিশ বোর্ড</h3>
+                                    <p class="text-xs text-slate-500">সর্বশেষ বিজ্ঞপ্তি ও নির্দেশনা</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emeraldSchool-100 text-emeraldSchool-800 text-xs font-bold">সক্রিয়</span>
+                        </div>
+                        <div id="public-notices-list" class="space-y-3.5"></div>
+                    </div>
+
+                    <!-- Online Result Checker -->
+                    <div class="lg:col-span-5 bg-gradient-to-b from-royalSchool-900 to-emeraldSchool-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between space-y-5">
+                        <div class="space-y-2.5">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-goldSchool-500 text-xs font-bold">
+                                <i data-lucide="award" class="w-4 h-4"></i>
+                                <span>অনলাইন ফলাফল চেকার</span>
+                            </div>
+                            <h3 class="text-2xl font-bold">পরীক্ষার ফলাফল ও মার্কশিট</h3>
+                            <p class="text-sm text-emeraldSchool-100">
+                                নমুনা রোল নম্বর <strong>101</strong>, <strong>102</strong>, <strong>103</strong> বা <strong>104</strong> দিয়ে মার্কশিট দেখুন ও প্রিন্ট করুন।
+                            </p>
+                        </div>
+
+                        <form onsubmit="searchPublicResult(event)" class="space-y-4 bg-white/10 p-5 rounded-2xl border border-white/15">
+                            <div>
+                                <label class="block text-xs font-bold text-emeraldSchool-100 mb-1.5">পরীক্ষা</label>
+                                <select id="public-exam-name" class="w-full px-4 py-2.5 rounded-xl bg-white text-slate-900 text-sm font-bold">
+                                    <option value="বার্ষিক পরীক্ষা - ২০২৬">বার্ষিক পরীক্ষা - ২০২৬</option>
+                                    <option value="অর্ধবার্ষিক পরীক্ষা - ২০২৬">অর্ধবার্ষিক পরীক্ষা - ২০২৬</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-emeraldSchool-100 mb-1.5">শিক্ষার্থীর রোল নম্বর *</label>
+                                <input type="text" id="public-roll-input" required value="101" placeholder="যেমন: 101" class="w-full px-4 py-2.5 rounded-xl bg-white text-slate-900 text-sm font-bold focus:outline-none" />
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-goldSchool-600 hover:bg-goldSchool-500 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                                <i data-lucide="search" class="w-4 h-4"></i>
+                                <span>ফলাফল দেখুন</span>
+                            </button>
+                        </form>
+
+                        <div class="text-xs text-emeraldSchool-200 flex items-center justify-between border-t border-white/15 pt-3.5">
+                            <span>রোল: 101, 102, 103, 104</span>
+                            <button type="button" onclick="switchView('admin', 'results')" class="underline text-goldSchool-500 font-bold cursor-pointer">রেজাল্ট ও আইডি কার্ড →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="contact" class="bg-slate-900 text-slate-300 pt-12 pb-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+                    <div class="space-y-2.5">
+                        <h3 class="text-xl font-bold text-white">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            শিমুলবাড়ী, জলঢাকা, নীলফামারী। গুণগত শিক্ষা, নৈতিকতা ও ডিজিটাল মনিটরিংয়ের নির্ভরযোগ্য প্রতিষ্ঠান।
+                        </p>
+                    </div>
+                    <div class="space-y-2 text-sm text-slate-400">
+                        <h4 class="text-base font-bold text-white">দ্রুত প্যানেল</h4>
+                        <div><button type="button" onclick="switchView('admin', 'attendance')" class="hover:text-white cursor-pointer">→ হাজিরা মেশিন (QR ও পাঞ্চ)</button></div>
+                        <div><button type="button" onclick="switchView('admin', 'fees')" class="hover:text-white cursor-pointer">→ বেতন ও বকেয়া</button></div>
+                        <div><button type="button" onclick="switchView('admin', 'notices')" class="hover:text-white cursor-pointer">→ নোটিশ বোর্ড</button></div>
+                        <div><button type="button" onclick="switchView('admin', 'results')" class="hover:text-white cursor-pointer">→ রেজাল্ট ও আইডি কার্ড</button></div>
+                    </div>
+                    <div class="space-y-2 text-sm text-slate-400">
+                        <h4 class="text-base font-bold text-white">যোগাযোগ</h4>
+                        <p>ঠিকানা: শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
+                        <p>প্রধান শিক্ষক: মো: আমজাদ হোসেন</p>
+                        <p>মোবাইল / WhatsApp: <a href="tel:01780840847" class="text-goldSchool-500 font-bold">01780840847</a></p>
+                    </div>
+                </div>
+                <div class="pt-6 text-center sm:text-left text-xs text-slate-500">
+                    © ২০২৬ প্যানাসিয়া এডুকেয়ার হোম স্কুল, শিমুলবাড়ী, জলঢাকা, নীলফামারী। সর্বস্বত্ব সংরক্ষিত।
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: ATTENDANCE MACHINE & ADMIN PANEL                              -->
+    <!-- ===================================================================== -->
+    <section id="admin-portal-view" class="hidden min-h-screen bg-slate-100 pb-16">
+        <!-- Admin Banner -->
+        <div class="bg-gradient-to-r from-emeraldSchool-900 via-emeraldSchool-800 to-royalSchool-900 text-white py-6 shadow-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-goldSchool-500 text-slate-900 text-xs font-extrabold">হাজিরা মেশিন ও অ্যাডমিন প্যানেল</span>
+                        <span class="text-xs text-emeraldSchool-200">শিমুলবাড়ী, জলঢাকা, নীলফামারী • 01780840847</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold mt-1">প্যানাসিয়া এডুকেয়ার হোম স্কুল — ডিজিটাল কন্ট্রোল সেন্টার</h2>
+                    <p class="text-xs text-emeraldSchool-100 mt-0.5">প্রধান শিক্ষক: মো: আমজাদ হোসেন</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" onclick="openAddStudentModal()" class="px-4 py-2.5 rounded-xl bg-goldSchool-600 hover:bg-goldSchool-500 text-white font-bold text-xs sm:text-sm shadow transition flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                        <span>নতুন শিক্ষার্থী</span>
+                    </button>
+                    <button type="button" onclick="switchView('public')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-white/25 transition flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="globe" class="w-4 h-4"></i>
+                        <span>স্কুল ওয়েবসাইটে ফিরুন</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Tabs -->
+        <div class="bg-white border-b border-slate-200 sticky top-[68px] z-30 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-auto">
+                <div class="flex space-x-2 py-2.5 min-w-max">
+                    <button id="tab-btn-attendance" type="button" onclick="switchAdminTab('attendance')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 bg-emeraldSchool-50 text-emeraldSchool-800 border border-emeraldSchool-200 cursor-pointer">
+                        <i data-lucide="fingerprint" class="w-4 h-4 text-emeraldSchool-700"></i>
+                        <span>হাজিরা মেশিন (QR ও পাঞ্চ)</span>
+                    </button>
+
+                    <button id="tab-btn-fees" type="button" onclick="switchAdminTab('fees')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 hover:bg-slate-50 cursor-pointer">
+                        <i data-lucide="banknote" class="w-4 h-4 text-goldSchool-600"></i>
+                        <span>বেতন ও বকেয়া</span>
+                    </button>
+
+                    <button id="tab-btn-notices" type="button" onclick="switchAdminTab('notices')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 hover:bg-slate-50 cursor-pointer">
+                        <i data-lucide="megaphone" class="w-4 h-4 text-rose-600"></i>
+                        <span>নোটিশ বোর্ড</span>
+                    </button>
+
+                    <button id="tab-btn-results" type="button" onclick="switchAdminTab('results')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 hover:bg-slate-50 cursor-pointer">
+                        <i data-lucide="award" class="w-4 h-4 text-royalSchool-700"></i>
+                        <span>রেজাল্ট ও আইডি কার্ড</span>
+                    </button>
+
+                    <button id="tab-btn-admissions" type="button" onclick="switchAdminTab('admissions')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 hover:bg-slate-50 cursor-pointer">
+                        <i data-lucide="clipboard-list" class="w-4 h-4 text-purple-600"></i>
+                        <span>ভর্তি আবেদন</span>
+                        <span id="admission-badge-count" class="px-2 py-0.5 text-xs rounded-full bg-purple-100 text-purple-800 font-extrabold">২</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Body -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+
+            <!-- Summary Counts -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="text-xs text-slate-500 font-semibold">মোট শিক্ষার্থী</div>
+                    <div id="stat-total-students" class="text-2xl font-extrabold text-slate-900 mt-1">০ জন</div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="text-xs text-slate-500 font-semibold">আজ উপস্থিত</div>
+                    <div id="stat-present-students" class="text-2xl font-extrabold text-emeraldSchool-700 mt-1">০ জন</div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="text-xs text-slate-500 font-semibold">আজ অনুপস্থিত</div>
+                    <div id="stat-absent-students" class="text-2xl font-extrabold text-rose-600 mt-1">০ জন</div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="text-xs text-slate-500 font-semibold">মোট বকেয়া</div>
+                    <div id="stat-total-due" class="text-2xl font-extrabold text-goldSchool-600 mt-1">৳০</div>
+                </div>
+            </div>
+
+            <!-- TAB 1: ATTENDANCE MACHINE (QR & PUNCH) -->
+            <div id="panel-attendance" class="admin-panel space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Machine Simulator & Camera QR -->
+                    <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">হাজিরা মেশিন সিমুলেটর</h3>
+                                <p class="text-xs text-slate-500">ক্যামেরা QR স্ক্যান অথবা রোল/আইডি পাঞ্চ</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-emeraldSchool-100 text-emeraldSchool-800 text-xs font-bold">অনলাইন</span>
+                        </div>
+
+                        <!-- Camera QR Box -->
+                        <div class="rounded-2xl bg-slate-900 text-white p-4 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
+                                    <i data-lucide="camera" class="w-4 h-4"></i>
+                                    <span>মোবাইল ক্যামেরা QR স্ক্যানার</span>
+                                </span>
+                                <div class="flex items-center gap-1.5">
+                                    <button id="btn-start-qr-cam" type="button" onclick="startCameraScanner()" class="px-3 py-1 rounded-lg bg-emeraldSchool-600 hover:bg-emeraldSchool-500 text-white text-xs font-bold cursor-pointer">
+                                        ক্যামেরা চালু
+                                    </button>
+                                    <button id="btn-stop-qr-cam" type="button" onclick="stopCameraScanner()" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold cursor-pointer">
+                                        বন্ধ
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="qr-reader" class="w-full rounded-xl overflow-hidden bg-slate-800 min-h-[160px] flex items-center justify-center">
+                                <p id="qr-scanner-status" class="text-xs text-slate-300 px-3 py-6 text-center">
+                                    “ক্যামেরা চালু” চাপুন। ক্যামেরা অনুপলব্ধ বা অনুমতি না থাকলে নিচের রোল/আইডি পাঞ্চ বা দ্রুত বাটন ব্যবহার করুন।
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Manual Roll / ID Punch Form -->
+                        <form onsubmit="handleManualPunch(event)" class="space-y-3">
+                            <label class="block text-xs font-bold text-slate-700">ম্যানুয়াল রোল বা আইডি পাঞ্চ (যেমন: 101 বা PEHS-102)</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="manual-punch-input" required placeholder="রোল বা আইডি লিখুন..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emeraldSchool-600" />
+                                <button type="submit" class="px-4 py-2.5 rounded-xl bg-emeraldSchool-700 hover:bg-emeraldSchool-800 text-white text-sm font-bold cursor-pointer">
+                                    পাঞ্চ করুন
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Quick One-Click Roll Buttons -->
+                        <div class="space-y-2 pt-1">
+                            <div class="text-xs font-bold text-slate-600">দ্রুত এক-ক্লিক পাঞ্চ:</div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="punchByCode('101')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-emeraldSchool-100 text-slate-800 text-xs font-bold cursor-pointer">রোল ১০১ (তাসনিম)</button>
+                                <button type="button" onclick="punchByCode('102')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-emeraldSchool-100 text-slate-800 text-xs font-bold cursor-pointer">রোল ১০২ (রাকিব)</button>
+                                <button type="button" onclick="punchByCode('103')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-emeraldSchool-100 text-slate-800 text-xs font-bold cursor-pointer">রোল ১০৩ (সুমাইয়া)</button>
+                                <button type="button" onclick="punchByCode('104')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-emeraldSchool-100 text-slate-800 text-xs font-bold cursor-pointer">রোল ১০৪ (আরিয়ান)</button>
+                            </div>
+                        </div>
+
+                        <!-- Live SMS Log -->
+                        <div class="pt-2 border-t border-slate-100 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-800">অভিভাবক SMS লগ (সর্বশেষ)</span>
+                                <button type="button" onclick="sendAbsentAlerts()" class="text-xs font-bold text-rose-600 hover:underline cursor-pointer">অনুপস্থিত SMS দিন</button>
+                            </div>
+                            <div id="sms-history-log" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+                        </div>
+                    </div>
+
+                    <!-- Student Attendance Table -->
+                    <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">শিক্ষার্থী হাজিরা তালিকা</h3>
+                                <p class="text-xs text-slate-500">পাঞ্চ করলে প্রবেশ/ছুটির সময় আপডেট ও অভিভাবককে SMS পাঠানো হয়</p>
+                            </div>
+                            <select id="att-class-filter" onchange="renderAttendanceTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold bg-white">
+                                <option value="ALL">সকল শ্রেণি</option>
+                                <option value="প্লে">প্লে</option>
+                                <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
+                                <option value="৭ম শ্রেণি">৭ম শ্রেণি</option>
+                                <option value="৮ম শ্রেণি">৮ম শ্রেণি</option>
+                                <option value="৯ম শ্রেণি">৯ম শ্রেণি</option>
+                                <option value="১০ম শ্রেণি">১০ম শ্রেণি</option>
+                            </select>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600">
+                                        <th class="py-3 px-4">রোল</th>
+                                        <th class="py-3 px-4">শিক্ষার্থী</th>
+                                        <th class="py-3 px-4">অবস্থা ও সময়</th>
+                                        <th class="py-3 px-4 text-right">পাঞ্চ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendance-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: FEES & DUES -->
+            <div id="panel-fees" class="admin-panel hidden space-y-5">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">বেতন ও বকেয়া ব্যবস্থাপনা</h3>
+                        <p class="text-xs text-slate-500">রিমাইন্ডার তারিখ সেট করুন, বকেয়া SMS পাঠান অথবা বেতন আদায় করুন</p>
+                    </div>
+                    <select id="fee-filter" onchange="renderFeesTable()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white">
+                        <option value="ALL">সকল শিক্ষার্থী</option>
+                        <option value="DUE">শুধু বকেয়া</option>
+                        <option value="PAID">পরিশোধিত</option>
+                    </select>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600">
+                                <th class="py-3.5 px-4">শিক্ষার্থী</th>
+                                <th class="py-3.5 px-4">মোবাইল</th>
+                                <th class="py-3.5 px-4">মাসিক বেতন</th>
+                                <th class="py-3.5 px-4">বকেয়া</th>
+                                <th class="py-3.5 px-4">রিমাইন্ডার তারিখ</th>
+                                <th class="py-3.5 px-4 text-right">অ্যাকশন</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fees-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 3: NOTICE BOARD -->
+            <div id="panel-notices" class="admin-panel hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4 h-fit">
+                        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">নতুন নোটিশ তৈরি ও প্রকাশ</h3>
+                        <form onsubmit="createAdminNotice(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">নোটিশের শিরোনাম *</label>
+                                <input type="text" id="notice-title-input" required placeholder="যেমন: আগামীকাল বিদ্যালয় বন্ধ থাকবে" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">শ্রেণি নির্বাচন</label>
+                                    <select id="notice-class-input" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-semibold">
+                                        <option value="সকল শ্রেণি">সকল শ্রেণি</option>
+                                        <option value="প্লে - ৫ম শ্রেণি">প্লে - ৫ম শ্রেণি</option>
+                                        <option value="৬ষ্ঠ - ১০ম শ্রেণি">৬ষ্ঠ - ১০ম শ্রেণি</option>
+                                        <option value="৮ম শ্রেণি">৮ম শ্রেণি</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">তারিখ</label>
+                                    <input type="text" id="notice-date-input" value="০২ ডিসেম্বর ২০২৬" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">বিস্তারিত বিবরণ *</label>
+                                <textarea id="notice-body-input" rows="4" required placeholder="নোটিশের বিস্তারিত লিখুন..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-emeraldSchool-800 hover:bg-emeraldSchool-900 text-white font-bold text-sm shadow transition cursor-pointer">
+                                নোটিশ প্রকাশ ও অভিভাবক SMS প্রিভিউ
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">প্রকাশিত নোটিশসমূহ</h3>
+                        <div id="admin-notices-list" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: RESULTS & SMART ID CARD -->
+            <div id="panel-results" class="admin-panel hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-6 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">নম্বর এন্ট্রি, অটো-GPA ও স্মার্ট QR আইডি কার্ড</h3>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">শিক্ষার্থী নির্বাচন করুন</label>
+                            <select id="result-student-select" onchange="loadStudentMarksEditor()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-slate-50"></select>
+                        </div>
+
+                        <div id="marks-inputs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+                        <div class="p-4 rounded-xl bg-emeraldSchool-50 border border-emeraldSchool-200 flex items-center justify-between">
+                            <div>
+                                <div class="text-xs text-emeraldSchool-800 font-semibold">মোট নম্বর</div>
+                                <div id="editor-total-marks" class="text-xl font-extrabold text-slate-900">০ / ৫০০</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs text-emeraldSchool-800 font-semibold">GPA ও গ্রেড</div>
+                                <div id="editor-gpa-grade" class="text-xl font-extrabold text-emeraldSchool-800">0.00 (F)</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button type="button" onclick="openStudentDoc(activeResultStudentId, 'marksheet')" class="py-2.5 px-3 rounded-xl bg-royalSchool-800 hover:bg-royalSchool-900 text-white text-xs font-bold cursor-pointer">
+                                মার্কশিট প্রিন্ট
+                            </button>
+                            <button type="button" onclick="openStudentDoc(activeResultStudentId, 'admit')" class="py-2.5 px-3 rounded-xl bg-emeraldSchool-700 hover:bg-emeraldSchool-800 text-white text-xs font-bold cursor-pointer">
+                                প্রবেশপত্র প্রিন্ট
+                            </button>
+                            <button type="button" onclick="openStudentDoc(activeResultStudentId, 'idcard')" class="py-2.5 px-3 rounded-xl bg-goldSchool-600 hover:bg-goldSchool-500 text-white text-xs font-bold cursor-pointer">
+                                স্মার্ট QR আইডি কার্ড
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">মেধাতালিকা ও দ্রুত আইডি কার্ড</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600">
+                                        <th class="py-2.5 px-3">ক্রম</th>
+                                        <th class="py-2.5 px-3">নাম ও রোল</th>
+                                        <th class="py-2.5 px-3">GPA</th>
+                                        <th class="py-2.5 px-3 text-right">ডকুমেন্ট</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="merit-list-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: ADMISSION APPLICATIONS -->
+            <div id="panel-admissions" class="admin-panel hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+                    <div class="p-5 border-b border-slate-200">
+                        <h3 class="text-lg font-bold text-slate-900">অনলাইন ভর্তি আবেদন তালিকা</h3>
+                        <p class="text-xs text-slate-500">আবেদন অনুমোদন করলে শিক্ষার্থী স্বয়ংক্রিয়ভাবে মূল তালিকায় যুক্ত হবে</p>
+                    </div>
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600">
+                                <th class="py-3.5 px-4">আইডি</th>
+                                <th class="py-3.5 px-4">শিক্ষার্থী</th>
+                                <th class="py-3.5 px-4">শ্রেণি</th>
+                                <th class="py-3.5 px-4">অভিভাবক ও ফোন</th>
+                                <th class="py-3.5 px-4">অবস্থা</th>
+                                <th class="py-3.5 px-4 text-right">অ্যাকশন</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admissions-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PRINTABLE DOCUMENT MODAL (MARKSHEET / ADMIT CARD / QR ID CARD / SLIP) -->
+    <!-- ===================================================================== -->
+    <div id="document-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+            <div class="bg-slate-100 px-6 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 no-print">
+                <div id="doc-type-tabs" class="flex flex-wrap items-center gap-1.5">
+                    <button id="doc-tab-marksheet" type="button" onclick="setDocModalType('marksheet')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emeraldSchool-800 text-white cursor-pointer">মার্কশিট</button>
+                    <button id="doc-tab-admit" type="button" onclick="setDocModalType('admit')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 cursor-pointer">প্রবেশপত্র</button>
+                    <button id="doc-tab-idcard" type="button" onclick="setDocModalType('idcard')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 cursor-pointer">QR আইডি কার্ড</button>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-royalSchool-800 hover:bg-royalSchool-900 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="printer" class="w-3.5 h-3.5"></i> প্রিন্ট
+                    </button>
+                    <button type="button" onclick="closeDocumentModal()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-700 cursor-pointer">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="printable-document" class="p-6 sm:p-8 space-y-5 bg-white">
+                <div class="text-center border-b-2 border-emeraldSchool-800 pb-4">
+                    <h2 class="text-2xl font-extrabold text-emeraldSchool-900">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h2>
+                    <p class="text-xs font-semibold text-slate-600">শিমুলবাড়ী, জলঢাকা, নীলফামারী • ফোন: 01780840847</p>
+                    <div id="printable-doc-badge" class="mt-2 inline-block px-4 py-1 rounded-full bg-emeraldSchool-900 text-white text-xs font-bold">
+                        একাডেমিক ডকুমেন্ট
+                    </div>
+                </div>
+
+                <div id="printable-doc-content"></div>
+
+                <div class="pt-8 flex items-end justify-between text-xs font-bold text-slate-700">
+                    <div class="text-center">
+                        <div class="w-32 border-t border-slate-400 pt-1">শ্রেণি শিক্ষক / অফিস</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-emeraldSchool-900 font-extrabold mb-0.5">মো: আমজাদ হোসেন</div>
+                        <div class="w-36 border-t border-slate-400 pt-1">প্রধান শিক্ষক<br><span class="font-normal text-[10px]">প্যানাসিয়া এডুকেয়ার হোম স্কুল</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ADD STUDENT MODAL                                                     -->
+    <!-- ===================================================================== -->
+    <div id="add-student-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-lg font-bold text-slate-900">নতুন শিক্ষার্থী যুক্ত করুন</h3>
+                <button type="button" onclick="closeAddStudentModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form onsubmit="addNewStudent(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">শিক্ষার্থীর নাম *</label>
+                    <input type="text" id="new-st-name" required placeholder="যেমন: মো: সাকিব আল হাসান" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">শ্রেণি *</label>
+                        <select id="new-st-class" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                            <option value="প্লে">প্লে</option>
+                            <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
+                            <option value="৭ম শ্রেণি">৭ম শ্রেণি</option>
+                            <option value="৮ম শ্রেণি">৮ম শ্রেণি</option>
+                            <option value="৯ম শ্রেণি">৯ম শ্রেণি</option>
+                            <option value="১০ম শ্রেণি">১০ম শ্রেণি</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">রোল *</label>
+                        <input type="text" id="new-st-roll" required value="107" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">অভিভাবকের নাম *</label>
+                    <input type="text" id="new-st-guardian" required placeholder="যেমন: মো: আব্দুল হালিম" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">মোবাইল *</label>
+                        <input type="text" id="new-st-phone" required placeholder="017XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">মাসিক বেতন (৳) *</label>
+                        <input type="number" id="new-st-fee" required value="1000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-emeraldSchool-800 hover:bg-emeraldSchool-900 text-white font-bold text-sm shadow transition cursor-pointer">
+                    সংরক্ষণ করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- FLOATING SMS TOAST CONTAINER                                          -->
+    <!-- ===================================================================== -->
+    <div id="sms-toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ===================================================================== -->
+    <!-- APPLICATION LOGIC                                                     -->
+    <!-- ===================================================================== -->
+    <script>
+        const STUDENTS_KEY = "pehs_students_v1";
+        const NOTICES_KEY = "pehs_notices_v1";
+        const ADMISSIONS_KEY = "pehs_admissions_v1";
+
+        const DEFAULT_STUDENTS = [
+            {
+                id: "PEHS-101",
+                roll: "101",
+                name: "তাসনিম জাহান",
+                className: "৮ম শ্রেণি",
+                guardian: "মো: শফিকুল ইসলাম",
+                phone: "01712-456789",
+                status: "PRESENT",
+                punchTime: "সকাল ০৮:০৫ AM",
+                monthlyFee: 1000,
+                dueAmount: 0,
+                promiseDate: "",
+                marks: { bangla: 92, english: 89, math: 96, science: 94, ict: 95 }
+            },
+            {
+                id: "PEHS-102",
+                roll: "102",
+                name: "মো: রাফিউজ্জামান রাকিব",
+                className: "৯ম শ্রেণি",
+                guardian: "মো: মিজানুর রহমান",
+                phone: "01819-334455",
+                status: "ABSENT",
+                punchTime: "-",
+                monthlyFee: 1200,
+                dueAmount: 2400,
+                promiseDate: "2026-12-15",
+                marks: { bangla: 76, english: 72, math: 81, science: 79, ict: 84 }
+            },
+            {
+                id: "PEHS-103",
+                roll: "103",
+                name: "সুমাইয়া আক্তার",
+                className: "১০ম শ্রেণি",
+                guardian: "মো: আবুল কালাম আজাদ",
+                phone: "01915-778899",
+                status: "PRESENT",
+                punchTime: "সকাল ০৮:১০ AM",
+                monthlyFee: 1200,
+                dueAmount: 1200,
+                promiseDate: "",
+                marks: { bangla: 88, english: 85, math: 90, science: 91, ict: 92 }
+            },
+            {
+                id: "PEHS-104",
+                roll: "104",
+                name: "আরিয়ান আহমেদ",
+                className: "৭ম শ্রেণি",
+                guardian: "মো: জহিরুল হক",
+                phone: "01722-112233",
+                status: "EXITED",
+                punchTime: "দুপুর ০১:৩০ PM (ছুটি)",
+                monthlyFee: 900,
+                dueAmount: 0,
+                promiseDate: "",
+                marks: { bangla: 82, english: 78, math: 85, science: 80, ict: 88 }
+            },
+            {
+                id: "PEHS-105",
+                roll: "105",
+                name: "নুসরাত জাহান মিম",
+                className: "৫ম শ্রেণি",
+                guardian: "মো: সাইফুল ইসলাম",
+                phone: "01611-556677",
+                status: "ABSENT",
+                punchTime: "-",
+                monthlyFee: 800,
+                dueAmount: 1600,
+                promiseDate: "2026-12-10",
+                marks: { bangla: 68, english: 64, math: 70, science: 72, ict: 75 }
+            },
+            {
+                id: "PEHS-106",
+                roll: "106",
+                name: "তানভীর হাসান",
+                className: "প্লে",
+                guardian: "মো: আনোয়ার হোসেন",
+                phone: "01521-990011",
+                status: "PRESENT",
+                punchTime: "সকাল ০৮:১৫ AM",
+                monthlyFee: 700,
+                dueAmount: 700,
+                promiseDate: "",
+                marks: { bangla: 90, english: 88, math: 92, science: 85, ict: 90 }
+            }
+        ];
+
+        const DEFAULT_NOTICES = [
+            {
+                id: 1,
+                title: "২০২৭ শিক্ষাবর্ষে প্লে থেকে ১০ম শ্রেণি পর্যন্ত ভর্তি বিজ্ঞপ্তি",
+                targetClass: "সকল শ্রেণি",
+                date: "০২ ডিসেম্বর ২০২৬",
+                body: "প্যানাসিয়া এডুকেয়ার হোম স্কুল (শিমুলবাড়ী, জলঢাকা, নীলফামারী)-এ ভর্তি ফরম বিতরণ শুরু হয়েছে। যোগাযোগ: 01780840847।"
+            },
+            {
+                id: 2,
+                title: "বার্ষিক পরীক্ষার সময়সূচি ও বকেয়া পরিশোধ সংক্রান্ত",
+                targetClass: "সকল শ্রেণি",
+                date: "২৮ নভেম্বর ২০২৬",
+                body: "আগামী ১০ ডিসেম্বর ২০২৬ থেকে বার্ষিক পরীক্ষা শুরু হবে। পরীক্ষার পূর্বে বকেয়া বেতন পরিশোধ করে প্রবেশপত্র সংগ্রহ করুন।"
+            }
+        ];
+
+        const DEFAULT_ADMISSIONS = [
+            {
+                appId: "ADM-2027-01",
+                studentName: "মো: মাহির ফয়সাল",
+                className: "৬ষ্ঠ শ্রেণি",
+                guardianName: "মো: এনামুল হক",
+                phone: "01718-112244",
+                address: "শিমুলবাড়ী, জলঢাকা, নীলফামারী",
+                status: "PENDING"
+            },
+            {
+                appId: "ADM-2027-02",
+                studentName: "মোছা: সাদিয়া সুলতানা",
+                className: "নার্সারি শ্রেণি",
+                guardianName: "মো: কামরুল হাসান",
+                phone: "01814-665544",
+                address: "জলঢাকা, নীলফামারী",
+                status: "APPROVED"
+            }
+        ];
+
+        function loadState(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return structuredClone(fallback);
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) && parsed.length > 0 ? parsed : structuredClone(fallback);
+            } catch (_) {
+                return structuredClone(fallback);
+            }
+        }
+
+        function saveState(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (_) {
+                // Ignore storage quota or sandbox errors
+            }
+        }
+
+        let students = loadState(STUDENTS_KEY, DEFAULT_STUDENTS);
+        let notices = loadState(NOTICES_KEY, DEFAULT_NOTICES);
+        let admissions = loadState(ADMISSIONS_KEY, DEFAULT_ADMISSIONS);
+        let smsHistory = [];
+
+        let currentViewMode = "public";
+        let currentAdminTab = "attendance";
+        let activeResultStudentId = students[0]?.id || "PEHS-101";
+        let docModalStudentId = students[0]?.id || "PEHS-101";
+        let docModalType = "marksheet";
+        let docModalExamTitle = "বার্ষিক পরীক্ষা - ২০২৬";
+        let qrScanner = null;
+        let qrScannerRunning = false;
+
+        function toBn(val) {
+            const map = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return String(val).replace(/\d/g, d => map[d]);
+        }
+
+        function nowBnTime() {
+            const d = new Date();
+            let h = d.getHours();
+            const m = String(d.getMinutes()).padStart(2, '0');
+            const ampm = h >= 12 ? 'PM' : 'AM';
+            const period = h < 12 ? 'সকাল' : (h < 17 ? 'দুপুর' : 'বিকাল');
+            h = h % 12 || 12;
+            return `${period} ${toBn(String(h).padStart(2, '0'))}:${toBn(m)} ${ampm}`;
+        }
+
+        function refreshIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        function pushSms(recipient, text, tone = 'success') {
+            const entry = {
+                recipient,
+                text,
+                tone,
+                time: nowBnTime()
+            };
+            smsHistory.unshift(entry);
+            smsHistory = smsHistory.slice(0, 12);
+            renderSmsLog();
+
+            const container = document.getElementById('sms-toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            const borderCls = tone === 'danger'
+                ? 'border-rose-500'
+                : (tone === 'warning' ? 'border-goldSchool-500' : 'border-emeraldSchool-600');
+            const badgeCls = tone === 'danger'
+                ? 'bg-rose-100 text-rose-700'
+                : (tone === 'warning' ? 'bg-amber-100 text-amber-800' : 'bg-emeraldSchool-100 text-emeraldSchool-800');
+
+            toast.className = `pointer-events-auto bg-white rounded-2xl shadow-2xl border-l-4 ${borderCls} p-4 transition-all duration-300`;
+            toast.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl ${badgeCls} flex items-center justify-center shrink-0 font-extrabold text-xs">SMS</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-slate-900">প্যানাসিয়া এডুকেয়ার হোম স্কুল</span>
+                            <span class="text-[10px] text-slate-400">${entry.time}</span>
+                        </div>
+                        <div class="text-[11px] font-semibold text-royalSchool-800 truncate">${recipient}</div>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">${text}</p>
+                    </div>
+                </div>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 4500);
+        }
+
+        function renderSmsLog() {
+            const logEl = document.getElementById('sms-history-log');
+            if (!logEl) return;
+            if (smsHistory.length === 0) {
+                logEl.innerHTML = `<div class="text-xs text-slate-400 py-2">পাঞ্চ, বকেয়া বা নোটিশ ট্রিগার করলে অভিভাবকের SMS এখানে দেখাবে।</div>`;
+                return;
+            }
+            logEl.innerHTML = smsHistory.map(item => `
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-0.5">
+                    <div class="flex justify-between font-bold text-slate-800">
+                        <span class="truncate">${item.recipient}</span>
+                        <span class="text-[10px] text-slate-400 shrink-0">${item.time}</span>
+                    </div>
+                    <p class="text-slate-600 leading-snug">${item.text}</p>
+                </div>
+            `).join('');
+        }
+
+        // --- VIEW & TAB SWITCHING ---
+        function switchView(mode, adminTab = null) {
+            currentViewMode = mode === 'admin' ? 'admin' : 'public';
+
+            const pubEl = document.getElementById('public-website-view');
+            const admEl = document.getElementById('admin-portal-view');
+            const statusEl = document.getElementById('top-view-status');
+            const navPub = document.getElementById('nav-btn-public');
+            const navAdm = document.getElementById('nav-btn-admin');
+
+            if (currentViewMode === 'admin') {
+                if (pubEl) pubEl.classList.add('hidden');
+                if (admEl) admEl.classList.remove('hidden');
+                if (statusEl) statusEl.textContent = "বর্তমান ভিউ: হাজিরা মেশিন ও অ্যাডমিন প্যানেল";
+                if (navAdm) navAdm.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emeraldSchool-700 text-white shadow-sm transition flex items-center gap-1.5 cursor-pointer ring-2 ring-goldSchool-500";
+                if (navPub) navPub.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition flex items-center gap-1.5 cursor-pointer";
+
+                if (adminTab) {
+                    currentAdminTab = adminTab;
+                }
+                switchAdminTab(currentAdminTab);
+                refreshAdminAll();
+            } else {
+                stopCameraScanner();
+                if (admEl) admEl.classList.add('hidden');
+                if (pubEl) pubEl.classList.remove('hidden');
+                if (statusEl) statusEl.textContent = "বর্তমান ভিউ: স্কুল ওয়েবসাইট";
+                if (navPub) navPub.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emeraldSchool-700 text-white shadow-sm transition flex items-center gap-1.5 cursor-pointer ring-2 ring-emeraldSchool-300";
+                if (navAdm) navAdm.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-royalSchool-800 hover:bg-royalSchool-900 text-white shadow-sm transition flex items-center gap-1.5 cursor-pointer";
+                renderPublicNotices();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            refreshIcons();
+        }
+
+        function ensurePublicThenScroll(selector) {
+            if (currentViewMode !== 'public') {
+                switchView('public');
+                setTimeout(() => {
+                    const target = document.querySelector(selector);
+                    if (target) target.scrollIntoView({ behavior: 'smooth' });
+                }, 120);
+            }
+        }
+
+        function switchAdminTab(tabName) {
+            currentAdminTab = tabName;
+            if (tabName !== 'attendance') {
+                stopCameraScanner();
+            }
+
+            document.querySelectorAll('.admin-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            const activePanel = document.getElementById(`panel-${tabName}`);
+            if (activePanel) {
+                activePanel.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.className = "admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 hover:bg-slate-50 cursor-pointer";
+            });
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            if (activeBtn) {
+                activeBtn.className = "admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 bg-emeraldSchool-50 text-emeraldSchool-800 border border-emeraldSchool-200 cursor-pointer";
+            }
+
+            if (tabName === 'results') {
+                populateResultStudentSelect();
+                loadStudentMarksEditor();
+                renderMeritTable();
+            } else if (tabName === 'fees') {
+                renderFeesTable();
+            } else if (tabName === 'notices') {
+                renderAdminNotices();
+            } else if (tabName === 'admissions') {
+                renderAdmissionsTable();
+            } else if (tabName === 'attendance') {
+                renderAttendanceTable();
+                renderSmsLog();
+            }
+            refreshIcons();
+        }
+
+        function runSystemDemo() {
+            switchView('admin', 'attendance');
+            setTimeout(() => {
+                punchByCode('102');
+                setTimeout(() => {
+                    pushSms(
+                        "সকল অভিভাবক (প্যানাসিয়া এডুকেয়ার হোম স্কুল)",
+                        "সিস্টেম ডেমো: প্রধান শিক্ষক মো: আমজাদ হোসেন-এর তত্ত্বাবধানে হাজিরা, SMS, বেতন, নোটিশ ও রেজাল্ট প্যানেল সক্রিয় রয়েছে। যোগাযোগ: 01780840847।",
+                        "warning"
+                    );
+                }, 500);
+            }, 250);
+        }
+
+        // --- PUBLIC WEBSITE ACTIONS ---
+        function renderPublicNotices() {
+            const box = document.getElementById('public-notices-list');
+            if (!box) return;
+            box.innerHTML = notices.map(n => `
+                <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="px-2.5 py-0.5 rounded-full bg-emeraldSchool-100 text-emeraldSchool-800 font-bold">${n.targetClass}</span>
+                        <span class="text-slate-500 font-medium">${n.date}</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-base">${n.title}</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">${n.body}</p>
+                </div>
+            `).join('');
+        }
+
+        function submitPublicAdmission(e) {
+            e.preventDefault();
+            const studentName = document.getElementById('adm-student-name').value.trim();
+            const className = document.getElementById('adm-class').value;
+            const guardianName = document.getElementById('adm-guardian-name').value.trim();
+            const phone = document.getElementById('adm-phone').value.trim();
+            const address = document.getElementById('adm-address').value.trim();
+
+            if (!studentName || !guardianName || !phone || !address) return;
+
+            const app = {
+                appId: `ADM-2027-0${admissions.length + 1}`,
+                studentName,
+                className,
+                guardianName,
+                phone,
+                address,
+                status: "PENDING"
+            };
+            admissions.unshift(app);
+            saveState(ADMISSIONS_KEY, admissions);
+            updateDashboardStats();
+            e.target.reset();
+
+            pushSms(
+                `${guardianName} (${phone})`,
+                `প্যানাসিয়া এডুকেয়ার হোম স্কুলে ${studentName} (${className})-এর ভর্তি আবেদন (আইডি: ${app.appId}) গৃহীত হয়েছে। যোগাযোগ: 01780840847।`,
+                "success"
+            );
+
+            openAdmissionSlipModal(app);
+        }
+
+        function searchPublicResult(e) {
+            e.preventDefault();
+            const rollVal = document.getElementById('public-roll-input').value.trim();
+            const examTitle = document.getElementById('public-exam-name').value;
+            const st = students.find(s => s.roll.trim() === rollVal || s.id.toUpperCase() === rollVal.toUpperCase());
+
+            if (!st) {
+                pushSms(
+                    "ফলাফল অনুসন্ধান",
+                    `রোল "${rollVal}" পাওয়া যায়নি। নমুনা রোল 101, 102, 103 বা 104 দিয়ে চেষ্টা করুন।`,
+                    "danger"
+                );
+                return;
+            }
+            openStudentDoc(st.id, 'marksheet', examTitle);
+        }
+
+        // --- ATTENDANCE MACHINE & CAMERA QR ---
+        function updateDashboardStats() {
+            const total = students.length;
+            const present = students.filter(s => s.status === 'PRESENT' || s.status === 'EXITED').length;
+            const absent = students.filter(s => s.status === 'ABSENT').length;
+            const due = students.reduce((acc, s) => acc + (Number(s.dueAmount) || 0), 0);
+
+            const elTotal = document.getElementById('stat-total-students');
+            const elPres = document.getElementById('stat-present-students');
+            const elAbs = document.getElementById('stat-absent-students');
+            const elDue = document.getElementById('stat-total-due');
+            const elAdmBadge = document.getElementById('admission-badge-count');
+
+            if (elTotal) elTotal.textContent = `${toBn(total)} জন`;
+            if (elPres) elPres.textContent = `${toBn(present)} জন`;
+            if (elAbs) elAbs.textContent = `${toBn(absent)} জন`;
+            if (elDue) elDue.textContent = `৳${toBn(due.toLocaleString())}`;
+            if (elAdmBadge) elAdmBadge.textContent = toBn(admissions.length);
+        }
+
+        function renderAttendanceTable() {
+            const tbody = document.getElementById('attendance-tbody');
+            if (!tbody) return;
+            const filter = document.getElementById('att-class-filter')?.value || 'ALL';
+            const list = filter === 'ALL' ? students : students.filter(s => s.className === filter);
+
+            tbody.innerHTML = list.map(st => {
+                let statusBadge = '';
+                let actionBtn = '';
+
+                if (st.status === 'PRESENT') {
+                    statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emeraldSchool-100 text-emeraldSchool-800">উপস্থিত</span>`;
+                    actionBtn = `<button type="button" onclick="punchStudent('${st.id}', 'EXIT')" class="px-3 py-1.5 rounded-xl bg-royalSchool-800 hover:bg-royalSchool-900 text-white text-xs font-bold cursor-pointer">ছুটির পাঞ্চ</button>`;
+                } else if (st.status === 'EXITED') {
+                    statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-royalSchool-100 text-royalSchool-800">ছুটি হয়েছে</span>`;
+                    actionBtn = `<button type="button" onclick="punchStudent('${st.id}', 'ENTER')" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold cursor-pointer">পুনরায় প্রবেশ</button>`;
+                } else {
+                    statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700">অনুপস্থিত</span>`;
+                    actionBtn = `<button type="button" onclick="punchStudent('${st.id}', 'ENTER')" class="relative punch-pulse px-3 py-1.5 rounded-xl bg-emeraldSchool-700 hover:bg-emeraldSchool-800 text-white text-xs font-bold cursor-pointer">পাঞ্চ করুন</button>`;
+                }
+
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-3 px-4 font-extrabold text-slate-700">${toBn(st.roll)}</td>
+                        <td class="py-3 px-4">
+                            <div class="font-bold text-slate-900">${st.name}</div>
+                            <div class="text-xs text-slate-500">${st.className} • ${st.phone}</div>
+                        </td>
+                        <td class="py-3 px-4">
+                            <div>${statusBadge}</div>
+                            <div class="text-xs text-slate-500 mt-1">${st.punchTime}</div>
+                        </td>
+                        <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+                            ${actionBtn}
+                            <button type="button" onclick="openStudentDoc('${st.id}', 'idcard')" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-goldSchool-700 text-xs font-bold cursor-pointer">QR কার্ড</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function handleManualPunch(e) {
+            e.preventDefault();
+            const input = document.getElementById('manual-punch-input');
+            const code = input.value.trim();
+            if (!code) return;
+            punchByCode(code);
+            input.value = '';
+        }
+
+        function punchByCode(code) {
+            const clean = String(code || '').trim();
+            const st = students.find(s => s.roll.trim() === clean || s.id.toUpperCase() === clean.toUpperCase());
+            if (!st) {
+                pushSms("হাজিরা মেশিন", `"${clean}" কোড বা রোলের শিক্ষার্থী খুঁজে পাওয়া যায়নি।`, "danger");
+                return;
+            }
+            const nextMode = st.status === 'PRESENT' ? 'EXIT' : 'ENTER';
+            punchStudent(st.id, nextMode);
+        }
+
+        function punchStudent(studentId, mode) {
+            const st = students.find(s => s.id === studentId);
+            if (!st) return;
+            const timeNow = nowBnTime();
+
+            if (mode === 'ENTER') {
+                st.status = 'PRESENT';
+                st.punchTime = timeNow;
+                pushSms(
+                    `${st.guardian} (${st.phone})`,
+                    `আসসালামু আলাইকুম, আপনার সন্তান ${st.name} (${st.className}, রোল: ${toBn(st.roll)}) ${timeNow} মিনিটে প্যানাসিয়া এডুকেয়ার হোম স্কুলে প্রবেশ করেছে।`,
+                    "success"
+                );
+            } else {
+                st.status = 'EXITED';
+                st.punchTime = `${timeNow} (ছুটি)`;
+                pushSms(
+                    `${st.guardian} (${st.phone})`,
+                    `আসসালামু আলাইকুম, আপনার সন্তান ${st.name} (${st.className}, রোল: ${toBn(st.roll)}) ছুটি শেষে ${timeNow} মিনিটে স্কুল ত্যাগ করেছে।`,
+                    "success"
+                );
+            }
+
+            saveState(STUDENTS_KEY, students);
+            updateDashboardStats();
+            renderAttendanceTable();
+        }
+
+        function sendAbsentAlerts() {
+            const absents = students.filter(s => s.status === 'ABSENT');
+            if (absents.length === 0) {
+                pushSms("অ্যাডমিন প্যানেল", "আজ কোনো শিক্ষার্থী অনুপস্থিত নেই।", "success");
+                return;
+            }
+            absents.forEach((st, idx) => {
+                setTimeout(() => {
+                    pushSms(
+                        `${st.guardian} (${st.phone})`,
+                        `অনুপস্থিতি বার্তা: আপনার সন্তান ${st.name} (${st.className}, রোল: ${toBn(st.roll)}) আজ স্কুলে অনুপস্থিত। যোগাযোগ: 01780840847।`,
+                        "danger"
+                    );
+                }, idx * 350);
+            });
+        }
+
+        async function startCameraScanner() {
+            const statusEl = document.getElementById('qr-scanner-status');
+            if (qrScannerRunning) return;
+
+            if (!window.Html5Qrcode) {
+                if (statusEl) statusEl.textContent = "ক্যামেরা লাইব্রেরি লোড হয়নি। ম্যানুয়াল রোল/আইডি পাঞ্চ বা দ্রুত বাটন ব্যবহার করুন।";
+                return;
+            }
+
+            try {
+                if (!qrScanner) {
+                    qrScanner = new Html5Qrcode("qr-reader");
+                }
+                if (statusEl) statusEl.textContent = "ক্যামেরা চালু হচ্ছে, অনুগ্রহ করে অনুমতি দিন...";
+                await qrScanner.start(
+                    { facingMode: "environment" },
+                    { fps: 10, qrbox: { width: 170, height: 170 } },
+                    (decodedText) => {
+                        punchByCode(decodedText);
+                    },
+                    () => {}
+                );
+                qrScannerRunning = true;
+            } catch (_) {
+                qrScannerRunning = false;
+                if (statusEl) {
+                    statusEl.textContent = "ক্যামেরা অনুপলব্ধ বা অনুমতি দেওয়া হয়নি — নিচের ম্যানুয়াল রোল/আইডি পাঞ্চ বা দ্রুত বাটন দিয়ে হাজিরা দিন।";
+                }
+            }
+        }
+
+        async function stopCameraScanner() {
+            if (qrScanner && qrScannerRunning) {
+                try {
+                    await qrScanner.stop();
+                    await qrScanner.clear();
+                } catch (_) {
+                    // Ignore scanner stop errors
+                }
+            }
+            qrScannerRunning = false;
+            const readerEl = document.getElementById('qr-reader');
+            if (readerEl && !document.getElementById('qr-scanner-status')) {
+                readerEl.innerHTML = `<p id="qr-scanner-status" class="text-xs text-slate-300 px-3 py-6 text-center">ক্যামেরা বন্ধ রয়েছে। প্রয়োজনে “ক্যামেরা চালু” চাপুন বা নিচে রোল পাঞ্চ করুন।</p>`;
+            }
+        }
+
+        // --- FEES & DUES ---
+        function renderFeesTable() {
+            const tbody = document.getElementById('fees-tbody');
+            if (!tbody) return;
+            const filter = document.getElementById('fee-filter')?.value || 'ALL';
+            let list = students;
+            if (filter === 'DUE') list = students.filter(s => Number(s.dueAmount) > 0);
+            if (filter === 'PAID') list = students.filter(s => Number(s.dueAmount) === 0);
+
+            tbody.innerHTML = list.map(st => {
+                const due = Number(st.dueAmount) || 0;
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-3.5 px-4">
+                            <div class="font-bold text-slate-900">${st.name}</div>
+                            <div class="text-xs text-slate-500">${st.className} • রোল: ${toBn(st.roll)}</div>
+                        </td>
+                        <td class="py-3.5 px-4 text-xs font-semibold">${st.phone}</td>
+                        <td class="py-3.5 px-4 font-semibold">৳${toBn(st.monthlyFee)}</td>
+                        <td class="py-3.5 px-4 font-bold ${due > 0 ? 'text-rose-600' : 'text-emeraldSchool-700'}">
+                            ${due > 0 ? `৳${toBn(due)}` : 'পরিশোধিত'}
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <input type="date" value="${st.promiseDate || ''}" onchange="setReminderDate('${st.id}', this.value)" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs" />
+                        </td>
+                        <td class="py-3.5 px-4 text-right space-x-1.5 whitespace-nowrap">
+                            ${due > 0 ? `
+                                <button type="button" onclick="sendDueReminderSms('${st.id}')" class="px-2.5 py-1.5 rounded-lg bg-goldSchool-600 hover:bg-goldSchool-500 text-white text-xs font-bold cursor-pointer">বকেয়া SMS</button>
+                                <button type="button" onclick="collectFee('${st.id}')" class="px-2.5 py-1.5 rounded-lg bg-emeraldSchool-700 hover:bg-emeraldSchool-800 text-white text-xs font-bold cursor-pointer">বেতন আদায়</button>
+                            ` : `<span class="text-xs font-bold text-emeraldSchool-700">✓ পরিশোধিত</span>`}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function setReminderDate(studentId, dateVal) {
+            const st = students.find(s => s.id === studentId);
+            if (!st) return;
+            st.promiseDate = dateVal;
+            saveState(STUDENTS_KEY, students);
+            pushSms(`${st.guardian} (${st.phone})`, `রিমাইন্ডার তারিখ (${dateVal}) সেট করা হয়েছে — ${st.name}-এর বকেয়া ৳${toBn(st.dueAmount)}।`, "warning");
+        }
+
+        function sendDueReminderSms(studentId) {
+            const st = students.find(s => s.id === studentId);
+            if (!st) return;
+            pushSms(
+                `${st.guardian} (${st.phone})`,
+                `সম্মানিত অভিভাবক, প্যানাসিয়া এডুকেয়ার হোম স্কুলে ${st.name} (${st.className})-এর বকেয়া বেতন ৳${toBn(st.dueAmount)} পরিশোধের অনুরোধ করছি।`,
+                "warning"
+            );
+        }
+
+        function collectFee(studentId) {
+            const st = students.find(s => s.id === studentId);
+            if (!st) return;
+            const paid = Number(st.dueAmount) || 0;
+            st.dueAmount = 0;
+            st.promiseDate = "";
+            saveState(STUDENTS_KEY, students);
+            updateDashboardStats();
+            renderFeesTable();
+            pushSms(
+                `${st.guardian} (${st.phone})`,
+                `ধন্যবাদ! ${st.name}-এর বেতন বাবদ ৳${toBn(paid)} আদায় সম্পন্ন হয়েছে। - প্যানাসিয়া এডুকেয়ার হোম স্কুল`,
+                "success"
+            );
+        }
+
+        // --- NOTICES ---
+        function renderAdminNotices() {
+            const box = document.getElementById('admin-notices-list');
+            if (!box) return;
+            box.innerHTML = notices.map(n => `
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                    <div class="flex justify-between text-xs">
+                        <span class="font-bold text-emeraldSchool-800">${n.targetClass}</span>
+                        <span class="text-slate-500">${n.date}</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm">${n.title}</h4>
+                    <p class="text-xs text-slate-600">${n.body}</p>
+                </div>
+            `).join('');
+        }
+
+        function createAdminNotice(e) {
+            e.preventDefault();
+            const title = document.getElementById('notice-title-input').value.trim();
+            const targetClass = document.getElementById('notice-class-input').value;
+            const date = document.getElementById('notice-date-input').value.trim() || "০২ ডিসেম্বর ২০২৬";
+            const body = document.getElementById('notice-body-input').value.trim();
+            if (!title || !body) return;
+
+            notices.unshift({
+                id: Date.now(),
+                title,
+                targetClass,
+                date,
+                body
+            });
+            saveState(NOTICES_KEY, notices);
+            e.target.reset();
+            document.getElementById('notice-date-input').value = "০২ ডিসেম্বর ২০২৬";
+            renderAdminNotices();
+            renderPublicNotices();
+
+            pushSms(
+                `${targetClass} অভিভাবকবৃন্দ`,
+                `নোটিশ (${date}): ${title} — ${body} (প্যানাসিয়া এডুকেয়ার হোম স্কুল)`,
+                "warning"
+            );
+        }
+
+        // --- RESULTS, GPA, MERIT & QR ID CARD ---
+        function calcGradeInfo(marks) {
+            const vals = [marks.bangla, marks.english, marks.math, marks.science, marks.ict].map(v => Number(v) || 0);
+            const total = vals.reduce((a, b) => a + b, 0);
+            const gp = m => m >= 80 ? 5.0 : m >= 70 ? 4.0 : m >= 60 ? 3.5 : m >= 50 ? 3.0 : m >= 40 ? 2.0 : m >= 33 ? 1.0 : 0.0;
+            const points = vals.map(gp);
+            const failed = points.includes(0);
+            const gpaNum = failed ? 0 : (points.reduce((a, b) => a + b, 0) / vals.length);
+            let grade = 'F';
+            if (!failed) {
+                grade = gpaNum === 5 ? 'A+' : gpaNum >= 4 ? 'A' : gpaNum >= 3.5 ? 'A-' : gpaNum >= 3 ? 'B' : gpaNum >= 2 ? 'C' : 'D';
+            }
+            return { total, gpa: gpaNum.toFixed(2), grade };
+        }
+
+        function populateResultStudentSelect() {
+            const sel = document.getElementById('result-student-select');
+            if (!sel) return;
+            if (!students.some(s => s.id === activeResultStudentId) && students[0]) {
+                activeResultStudentId = students[0].id;
+            }
+            sel.innerHTML = students.map(s => `<option value="${s.id}" ${s.id === activeResultStudentId ? 'selected' : ''}>${s.name} (${s.className} • রোল: ${toBn(s.roll)})</option>`).join('');
+        }
+
+        function loadStudentMarksEditor() {
+            const sel = document.getElementById('result-student-select');
+            const grid = document.getElementById('marks-inputs-grid');
+            if (!sel || !grid) return;
+
+            activeResultStudentId = sel.value || students[0]?.id;
+            const st = students.find(s => s.id === activeResultStudentId);
+            if (!st) return;
+
+            const subjects = [
+                { key: 'bangla', label: 'বাংলা (১০০)' },
+                { key: 'english', label: 'ইংরেজি (১০০)' },
+                { key: 'math', label: 'গণিত (১০০)' },
+                { key: 'science', label: 'বিজ্ঞান (১০০)' },
+                { key: 'ict', label: 'তথ্য ও যোগাযোগ প্রযুক্তি (১০০)' }
+            ];
+
+            grid.innerHTML = subjects.map(sub => `
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">${sub.label}</label>
+                    <input type="number" min="0" max="100" value="${st.marks[sub.key]}"
+                        oninput="updateSubjectMark('${st.id}', '${sub.key}', this.value)"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+                </div>
+            `).join('');
+
+            updateMarksSummaryDisplay(st);
+        }
+
+        function updateSubjectMark(studentId, key, val) {
+            const st = students.find(s => s.id === studentId);
+            if (!st) return;
+            const clamped = Math.max(0, Math.min(100, Number(val) || 0));
+            st.marks[key] = clamped;
+            saveState(STUDENTS_KEY, students);
+            updateMarksSummaryDisplay(st);
+            renderMeritTable();
+        }
+
+        function updateMarksSummaryDisplay(st) {
+            const info = calcGradeInfo(st.marks);
+            const totEl = document.getElementById('editor-total-marks');
+            const gpaEl = document.getElementById('editor-gpa-grade');
+            if (totEl) totEl.textContent = `${toBn(info.total)} / ৫০০`;
+            if (gpaEl) gpaEl.textContent = `${toBn(info.gpa)} (${info.grade})`;
+        }
+
+        function renderMeritTable() {
+            const tbody = document.getElementById('merit-list-tbody');
+            if (!tbody) return;
+            const ranked = students
+                .map(s => ({ ...s, ...calcGradeInfo(s.marks) }))
+                .sort((a, b) => parseFloat(b.gpa) - parseFloat(a.gpa) || b.total - a.total);
+
+            tbody.innerHTML = ranked.map((s, idx) => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-3 font-extrabold text-emeraldSchool-800">${toBn(idx + 1)}ম</td>
+                    <td class="py-2.5 px-3 font-bold text-slate-900">${s.name} <span class="text-xs text-slate-400">(${toBn(s.roll)})</span></td>
+                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emeraldSchool-100 text-emeraldSchool-800 text-xs font-bold">${toBn(s.gpa)} (${s.grade})</span></td>
+                    <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1">
+                        <button type="button" onclick="openStudentDoc('${s.id}', 'marksheet')" class="px-2 py-1 rounded-lg bg-royalSchool-100 text-royalSchool-800 text-xs font-bold cursor-pointer">মার্কশিট</button>
+                        <button type="button" onclick="openStudentDoc('${s.id}', 'idcard')" class="px-2 py-1 rounded-lg bg-amber-100 text-goldSchool-700 text-xs font-bold cursor-pointer">QR কার্ড</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // --- ADMISSIONS APPROVAL ---
+        function renderAdmissionsTable() {
+            const tbody = document.getElementById('admissions-tbody');
+            if (!tbody) return;
+            tbody.innerHTML = admissions.map(app => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-3.5 px-4 font-bold text-royalSchool-800">${app.appId}</td>
+                    <td class="py-3.5 px-4 font-bold text-slate-900">${app.studentName}</td>
+                    <td class="py-3.5 px-4 text-xs font-semibold">${app.className}</td>
+                    <td class="py-3.5 px-4">
+                        <div class="text-xs font-bold">${app.guardianName}</div>
+                        <div class="text-xs text-slate-500">${app.phone}</div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        ${app.status === 'APPROVED'
+                            ? `<span class="px-2.5 py-0.5 rounded-full bg-emeraldSchool-100 text-emeraldSchool-800 text-xs font-bold">অনুমোদিত</span>`
+                            : `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">অপেক্ষমাণ</span>`}
+                    </td>
+                    <td class="py-3.5 px-4 text-right">
+                        ${app.status === 'PENDING'
+                            ? `<button type="button" onclick="approveAdmissionApp('${app.appId}')" class="px-3 py-1.5 rounded-xl bg-emeraldSchool-700 hover:bg-emeraldSchool-800 text-white text-xs font-bold cursor-pointer">অনুমোদন করুন</button>`
+                            : `<span class="text-xs font-bold text-emeraldSchool-700">✓ যুক্ত হয়েছে</span>`}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function approveAdmissionApp(appId) {
+            const app = admissions.find(a => a.appId === appId);
+            if (!app || app.status === 'APPROVED') return;
+            app.status = 'APPROVED';
+            const nextRoll = String(101 + students.length);
+            students.push({
+                id: `PEHS-${nextRoll}`,
+                roll: nextRoll,
+                name: app.studentName,
+                className: app.className,
+                guardian: app.guardianName,
+                phone: app.phone,
+                status: "ABSENT",
+                punchTime: "-",
+                monthlyFee: 1000,
+                dueAmount: 1000,
+                promiseDate: "",
+                marks: { bangla: 80, english: 78, math: 85, science: 80, ict: 84 }
+            });
+            saveState(ADMISSIONS_KEY, admissions);
+            saveState(STUDENTS_KEY, students);
+            refreshAdminAll();
+            pushSms(
+                `${app.guardianName} (${app.phone})`,
+                `অভিনন্দন! প্যানাসিয়া এডুকেয়ার হোম স্কুলে ${app.studentName}-এর ভর্তি অনুমোদিত হয়েছে (রোল: ${toBn(nextRoll)})।`,
+                "success"
+            );
+        }
+
+        // --- ADD STUDENT MODAL ---
+        function openAddStudentModal() {
+            document.getElementById('add-student-modal')?.classList.remove('hidden');
+            refreshIcons();
+        }
+
+        function closeAddStudentModal() {
+            document.getElementById('add-student-modal')?.classList.add('hidden');
+        }
+
+        function addNewStudent(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-st-name').value.trim();
+            const className = document.getElementById('new-st-class').value;
+            const roll = document.getElementById('new-st-roll').value.trim();
+            const guardian = document.getElementById('new-st-guardian').value.trim();
+            const phone = document.getElementById('new-st-phone').value.trim();
+            const monthlyFee = Number(document.getElementById('new-st-fee').value) || 1000;
+
+            if (!name || !roll || !guardian || !phone) return;
+
+            students.push({
+                id: `PEHS-${roll}`,
+                roll,
+                name,
+                className,
+                guardian,
+                phone,
+                status: "ABSENT",
+                punchTime: "-",
+                monthlyFee,
+                dueAmount: monthlyFee,
+                promiseDate: "",
+                marks: { bangla: 80, english: 78, math: 82, science: 80, ict: 85 }
+            });
+            saveState(STUDENTS_KEY, students);
+            closeAddStudentModal();
+            e.target.reset();
+            refreshAdminAll();
+            pushSms(`${guardian} (${phone})`, `${name} (${className}, রোল: ${toBn(roll)}) প্যানাসিয়া এডুকেয়ার হোম স্কুলে নিবন্ধিত হয়েছে।`, "success");
+        }
+
+        // --- PRINTABLE MARKSHEET, ADMIT CARD, QR ID CARD & ADMISSION SLIP ---
+        function openStudentDoc(studentId, type = 'marksheet', examTitle = "বার্ষিক পরীক্ষা - ২০২৬") {
+            docModalStudentId = studentId;
+            docModalType = type;
+            docModalExamTitle = examTitle;
+            const tabsEl = document.getElementById('doc-type-tabs');
+            if (tabsEl) tabsEl.classList.remove('hidden');
+            document.getElementById('document-modal')?.classList.remove('hidden');
+            renderStudentDocModal();
+            refreshIcons();
+        }
+
+        function setDocModalType(type) {
+            docModalType = type;
+            renderStudentDocModal();
+            refreshIcons();
+        }
+
+        function closeDocumentModal() {
+            document.getElementById('document-modal')?.classList.add('hidden');
+        }
+
+        function openAdmissionSlipModal(app) {
+            const tabsEl = document.getElementById('doc-type-tabs');
+            if (tabsEl) tabsEl.classList.add('hidden');
+            const badgeEl = document.getElementById('printable-doc-badge');
+            const contentEl = document.getElementById('printable-doc-content');
+            if (badgeEl) badgeEl.textContent = "অনলাইন ভর্তি আবেদন স্লিপ — শিক্ষাবর্ষ ২০২৭";
+            if (contentEl) {
+                contentEl.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-emeraldSchool-50 border border-emeraldSchool-200 text-sm space-y-2">
+                        <div class="flex justify-between font-bold text-emeraldSchool-900">
+                            <span>আবেদন আইডি: ${app.appId}</span>
+                            <span>তারিখ: ০২ ডিসেম্বর ২০২৬</span>
+                        </div>
+                        <div><strong>শিক্ষার্থীর নাম:</strong> ${app.studentName}</div>
+                        <div><strong>আবেদনকৃত শ্রেণি:</strong> ${app.className}</div>
+                        <div><strong>অভিভাবকের নাম:</strong> ${app.guardianName}</div>
+                        <div><strong>মোবাইল নম্বর:</strong> ${app.phone}</div>
+                        <div><strong>ঠিকানা:</strong> ${app.address}</div>
+                    </div>
+                    <p class="text-xs text-slate-600">
+                        ভর্তি সংক্রান্ত তথ্যের জন্য শিমুলবাড়ী, জলঢাকা, নীলফামারী অফিসে অথবা <strong>01780840847</strong> নম্বরে যোগাযোগ করুন।
+                    </p>
+                `;
+            }
+            document.getElementById('document-modal')?.classList.remove('hidden');
+            refreshIcons();
+        }
+
+        function renderStudentDocModal() {
+            const st = students.find(s => s.id === docModalStudentId);
+            if (!st) return;
+
+            const badgeEl = document.getElementById('printable-doc-badge');
+            const contentEl = document.getElementById('printable-doc-content');
+            const res = calcGradeInfo(st.marks);
+
+            ['marksheet', 'admit', 'idcard'].forEach(t => {
+                const b = document.getElementById(`doc-tab-${t}`);
+                if (!b) return;
+                b.className = t === docModalType
+                    ? "px-3 py-1.5 rounded-lg text-xs font-bold bg-emeraldSchool-800 text-white cursor-pointer"
+                    : "px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 cursor-pointer";
+            });
+
+            const infoBlock = `
+                <div class="grid grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm mb-4">
+                    <div><strong>শিক্ষার্থীর নাম:</strong> ${st.name}</div>
+                    <div><strong>আইডি কোড:</strong> ${st.id}</div>
+                    <div><strong>শ্রেণি:</strong> ${st.className}</div>
+                    <div><strong>রোল নম্বর:</strong> ${toBn(st.roll)}</div>
+                    <div><strong>অভিভাবক:</strong> ${st.guardian}</div>
+                    <div><strong>মোবাইল:</strong> ${st.phone}</div>
+                </div>
+            `;
+
+            if (docModalType === 'marksheet') {
+                if (badgeEl) badgeEl.textContent = `${docModalExamTitle} • একাডেমিক মার্কশিট`;
+                const lg = m => m >= 80 ? 'A+' : m >= 70 ? 'A' : m >= 60 ? 'A-' : m >= 50 ? 'B' : m >= 40 ? 'C' : m >= 33 ? 'D' : 'F';
+                const rows = [
+                    { name: "বাংলা", m: st.marks.bangla },
+                    { name: "ইংরেজি", m: st.marks.english },
+                    { name: "গণিত", m: st.marks.math },
+                    { name: "সাধারণ বিজ্ঞান", m: st.marks.science },
+                    { name: "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)", m: st.marks.ict }
+                ];
+                contentEl.innerHTML = `
+                    ${infoBlock}
+                    <table class="w-full border-collapse border border-slate-300 text-sm">
+                        <thead>
+                            <tr class="bg-slate-100">
+                                <th class="border border-slate-300 py-2 px-3 text-left">বিষয়</th>
+                                <th class="border border-slate-300 py-2 px-3 text-center">পূর্ণমান</th>
+                                <th class="border border-slate-300 py-2 px-3 text-center">প্রাপ্ত নম্বর</th>
+                                <th class="border border-slate-300 py-2 px-3 text-center">গ্রেড</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rows.map(r => `
+                                <tr>
+                                    <td class="border border-slate-300 py-2 px-3">${r.name}</td>
+                                    <td class="border border-slate-300 py-2 px-3 text-center">১০০</td>
+                                    <td class="border border-slate-300 py-2 px-3 text-center font-bold">${toBn(r.m)}</td>
+                                    <td class="border border-slate-300 py-2 px-3 text-center font-bold">${lg(r.m)}</td>
+                                </tr>
+                            `).join('')}
+                            <tr class="bg-emeraldSchool-50 font-bold">
+                                <td class="border border-slate-300 py-2.5 px-3">সর্বমোট ও চূড়ান্ত GPA</td>
+                                <td class="border border-slate-300 py-2.5 px-3 text-center">৫০০</td>
+                                <td class="border border-slate-300 py-2.5 px-3 text-center text-royalSchool-800">${toBn(res.total)}</td>
+                                <td class="border border-slate-300 py-2.5 px-3 text-center text-emeraldSchool-800">GPA ${toBn(res.gpa)} (${res.grade})</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                `;
+            } else if (docModalType === 'admit') {
+                if (badgeEl) badgeEl.textContent = `${docModalExamTitle} • প্রবেশপত্র (ADMIT CARD)`;
+                contentEl.innerHTML = `
+                    ${infoBlock}
+                    <table class="w-full border-collapse border border-slate-300 text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-100">
+                                <th class="border border-slate-300 py-2 px-3 text-left">তারিখ</th>
+                                <th class="border border-slate-300 py-2 px-3 text-left">বিষয়</th>
+                                <th class="border border-slate-300 py-2 px-3 text-center">সময়</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="border border-slate-300 py-2 px-3">১০ ডিসেম্বর ২০২৬</td><td class="border border-slate-300 py-2 px-3 font-bold">বাংলা</td><td class="border border-slate-300 py-2 px-3 text-center">সকাল ১০:০০</td></tr>
+                            <tr><td class="border border-slate-300 py-2 px-3">১২ ডিসেম্বর ২০২৬</td><td class="border border-slate-300 py-2 px-3 font-bold">ইংরেজি</td><td class="border border-slate-300 py-2 px-3 text-center">সকাল ১০:০০</td></tr>
+                            <tr><td class="border border-slate-300 py-2 px-3">১৪ ডিসেম্বর ২০২৬</td><td class="border border-slate-300 py-2 px-3 font-bold">গণিত</td><td class="border border-slate-300 py-2 px-3 text-center">সকাল ১০:০০</td></tr>
+                            <tr><td class="border border-slate-300 py-2 px-3">১৭ ডিসেম্বর ২০২৬</td><td class="border border-slate-300 py-2 px-3 font-bold">বিজ্ঞান ও ICT</td><td class="border border-slate-300 py-2 px-3 text-center">সকাল ১০:০০</td></tr>
+                        </tbody>
+                    </table>
+                `;
+            } else {
+                if (badgeEl) badgeEl.textContent = "ডিজিটাল স্মার্ট স্টুডেন্ট আইডি কার্ড (QR যুক্ত)";
+                const qrHolderId = `qr-holder-${st.id}`;
+                contentEl.innerHTML = `
+                    <div class="max-w-xs mx-auto rounded-3xl border-2 border-emeraldSchool-800 overflow-hidden shadow-md bg-white">
+                        <div class="bg-gradient-to-r from-emeraldSchool-900 to-royalSchool-900 text-white p-4 text-center">
+                            <div class="text-sm font-extrabold">প্যানাসিয়া এডুকেয়ার হোম স্কুল</div>
+                            <div class="text-[11px] text-emeraldSchool-100">শিমুলবাড়ী, জলঢাকা, নীলফামারী</div>
+                        </div>
+                        <div class="p-5 flex flex-col items-center text-center space-y-3">
+                            <div class="w-14 h-14 rounded-full bg-emeraldSchool-100 text-emeraldSchool-900 font-extrabold text-xl flex items-center justify-center border-2 border-emeraldSchool-600">
+                                ${st.name.trim().slice(0, 1)}
+                            </div>
+                            <div>
+                                <div class="text-lg font-extrabold text-slate-900">${st.name}</div>
+                                <div class="text-xs font-bold text-emeraldSchool-800">${st.className} • রোল: ${toBn(st.roll)}</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">আইডি: ${st.id} • ফোন: ${st.phone}</div>
+                            </div>
+                            <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+                                <div id="${qrHolderId}" class="flex items-center justify-center min-w-[112px] min-h-[112px]"></div>
+                                <span class="text-[10px] font-bold text-slate-500 mt-1.5">হাজিরা স্ক্যান কোড: ${st.roll} / ${st.id}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                setTimeout(() => {
+                    const holder = document.getElementById(qrHolderId);
+                    if (!holder) return;
+                    holder.innerHTML = "";
+                    if (window.QRCode) {
+                        try {
+                            new QRCode(holder, {
+                                text: st.roll,
+                                width: 112,
+                                height: 112,
+                                colorDark: "#064e3b",
+                                colorLight: "#ffffff",
+                                correctLevel: QRCode.CorrectLevel.M
+                            });
+                            return;
+                        } catch (_) {
+                            // Fallback below
+                        }
+                    }
+                    holder.innerHTML = `<div class="px-3 py-6 text-xs font-extrabold text-emeraldSchool-900 border border-dashed border-emeraldSchool-600 rounded-xl">QR কোড: ${st.id}</div>`;
+                }, 25);
+            }
+        }
+
+        function refreshAdminAll() {
+            updateDashboardStats();
+            renderAttendanceTable();
+            renderFeesTable();
+            renderAdminNotices();
+            populateResultStudentSelect();
+            loadStudentMarksEditor();
+            renderMeritTable();
+            renderAdmissionsTable();
+            renderSmsLog();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPublicNotices();
+            refreshAdminAll();
+            switchView('public');
+            refreshIcons();
+        });
+    </script>
+</body>
+</html>
