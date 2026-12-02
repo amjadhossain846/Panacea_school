@@ -81,7 +81,7 @@
       <div class="flex items-center justify-between">
         <div>
           <h2 class="text-lg font-bold text-slate-900">অ্যাডমিন লগইন</h2>
-          <p class="text-xs text-slate-500">লগইন করলে স্ক্যান হাজিরা, শিক্ষার্থী ও রেজাল্ট আপলোড মেইন পেজ খুলবে</p>
+          <p class="text-xs text-slate-500">লগইন করলে অ্যাডমিন মেইন পেজ ও অপশন বাটনগুলো খুলবে</p>
         </div>
         <button type="button" onclick="closeAdminLoginModal()"
                 class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm cursor-pointer">
@@ -136,7 +136,7 @@
       </button>
       <button type="button" onclick="handleAttendanceQuickAction()" id="quick-btn-attendance"
               class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer">
-        হাজিরা স্ক্যান ও আপলোড প্যানেল (অ্যাডমিন)
+        অ্যাডমিন প্যানেল
       </button>
       <button type="button" onclick="switchTopSection('demo')" id="quick-btn-demo"
               class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-sm cursor-pointer">
@@ -144,20 +144,20 @@
       </button>
     </div>
 
-    <!-- ==================== ADMIN SCAN, STUDENT UPLOAD, RESULT UPLOAD & ATTENDANCE MAIN PAGE ==================== -->
+    <!-- ==================== ADMIN MAIN WORKSPACE WITH SEPARATE OPTION BUTTONS ==================== -->
     <section id="section-admin-workspace" class="hidden space-y-6">
       <!-- Admin Main Banner -->
       <div class="rounded-2xl bg-gradient-to-r from-slate-900 via-emerald-900 to-teal-900 text-white p-5 sm:p-7 shadow-lg">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div class="space-y-1">
             <span class="inline-block text-xs bg-white/15 px-3 py-1 rounded-full text-emerald-200 font-semibold">
-              অ্যাডমিন মেইন প্যানেল • স্ক্যান হাজিরা, শিক্ষার্থী ও রেজাল্ট আপলোড
+              অ্যাডমিন মেইন প্যানেল • আলাদা বাটনে অপশন চালু করুন
             </span>
             <h2 class="text-xl sm:text-2xl md:text-3xl font-bold">
-              অ্যাডমিন হাজিরা, শিক্ষার্থী তথ্য ও রেজাল্ট ম্যানেজমেন্ট
+              অ্যাডমিন কন্ট্রোল ও ম্যানেজমেন্ট প্যানেল
             </h2>
             <p class="text-xs sm:text-sm text-emerald-100">
-              স্ক্যানে হাজিরা নিন, শিক্ষার্থী ও রেজাল্ট আপলোড করুন এবং তারিখ অনুযায়ী রেকর্ড ডাউনলোড করুন
+              নিচের বাটনগুলোতে ক্লিক করে স্ক্যান হাজিরা, রেজাল্ট আপলোড, শিক্ষার্থী তথ্য আপলোড বা তারিখভিত্তিক রেকর্ড চালু করুন
             </p>
           </div>
           <div class="flex flex-wrap gap-2 shrink-0 no-print">
@@ -173,8 +173,28 @@
         </div>
       </div>
 
-      <!-- Scan Box + Camera/Barcode Scanner + Quick IDs -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <!-- Separate Admin Option Buttons -->
+      <div id="admin-option-buttons-bar" class="bg-white p-2.5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap gap-2 no-print">
+        <button type="button" id="admin-btn-scan" onclick="openAdminOption('scan')"
+                class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow-sm cursor-pointer">
+          স্ক্যান হাজিরা
+        </button>
+        <button type="button" id="admin-btn-result" onclick="openAdminOption('result')"
+                class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
+          রেজাল্ট আপলোড
+        </button>
+        <button type="button" id="admin-btn-student" onclick="openAdminOption('student')"
+                class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
+          শিক্ষার্থী তথ্য আপলোড
+        </button>
+        <button type="button" id="admin-btn-records" onclick="openAdminOption('records')"
+                class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
+          ডেট রেকর্ড ও ডাউনলোড
+        </button>
+      </div>
+
+      <!-- OPTION 1 PANEL: SCAN ATTENDANCE -->
+      <div id="admin-panel-scan" class="admin-option-panel grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -239,8 +259,8 @@
         </div>
       </div>
 
-      <!-- ==================== RESULT UPLOAD PANEL ==================== -->
-      <div id="admin-result-upload-panel" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+      <!-- OPTION 2 PANEL: RESULT UPLOAD -->
+      <div id="admin-panel-result" class="admin-option-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
             <h3 class="text-lg sm:text-xl font-bold text-slate-800">রেজাল্ট আপলোড প্যানেল</h3>
@@ -369,8 +389,8 @@
         </div>
       </div>
 
-      <!-- ==================== STUDENT INFORMATION UPLOAD SECTION ==================== -->
-      <div id="admin-student-upload-panel" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+      <!-- OPTION 3 PANEL: STUDENT INFORMATION UPLOAD -->
+      <div id="admin-panel-student" class="admin-option-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
             <h3 class="text-lg sm:text-xl font-bold text-slate-800">শিক্ষার্থীদের তথ্য আপলোড</h3>
@@ -509,8 +529,8 @@
         </div>
       </div>
 
-      <!-- Separate Saved Date-Wise Attendance Page / Archive -->
-      <div id="admin-saved-date-records" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+      <!-- OPTION 4 PANEL: SEPARATE SAVED DATE-WISE ATTENDANCE & DOWNLOAD -->
+      <div id="admin-panel-records" class="admin-option-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
             <h3 class="text-lg sm:text-xl font-bold text-slate-800">আলাদা ডেট রেকর্ড ও তারিখ অনুযায়ী ডাউনলোড</h3>
@@ -912,6 +932,7 @@
     const ADMIN_USER = 'admin';
     const ADMIN_PASS = '1234';
     let isAdminLoggedIn = false;
+    let activeAdminOption = 'scan';
 
     let cameraStream = null;
     let cameraScanTimer = null;
@@ -1174,11 +1195,13 @@
       const p = String(document.getElementById('admin-password').value || '').trim();
       if (u === ADMIN_USER && p === ADMIN_PASS) {
         isAdminLoggedIn = true;
+        activeAdminOption = 'scan';
         document.getElementById('admin-password').value = '';
         closeAdminLoginModal();
         syncAdminHeaderUI();
         switchTopSection('admin');
-        showSystemNotice('অ্যাডমিন লগইন সফল! স্ক্যান হাজিরা, শিক্ষার্থী ও রেজাল্ট আপলোড প্যানেল খুলেছে।');
+        openAdminOption('scan');
+        showSystemNotice('অ্যাডমিন লগইন সফল! আলাদা বাটনে ক্লিক করে অপশনগুলো চালু করুন।');
       } else {
         showSystemNotice('ভুল ইউজার বা পাসওয়ার্ড! (ডেমো: admin / 1234)');
       }
@@ -1200,6 +1223,52 @@
       }
     }
 
+    function openAdminOption(optionKey) {
+      if (!isAdminLoggedIn) {
+        openAdminLoginModal();
+        return;
+      }
+
+      if (optionKey !== 'scan') {
+        stopCameraScanner();
+      }
+
+      activeAdminOption = optionKey;
+
+      const panels = {
+        scan: document.getElementById('admin-panel-scan'),
+        result: document.getElementById('admin-panel-result'),
+        student: document.getElementById('admin-panel-student'),
+        records: document.getElementById('admin-panel-records')
+      };
+
+      Object.entries(panels).forEach(([key, el]) => {
+        if (!el) return;
+        if (key === 'scan') {
+          el.classList.toggle('hidden', optionKey !== 'scan');
+          el.classList.toggle('grid', optionKey === 'scan');
+        } else {
+          el.classList.toggle('hidden', optionKey !== key);
+        }
+      });
+
+      const buttons = {
+        scan: document.getElementById('admin-btn-scan'),
+        result: document.getElementById('admin-btn-result'),
+        student: document.getElementById('admin-btn-student'),
+        records: document.getElementById('admin-btn-records')
+      };
+
+      Object.entries(buttons).forEach(([key, btn]) => {
+        if (!btn) return;
+        btn.className = key === optionKey
+          ? 'admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow-sm cursor-pointer'
+          : 'admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer';
+      });
+
+      renderAdminWorkspacePanels();
+    }
+
     function switchTopSection(sec) {
       if (sec === 'admin' && !isAdminLoggedIn) {
         openAdminLoginModal();
@@ -1218,7 +1287,7 @@
         if (dateInp && !dateInp.value) {
           dateInp.value = getTodayKey();
         }
-        renderAdminWorkspacePanels();
+        openAdminOption(activeAdminOption || 'scan');
       }
     }
 
