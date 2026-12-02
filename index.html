@@ -470,12 +470,12 @@
         </div>
       </div>
 
-      <!-- BELOW GUARDIAN LOOKUP: 15 TEACHERS INTRODUCTION -->
+      <!-- BELOW GUARDIAN LOOKUP: 15 TEACHERS INTRODUCTION WITH PHOTO SLOTS -->
       <div id="section-teachers-intro" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
             <h2 class="text-lg sm:text-xl font-bold text-slate-800">শিক্ষক পরিচিতি (১৫ জন)</h2>
-            <p class="text-xs text-slate-500">প্যানাসিয়া এডুকেয়ার হোম স্কুলের সম্মানিত শিক্ষকবৃন্দ</p>
+            <p class="text-xs text-slate-500">প্রতিটি শিক্ষকের নামের পাশে ছবি যুক্ত করার জায়গা রয়েছে</p>
           </div>
           <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
             মোট শিক্ষক: ১৫ জন
@@ -515,22 +515,23 @@
     const ADMIN_PASS = '1234';
     let isAdminLoggedIn = false;
 
+    // প্রতিটি শিক্ষকের নামের পাশে ছবি দেখাতে 'photo' ফিল্ডে ছবির লিংক/পাথ দিন (যেমন: 'images/teacher1.jpg')
     const teachersList = [
-      { no: 1, name: 'মো: আমজাদ হোসেন', role: 'প্রধান শিক্ষক • গণিত ও ইংরেজি', phone: '01780840847' },
-      { no: 2, name: 'মোছা: তাসলিমা বেগম', role: 'সহকারী শিক্ষক • বাংলা', phone: '01711-223301' },
-      { no: 3, name: 'মো: আশরাফুল ইসলাম', role: 'সহকারী শিক্ষক • গণিত', phone: '01711-223302' },
-      { no: 4, name: 'মোছা: শামীমা আক্তার', role: 'সহকারী শিক্ষক • ইংরেজি', phone: '01711-223303' },
-      { no: 5, name: 'মো: মাহবুবুর রহমান', role: 'সহকারী শিক্ষক • বিজ্ঞান', phone: '01711-223304' },
-      { no: 6, name: 'মোছা: নাজমা খাতুন', role: 'সহকারী শিক্ষক • প্রাক-প্রাথমিক (প্লে/নার্সারি)', phone: '01711-223305' },
-      { no: 7, name: 'মো: ফারুক হোসেন', role: 'সহকারী শিক্ষক • বাংলাদেশ ও বিশ্বপরিচয়', phone: '01711-223306' },
-      { no: 8, name: 'মোছা: রোকসানা পারভীন', role: 'সহকারী শিক্ষক • বাংলা ও হাতের লেখা', phone: '01711-223307' },
-      { no: 9, name: 'মো: কামরুল হাসান', role: 'সহকারী শিক্ষক • ইংরেজি স্পোকেন ও গ্রামার', phone: '01711-223308' },
-      { no: 10, name: 'মোছা: সালমা আক্তার', role: 'সহকারী শিক্ষক • প্রাথমিক গণিত', phone: '01711-223309' },
-      { no: 11, name: 'মো: সোহেল রানা', role: 'সহকারী শিক্ষক • আইসিটি ও সাধারণ জ্ঞান', phone: '01711-223310' },
-      { no: 12, name: 'মোছা: খাদিজা বেগম', role: 'সহকারী শিক্ষক • ধর্ম ও নৈতিক শিক্ষা', phone: '01711-223311' },
-      { no: 13, name: 'মো: মশিউর রহমান', role: 'সহকারী শিক্ষক • শারীরিক শিক্ষা ও ক্রীড়া', phone: '01711-223312' },
-      { no: 14, name: 'মোছা: জান্নাতুল ফেরদৌস', role: 'সহকারী শিক্ষক • নার্সারি ও ১ম শ্রেণি', phone: '01711-223313' },
-      { no: 15, name: 'মো: আরিফুল ইসলাম', role: 'সহকারী শিক্ষক • ২য় ও ৩য় শ্রেণি', phone: '01711-223314' }
+      { no: 1, name: 'মো: আমজাদ হোসেন', role: 'প্রধান শিক্ষক • গণিত ও ইংরেজি', phone: '01780840847', photo: '' },
+      { no: 2, name: 'মোছা: তাসলিমা বেগম', role: 'সহকারী শিক্ষক • বাংলা', phone: '01711-223301', photo: '' },
+      { no: 3, name: 'মো: আশরাফুল ইসলাম', role: 'সহকারী শিক্ষক • গণিত', phone: '01711-223302', photo: '' },
+      { no: 4, name: 'মোছা: শামীমা আক্তার', role: 'সহকারী শিক্ষক • ইংরেজি', phone: '01711-223303', photo: '' },
+      { no: 5, name: 'মো: মাহবুবুর রহমান', role: 'সহকারী শিক্ষক • বিজ্ঞান', phone: '01711-223304', photo: '' },
+      { no: 6, name: 'মোছা: নাজমা খাতুন', role: 'সহকারী শিক্ষক • প্রাক-প্রাথমিক (প্লে/নার্সারি)', phone: '01711-223305', photo: '' },
+      { no: 7, name: 'মো: ফারুক হোসেন', role: 'সহকারী শিক্ষক • বাংলাদেশ ও বিশ্বপরিচয়', phone: '01711-223306', photo: '' },
+      { no: 8, name: 'মোছা: রোকসানা পারভীন', role: 'সহকারী শিক্ষক • বাংলা ও হাতের লেখা', phone: '01711-223307', photo: '' },
+      { no: 9, name: 'মো: কামরুল হাসান', role: 'সহকারী শিক্ষক • ইংরেজি স্পোকেন ও গ্রামার', phone: '01711-223308', photo: '' },
+      { no: 10, name: 'মোছা: সালমা আক্তার', role: 'সহকারী শিক্ষক • প্রাথমিক গণিত', phone: '01711-223309', photo: '' },
+      { no: 11, name: 'মো: সোহেল রানা', role: 'সহকারী শিক্ষক • আইসিটি ও সাধারণ জ্ঞান', phone: '01711-223310', photo: '' },
+      { no: 12, name: 'মোছা: খাদিজা বেগম', role: 'সহকারী শিক্ষক • ধর্ম ও নৈতিক শিক্ষা', phone: '01711-223311', photo: '' },
+      { no: 13, name: 'মো: মশিউর রহমান', role: 'সহকারী শিক্ষক • শারীরিক শিক্ষা ও ক্রীড়া', phone: '01711-223312', photo: '' },
+      { no: 14, name: 'মোছা: জান্নাতুল ফেরদৌস', role: 'সহকারী শিক্ষক • নার্সারি ও ১ম শ্রেণি', phone: '01711-223313', photo: '' },
+      { no: 15, name: 'মো: আরিফুল ইসলাম', role: 'সহকারী শিক্ষক • ২য় ও ৩য় শ্রেণি', phone: '01711-223314', photo: '' }
     ];
 
     const initialStudents = [
@@ -1046,20 +1047,40 @@
       grid.innerHTML = '';
 
       teachersList.forEach((t) => {
+        const hasPhoto = Boolean(String(t.photo || '').trim());
+        const photoHtml = hasPhoto
+          ? `<img src="${escapeHtml(t.photo)}" alt="${escapeHtml(t.name)}"
+                  class="w-14 h-14 rounded-xl object-cover border border-emerald-200 shrink-0 bg-white"
+                  onerror="this.replaceWith(createPhotoPlaceholderNode())" />`
+          : `
+            <div class="w-14 h-14 rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50 text-emerald-800 flex flex-col items-center justify-center shrink-0">
+              <span class="text-[11px] font-bold leading-tight">ছবি</span>
+              <span class="text-[10px] text-emerald-600">#${toBanglaDigits(t.no)}</span>
+            </div>
+          `;
+
         const card = document.createElement('div');
-        card.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50/40 transition flex items-start gap-3';
+        card.className = 'p-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50/40 transition flex items-center justify-between gap-3';
         card.innerHTML = `
-          <div class="w-9 h-9 rounded-lg bg-emerald-700 text-white font-bold text-xs flex items-center justify-center shrink-0">
-            ${toBanglaDigits(t.no)}
-          </div>
           <div class="min-w-0 space-y-0.5">
-            <h3 class="text-sm font-bold text-slate-900 truncate">${escapeHtml(t.name)}</h3>
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-emerald-700 text-white text-[10px] font-bold shrink-0">${toBanglaDigits(t.no)}</span>
+              <h3 class="text-sm font-bold text-slate-900 truncate">${escapeHtml(t.name)}</h3>
+            </div>
             <p class="text-xs text-slate-600">${escapeHtml(t.role)}</p>
             <p class="text-xs font-semibold text-emerald-700 pt-0.5">মোবাইল: ${escapeHtml(toBanglaDigits(t.phone))}</p>
           </div>
+          ${photoHtml}
         `;
         grid.appendChild(card);
       });
+    }
+
+    function createPhotoPlaceholderNode() {
+      const div = document.createElement('div');
+      div.className = 'w-14 h-14 rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0 text-[11px] font-bold';
+      div.textContent = 'ছবি';
+      return div;
     }
 
     function renderStats() {
