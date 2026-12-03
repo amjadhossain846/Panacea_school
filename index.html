@@ -6,6 +6,7 @@
   <title>প্যানাসিয়া এডুকেয়ার হোম স্কুল | শিমুলবাড়ী, জলঢাকা, নীলফামারী</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -256,15 +257,15 @@
         </div>
       </div>
 
-      <!-- OPTION 2 PANEL: CLASS BULK TABLE + SINGLE MULTI-SUBJECT + PHOTO/PDF + CSV -->
+      <!-- OPTION 2 PANEL: CLASS BULK TABLE + SINGLE MULTI-SUBJECT + CSV -->
       <div id="admin-panel-result" class="admin-option-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
             <h3 class="text-lg sm:text-xl font-bold text-slate-800">রেজাল্ট আপলোড প্যানেল</h3>
-            <p class="text-xs text-slate-500">এক টেবিলে পুরো ক্লাসের সবার নম্বর বসান অথবা একক শিক্ষার্থীর রেজাল্ট / ছবি / PDF / CSV আপলোড করুন</p>
+            <p class="text-xs text-slate-500">এক টেবিলে পুরো ক্লাসের সবার নম্বর বসান অথবা একক শিক্ষার্থীর রেজাল্ট / CSV আপলোড করুন</p>
           </div>
           <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">
-            ক্লাস টেবিল • মার্কশিট • ছবি • PDF
+            ক্লাস টেবিল • মার্কশিট • ডাউনলোড
           </span>
         </div>
 
@@ -331,10 +332,10 @@
           </div>
         </div>
 
-        <!-- SINGLE STUDENT MULTI-SUBJECT + PHONE PHOTO / PDF + CSV -->
+        <!-- SINGLE STUDENT MULTI-SUBJECT + CSV -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div class="lg:col-span-2 rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
-            <h4 class="text-sm font-bold text-slate-900">আলাদাভাবে একক শিক্ষার্থীর রেজাল্ট / ছবি / PDF আপলোড</h4>
+            <h4 class="text-sm font-bold text-slate-900">আলাদাভাবে একক শিক্ষার্থীর রেজাল্ট আপলোড</h4>
             <form onsubmit="handleAdminUploadResult(event)" class="space-y-3">
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <div>
@@ -365,45 +366,10 @@
                 </div>
               </div>
 
-              <!-- Phone Camera Photo / Gallery Image / PDF Attachment Box -->
-              <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5 space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <p class="text-xs font-bold text-emerald-950">ফোন দিয়ে ছবি তুলে বা PDF ফাইল আপলোড করুন (ঐচ্ছিক)</p>
-                    <p class="text-[11px] text-slate-600">সরাসরি ক্যামেরা দিয়ে রেজাল্ট শিটের ছবি তুলুন অথবা গ্যালারি/PDF ফাইল বাছাই করুন</p>
-                  </div>
-                  <div class="flex flex-wrap gap-2">
-                    <label for="res-camera-capture-input"
-                           class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer shadow-sm">
-                      📷 ক্যামেরা দিয়ে ছবি তুলুন
-                    </label>
-                    <label for="res-file-upload-input"
-                           class="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer shadow-sm">
-                      📄 গ্যালারি ছবি / PDF বাছাই
-                    </label>
-                  </div>
-                </div>
-
-                <input type="file" id="res-camera-capture-input" accept="image/*" capture="environment"
-                       onchange="handleResultAttachmentSelected(this)" class="hidden" />
-                <input type="file" id="res-file-upload-input" accept="image/*,application/pdf,.pdf"
-                       onchange="handleResultAttachmentSelected(this)" class="hidden" />
-
-                <div id="res-attachment-preview-box" class="hidden rounded-lg bg-white border border-slate-200 p-2.5">
-                  <div class="flex items-center justify-between gap-2">
-                    <div id="res-attachment-preview-content" class="flex items-center gap-3 min-w-0"></div>
-                    <button type="button" onclick="clearPendingResultAttachment()"
-                            class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold shrink-0 cursor-pointer">
-                      বাতিল
-                    </button>
-                  </div>
-                </div>
-              </div>
-
               <!-- Dynamic Multi-Subject Rows -->
               <div class="space-y-2 pt-1">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-xs font-bold text-slate-800">বিষয়সমূহের নম্বর (ছবি/PDF দিলে খালি রাখলেও চলবে):</span>
+                  <span class="text-xs font-bold text-slate-800">বিষয়সমূহের নম্বর:</span>
                   <button type="button" onclick="addResultSubjectRow()"
                           class="px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
                     + আরও বিষয় যোগ করুন
@@ -415,7 +381,7 @@
 
               <button type="submit"
                       class="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm cursor-pointer">
-                রেজাল্ট / ছবি / PDF আপলোড করুন
+                রেজাল্ট আপলোড করুন
               </button>
             </form>
           </div>
@@ -452,7 +418,7 @@
         </div>
 
         <div class="space-y-2 pt-2">
-          <h4 class="text-sm font-bold text-slate-800">আপলোডকৃত রেজাল্ট ও ফাইল সারসংক্ষেপ</h4>
+          <h4 class="text-sm font-bold text-slate-800">আপলোডকৃত রেজাল্ট সারসংক্ষেপ</h4>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
@@ -461,7 +427,7 @@
                   <th class="py-2.5 px-3">শিক্ষার্থীর নাম</th>
                   <th class="py-2.5 px-3">শ্রেণি</th>
                   <th class="py-2.5 px-3">পরীক্ষার নাম</th>
-                  <th class="py-2.5 px-3">বিষয়সমূহ ও সংযুক্ত ফাইল</th>
+                  <th class="py-2.5 px-3">বিষয়সমূহ</th>
                   <th class="py-2.5 px-3 text-right">গড় GPA ও গ্রেড</th>
                 </tr>
               </thead>
@@ -901,11 +867,11 @@
         <div id="notice-list" class="space-y-3.5"></div>
       </div>
 
-      <!-- FULL RESULT SHEET + PHOTO / PDF VIEW -->
+      <!-- FULL RESULT SHEET VIEW (TOP MARKSHEET ONLY + PDF & IMAGE DOWNLOAD) -->
       <div id="ptab-view-results" class="portal-subtab hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
         <div>
-          <h3 class="text-lg font-bold text-slate-800">রেজাল্ট শিট (নম্বরপত্র / ছবি / PDF)</h3>
-          <p class="text-xs text-slate-500">শিক্ষার্থীর নাম, শ্রেণি ও রোল/আইডি দিয়ে সকল বিষয়ের রেজাল্ট শিট, তোলা ছবি বা PDF দেখুন</p>
+          <h3 class="text-lg font-bold text-slate-800">রেজাল্ট শিট (নম্বরপত্র)</h3>
+          <p class="text-xs text-slate-500">শিক্ষার্থীর নাম, শ্রেণি ও রোল/আইডি দিয়ে নম্বরপত্র দেখুন এবং সরাসরি PDF বা ছবি হিসেবে ডাউনলোড করুন</p>
         </div>
 
         <form onsubmit="handleResultSearch(event)" class="bg-slate-50 border border-slate-200 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end no-print">
@@ -933,7 +899,7 @@
 
         <div id="student-result-output">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-600">
-            শিক্ষার্থীর নাম, শ্রেণি ও রোল/আইডি দিয়ে <strong>"রেজাল্ট শিট দেখুন"</strong> চাপলে পূর্ণাঙ্গ Result Sheet, ছবি বা PDF এখানে দেখাবে।
+            শিক্ষার্থীর নাম, শ্রেণি ও রোল/আইডি দিয়ে <strong>"রেজাল্ট শিট দেখুন"</strong> চাপলে উপরের নম্বরপত্রটি দেখাবে এবং PDF বা ছবি ডাউনলোড করতে পারবেন।
           </div>
         </div>
       </div>
@@ -1045,7 +1011,6 @@
 
     let cameraStream = null;
     let cameraScanTimer = null;
-    let pendingResultAttachment = null;
 
     const teachersList = [
       { no: 1, id: 'T-01', codeAlt: 'TCH-01', name: 'মো: আমজাদ হোসেন', role: 'প্রধান শিক্ষক • গণিত ও ইংরেজি', phone: '01780840847', photo: '' },
@@ -1076,7 +1041,6 @@
           { subjectName: 'গণিত', marks: '96/100', grade: 'A+', gpa: '5.00' },
           { subjectName: 'বিজ্ঞান', marks: '90/100', grade: 'A+', gpa: '5.00' }
         ],
-        resultAttachment: null,
         attendanceByDate: {}
       },
       {
@@ -1089,7 +1053,6 @@
           { subjectName: 'গণিত', marks: '78/100', grade: 'A', gpa: '4.50' },
           { subjectName: 'বিজ্ঞান', marks: '86/100', grade: 'A+', gpa: '5.00' }
         ],
-        resultAttachment: null,
         attendanceByDate: {}
       },
       {
@@ -1102,7 +1065,6 @@
           { subjectName: 'গণিত', marks: '85/100', grade: 'A+', gpa: '5.00' },
           { subjectName: 'বিজ্ঞান', marks: '76/100', grade: 'A', gpa: '4.50' }
         ],
-        resultAttachment: null,
         attendanceByDate: {}
       },
       {
@@ -1115,7 +1077,6 @@
           { subjectName: 'গণিত', marks: '95/100', grade: 'A+', gpa: '5.00' },
           { subjectName: 'বিজ্ঞান', marks: '89/100', grade: 'A+', gpa: '5.00' }
         ],
-        resultAttachment: null,
         attendanceByDate: {}
       },
       {
@@ -1127,7 +1088,6 @@
           { subjectName: 'ইংরেজি', marks: '72/100', grade: 'A', gpa: '4.50' },
           { subjectName: 'গণিত', marks: '78/100', grade: 'A', gpa: '4.50' }
         ],
-        resultAttachment: null,
         attendanceByDate: {}
       },
       {
@@ -1139,7 +1099,6 @@
           { subjectName: 'ইংরেজি', marks: '85/100', grade: 'A+', gpa: '5.00' },
           { subjectName: 'গণিত', marks: '77/100', grade: 'A', gpa: '4.50' }
         ],
-        resultAttachment: null,
         attendanceByDate: {}
       }
     ];
@@ -1281,7 +1240,6 @@
         localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(appState.students));
         return true;
       } catch (e) {
-        showSystemNotice('ফাইলটি অনেক বড় হওয়ায় ব্রাউজারে সেভ হয়নি; ছোট ছবি বা কম সাইজের PDF ব্যবহার করুন।');
         return false;
       }
     }
@@ -1294,8 +1252,7 @@
           if (Array.isArray(parsed) && parsed.length > 0) {
             appState.students = parsed.map((s) => ({
               ...s,
-              subjects: Array.isArray(s.subjects) ? s.subjects : [],
-              resultAttachment: s.resultAttachment || null
+              subjects: Array.isArray(s.subjects) ? s.subjects : []
             }));
           }
         }
@@ -1688,129 +1645,6 @@
       showSystemNotice(msg);
     }
 
-    /* ==================== PHONE PHOTO CAPTURE / PDF ATTACHMENT HANDLERS ==================== */
-    function compressImageFileToDataUrl(file, maxWidth = 1200, quality = 0.78) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error('Image read failed'));
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onerror = () => resolve(String(ev.target?.result || ''));
-          img.onload = () => {
-            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
-            const w = Math.round(img.width * scale);
-            const h = Math.round(img.height * scale);
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            if (!ctx) {
-              resolve(String(ev.target?.result || ''));
-              return;
-            }
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.src = String(ev.target?.result || '');
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function readFileAsDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error('File read failed'));
-        reader.onload = (ev) => resolve(String(ev.target?.result || ''));
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function renderPendingResultAttachmentPreview() {
-      const box = document.getElementById('res-attachment-preview-box');
-      const content = document.getElementById('res-attachment-preview-content');
-      if (!box || !content) return;
-
-      if (!pendingResultAttachment) {
-        box.classList.add('hidden');
-        content.innerHTML = '';
-        return;
-      }
-
-      box.classList.remove('hidden');
-      if (pendingResultAttachment.kind === 'image') {
-        content.innerHTML = `
-          <img src="${pendingResultAttachment.dataUrl}" alt="Result Photo"
-               class="w-14 h-14 rounded-lg object-cover border border-slate-300 shrink-0" />
-          <div class="min-w-0">
-            <p class="text-xs font-bold text-emerald-800 truncate">ছবি সংযুক্ত হয়েছে: ${escapeHtml(pendingResultAttachment.fileName)}</p>
-            <p class="text-[11px] text-slate-500">আপলোড বাটনে চাপলে শিক্ষার্থীর রেজাল্ট শিটের সাথে সেভ হবে</p>
-          </div>
-        `;
-      } else {
-        content.innerHTML = `
-          <div class="w-12 h-12 rounded-lg bg-rose-100 text-rose-700 font-bold text-xs flex items-center justify-center shrink-0">
-            PDF
-          </div>
-          <div class="min-w-0">
-            <p class="text-xs font-bold text-rose-800 truncate">PDF ফাইল সংযুক্ত হয়েছে: ${escapeHtml(pendingResultAttachment.fileName)}</p>
-            <p class="text-[11px] text-slate-500">আপলোড বাটনে চাপলে শিক্ষার্থীর রেজাল্ট শিটের সাথে সেভ হবে</p>
-          </div>
-        `;
-      }
-    }
-
-    async function handleResultAttachmentSelected(inputEl) {
-      const file = inputEl?.files?.[0];
-      if (!file) return;
-
-      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
-      const isImage = file.type.startsWith('image/');
-
-      if (!isPdf && !isImage) {
-        showSystemNotice('শুধুমাত্র ছবি (JPG/PNG) অথবা PDF ফাইল নির্বাচন করুন।');
-        inputEl.value = '';
-        return;
-      }
-
-      if (isPdf && file.size > 3.5 * 1024 * 1024) {
-        showSystemNotice('PDF ফাইল ৩.৫ MB-এর ছোট হলে ব্রাউজারে ভালোভাবে সেভ হবে।');
-      }
-
-      try {
-        if (isImage) {
-          const dataUrl = await compressImageFileToDataUrl(file);
-          pendingResultAttachment = {
-            kind: 'image',
-            fileName: file.name || 'result-photo.jpg',
-            mimeType: 'image/jpeg',
-            dataUrl
-          };
-        } else {
-          const dataUrl = await readFileAsDataUrl(file);
-          pendingResultAttachment = {
-            kind: 'pdf',
-            fileName: file.name || 'result-sheet.pdf',
-            mimeType: 'application/pdf',
-            dataUrl
-          };
-        }
-        renderPendingResultAttachmentPreview();
-        showSystemNotice(`${isImage ? 'ছবি' : 'PDF ফাইল'} প্রস্তুত হয়েছে — এখন "রেজাল্ট / ছবি / PDF আপলোড করুন" চাপুন।`);
-      } catch (err) {
-        showSystemNotice('ফাইলটি পড়া যায়নি; আবার চেষ্টা করুন।');
-      }
-    }
-
-    function clearPendingResultAttachment() {
-      pendingResultAttachment = null;
-      const camInp = document.getElementById('res-camera-capture-input');
-      const fileInp = document.getElementById('res-file-upload-input');
-      if (camInp) camInp.value = '';
-      if (fileInp) fileInp.value = '';
-      renderPendingResultAttachmentPreview();
-    }
-
     /* ==================== MULTI-SUBJECT RESULT UPLOAD & SHEET ==================== */
     function addResultSubjectRow(prefill = {}) {
       const container = document.getElementById('result-subject-rows-container');
@@ -1972,13 +1806,8 @@
         gpa: r.querySelector('.res-sub-gpa')?.value.trim() || ''
       })).filter((item) => item.subjectName && (item.marks || item.grade || item.gpa));
 
-      if (!name || !className || !roll) {
-        showSystemNotice('শিক্ষার্থীর নাম, শ্রেণি ও রোল দিন।');
-        return;
-      }
-
-      if (subjectsPayload.length === 0 && !pendingResultAttachment) {
-        showSystemNotice('কমপক্ষে ১টি বিষয়ের নম্বর দিন অথবা রেজাল্ট শিটের ছবি / PDF যুক্ত করুন।');
+      if (!name || !className || !roll || subjectsPayload.length === 0) {
+        showSystemNotice('শিক্ষার্থীর নাম, শ্রেণি, রোল ও কমপক্ষে ১টি বিষয়ের নম্বর দিন।');
         return;
       }
 
@@ -1995,11 +1824,10 @@
           phone: '01700000000',
           monthlyFee: 600,
           due: 0,
-          gpa: subjectsPayload.length > 0 ? '5.00' : 'সংযুক্ত ফাইল',
-          grade: subjectsPayload.length > 0 ? 'A+' : 'Sheet',
+          gpa: '5.00',
+          grade: 'A+',
           examName,
           subjects: [],
-          resultAttachment: null,
           attendanceByDate: {}
         };
         appState.students.push(student);
@@ -2010,28 +1838,13 @@
         student.examName = examName;
       }
 
-      if (subjectsPayload.length > 0) {
-        mergeSubjectsIntoStudent(student, subjectsPayload);
-      }
-
-      if (pendingResultAttachment) {
-        student.resultAttachment = {
-          ...pendingResultAttachment,
-          uploadedAt: `${formatDateBn(getTodayKey())} ${formatNowTime()}`
-        };
-      }
-
+      mergeSubjectsIntoStudent(student, subjectsPayload);
       persistStudentsToStorage();
       e.target.reset();
-      clearPendingResultAttachment();
       resetResultSubjectRows();
       renderAll();
 
-      const parts = [];
-      if (subjectsPayload.length > 0) parts.push(`${toBanglaDigits(subjectsPayload.length)}টি বিষয়ের নম্বর`);
-      if (student.resultAttachment) parts.push(student.resultAttachment.kind === 'image' ? 'রেজাল্ট শিটের ছবি' : 'PDF রেজাল্ট শিট');
-
-      const msg = `${student.name} (রোল: ${toBanglaDigits(student.roll)})-এর ${parts.join(' ও ')} আপলোড হয়েছে।`;
+      const msg = `${student.name} (রোল: ${toBanglaDigits(student.roll)})-এর ${toBanglaDigits(subjectsPayload.length)}টি বিষয়ের রেজাল্ট আপলোড হয়েছে।`;
       setResultUploadFeedback(msg);
       showSystemNotice(msg);
     }
@@ -2067,7 +1880,7 @@
               id: `PEHS-${roll}`, roll, name: name.trim(), className: className.trim(),
               guardianName: 'অভিভাবক', phone: '01700000000', monthlyFee: 600, due: 0,
               gpa: '5.00', grade: 'A+', examName: examName.trim() || 'বার্ষিক পরীক্ষা ২০২৬',
-              subjects: [], resultAttachment: null, attendanceByDate: {}
+              subjects: [], attendanceByDate: {}
             };
             appState.students.push(st);
           } else {
@@ -2137,19 +1950,13 @@
           ? subs.map((x) => `${x.subjectName} (${toBanglaDigits(x.marks)})`).join(', ')
           : 'নম্বর তালিকা নেই';
 
-        const attBadge = s.resultAttachment
-          ? (s.resultAttachment.kind === 'image'
-              ? `<span class="inline-block ml-1 px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold">📷 ছবি সংযুক্ত</span>`
-              : `<span class="inline-block ml-1 px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[11px] font-bold">📄 PDF সংযুক্ত</span>`)
-          : '';
-
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td class="py-2.5 px-3 font-bold text-slate-900">${toBanglaDigits(s.roll)}</td>
           <td class="py-2.5 px-3 font-medium text-slate-900">${escapeHtml(s.name)}</td>
           <td class="py-2.5 px-3 text-slate-600">${escapeHtml(s.className)}</td>
           <td class="py-2.5 px-3 text-slate-600">${escapeHtml(s.examName || '-')}</td>
-          <td class="py-2.5 px-3 text-xs text-emerald-900">${escapeHtml(subSummary)} ${attBadge}</td>
+          <td class="py-2.5 px-3 text-xs text-emerald-900">${escapeHtml(subSummary)}</td>
           <td class="py-2.5 px-3 text-right font-bold text-blue-700">GPA ${toBanglaDigits(s.gpa)} (${escapeHtml(s.grade || '-')})</td>
         `;
         tbody.appendChild(tr);
@@ -2181,29 +1988,9 @@
       return hasAnyNumeric ? `${toBanglaDigits(obtained)} / ${toBanglaDigits(full)}` : '-';
     }
 
-    function openStudentAttachmentWindow(studentId) {
-      const student = appState.students.find((s) => s.id === studentId);
-      const att = student?.resultAttachment;
-      if (!att || !att.dataUrl) return;
-
-      const win = window.open('', '_blank');
-      if (!win || !win.document) return;
-
-      if (att.kind === 'image') {
-        win.document.open();
-        win.document.write(`<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>${escapeHtml(student.name)} - Result Sheet</title></head><body style="margin:0;background:#0f172a;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;"><img src="${att.dataUrl}" style="max-width:100%;max-height:92vh;object-fit:contain;" /><p style="color:#fff;font-family:sans-serif;font-size:13px;">${escapeHtml(student.name)} (${escapeHtml(student.className)}, রোল: ${toBanglaDigits(student.roll)})</p></body></html>`);
-        win.document.close();
-      } else {
-        win.document.open();
-        win.document.write(`<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>${escapeHtml(att.fileName)}</title></head><body style="margin:0;height:100vh;"><iframe src="${att.dataUrl}" style="width:100%;height:100%;border:0;"></iframe></body></html>`);
-        win.document.close();
-      }
-    }
-
-    function buildResultSheetHtml(student, includePrintButton = true) {
+    function buildResultSheetHtml(student, includeDownloadButtons = true) {
       const subs = Array.isArray(student.subjects) ? student.subjects : [];
       const totalMarksText = calculateMarksSummary(subs);
-      const att = student.resultAttachment;
 
       const subjectsSectionHtml = subs.length > 0
         ? `
@@ -2240,87 +2027,42 @@
             </table>
           </div>
         `
-        : (!att ? `<div class="p-4 text-center text-xs sm:text-sm text-slate-500">কোনো বিষয়ের নম্বর বা ফাইল যুক্ত করা হয়নি।</div>` : '');
-
-      let attachmentHtml = '';
-      if (att && att.dataUrl) {
-        if (att.kind === 'image') {
-          attachmentHtml = `
-            <div class="p-4 sm:p-5 border-t border-slate-200 space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-bold text-emerald-900">সংযুক্ত রেজাল্ট শিটের ছবি (${escapeHtml(att.uploadedAt || '')})</span>
-                <div class="flex gap-2 no-print">
-                  <button type="button" onclick="openStudentAttachmentWindow('${escapeHtml(student.id)}')"
-                          class="px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
-                    পূর্ণ স্ক্রিনে দেখুন
-                  </button>
-                  <a href="${att.dataUrl}" download="${escapeHtml(att.fileName || 'result-sheet.jpg')}"
-                     class="px-3 py-1 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold">
-                    ছবি ডাউনলোড
-                  </a>
-                </div>
-              </div>
-              <div class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50 p-2">
-                <img src="${att.dataUrl}" alt="Result Sheet Photo"
-                     onclick="openStudentAttachmentWindow('${escapeHtml(student.id)}')"
-                     class="w-full max-h-[520px] object-contain mx-auto rounded-lg cursor-zoom-in" />
-              </div>
-            </div>
-          `;
-        } else {
-          attachmentHtml = `
-            <div class="p-4 sm:p-5 border-t border-slate-200 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2 bg-rose-50 border border-rose-200 p-3 rounded-xl">
-                <div>
-                  <p class="text-xs sm:text-sm font-bold text-rose-900">সংযুক্ত PDF Result Sheet: ${escapeHtml(att.fileName || 'result-sheet.pdf')}</p>
-                  <p class="text-[11px] text-rose-700">আপলোডের সময়: ${escapeHtml(att.uploadedAt || '-')}</p>
-                </div>
-                <div class="flex flex-wrap gap-2 no-print">
-                  <button type="button" onclick="openStudentAttachmentWindow('${escapeHtml(student.id)}')"
-                          class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
-                    PDF খুলুন
-                  </button>
-                  <a href="${att.dataUrl}" download="${escapeHtml(att.fileName || 'result-sheet.pdf')}"
-                     class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
-                    PDF ডাউনলোড
-                  </a>
-                </div>
-              </div>
-            </div>
-          `;
-        }
-      }
+        : `<div class="p-4 text-center text-xs sm:text-sm text-slate-500">কোনো বিষয়ের নম্বর যুক্ত করা হয়নি।</div>`;
 
       return `
-        <div class="rounded-2xl border-2 border-emerald-700/30 bg-white shadow-md overflow-hidden max-w-3xl">
-          <div class="bg-emerald-900 text-white p-4 sm:p-5 text-center space-y-1">
-            <h4 class="text-lg sm:text-xl font-bold">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h4>
-            <p class="text-xs text-emerald-200">শিমুলবাড়ী, জলঢাকা, নীলফামারী • প্রধান শিক্ষক: মো: আমজাদ হোসেন</p>
-            <div class="pt-1">
-              <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-bold">
-                ACADEMIC RESULT SHEET • ${escapeHtml(student.examName || 'বার্ষিক পরীক্ষা ২০২৬')}
-              </span>
+        <div class="space-y-3 max-w-3xl">
+          <div id="marksheet-capture-card-${escapeHtml(student.id)}" class="rounded-2xl border-2 border-emerald-700/30 bg-white shadow-md overflow-hidden">
+            <div class="bg-emerald-900 text-white p-4 sm:p-5 text-center space-y-1">
+              <h4 class="text-lg sm:text-xl font-bold">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h4>
+              <p class="text-xs text-emerald-200">শিমুলবাড়ী, জলঢাকা, নীলফামারী • প্রধান শিক্ষক: মো: আমজাদ হোসেন</p>
+              <div class="pt-1">
+                <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-bold">
+                  ACADEMIC RESULT SHEET • ${escapeHtml(student.examName || 'বার্ষিক পরীক্ষা ২০২৬')}
+                </span>
+              </div>
             </div>
+
+            <div class="p-4 sm:p-5 bg-emerald-50/50 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+              <div><span class="text-slate-500">শিক্ষার্থীর নাম:</span> <strong class="text-slate-900">${escapeHtml(student.name)}</strong></div>
+              <div><span class="text-slate-500">শ্রেণি:</span> <strong class="text-slate-900">${escapeHtml(student.className)}</strong></div>
+              <div><span class="text-slate-500">রোল নম্বর:</span> <strong class="text-slate-900">${toBanglaDigits(student.roll)}</strong></div>
+              <div><span class="text-slate-500">আইডি কোড:</span> <strong class="text-emerald-800">${escapeHtml(student.id)}</strong></div>
+              <div><span class="text-slate-500">অভিভাবকের নাম:</span> <strong class="text-slate-800">${escapeHtml(student.guardianName || '-')}</strong></div>
+              <div><span class="text-slate-500">পরীক্ষার নাম:</span> <strong class="text-slate-800">${escapeHtml(student.examName || '-')}</strong></div>
+            </div>
+
+            ${subjectsSectionHtml}
           </div>
 
-          <div class="p-4 sm:p-5 bg-emerald-50/50 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
-            <div><span class="text-slate-500">শিক্ষার্থীর নাম:</span> <strong class="text-slate-900">${escapeHtml(student.name)}</strong></div>
-            <div><span class="text-slate-500">শ্রেণি:</span> <strong class="text-slate-900">${escapeHtml(student.className)}</strong></div>
-            <div><span class="text-slate-500">রোল নম্বর:</span> <strong class="text-slate-900">${toBanglaDigits(student.roll)}</strong></div>
-            <div><span class="text-slate-500">আইডি কোড:</span> <strong class="text-emerald-800">${escapeHtml(student.id)}</strong></div>
-            <div><span class="text-slate-500">অভিভাবকের নাম:</span> <strong class="text-slate-800">${escapeHtml(student.guardianName || '-')}</strong></div>
-            <div><span class="text-slate-500">পরীক্ষার নাম:</span> <strong class="text-slate-800">${escapeHtml(student.examName || '-')}</strong></div>
-          </div>
-
-          ${subjectsSectionHtml}
-          ${attachmentHtml}
-
-          ${includePrintButton ? `
-            <div class="px-4 sm:px-5 pb-4 pt-2 flex flex-wrap items-center justify-between gap-2 no-print">
-              <span class="text-xs text-slate-500">প্রকাশিত ফলাফল • ডিজিটাল মার্কশিট</span>
+          ${includeDownloadButtons ? `
+            <div class="flex flex-wrap items-center justify-end gap-2 no-print">
+              <button type="button" onclick="downloadResultSheetAsImage('${escapeHtml(student.id)}')"
+                      class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow-sm cursor-pointer">
+                ছবি ডাউনলোড (PNG)
+              </button>
               <button type="button" onclick="printStudentResultSheet('${escapeHtml(student.id)}')"
                       class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm cursor-pointer">
-                Result Sheet PDF / Print
+                PDF ডাউনলোড / Print
               </button>
             </div>
           ` : ''}
@@ -2328,12 +2070,41 @@
       `;
     }
 
+    async function downloadResultSheetAsImage(studentId) {
+      const student = appState.students.find((s) => s.id === studentId);
+      const targetEl = document.getElementById(`marksheet-capture-card-${studentId}`);
+      if (!student || !targetEl) return;
+
+      if (typeof window.html2canvas !== 'function') {
+        printStudentResultSheet(studentId);
+        return;
+      }
+
+      try {
+        showSystemNotice('মার্কশিটের ছবি তৈরি হচ্ছে...');
+        const canvas = await window.html2canvas(targetEl, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff'
+        });
+        const dataUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = `Result-Sheet-${student.roll}-${student.name.replace(/\s+/g, '-')}.png`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        showSystemNotice(`${student.name}-এর নম্বরপত্র ছবি হিসেবে ডাউনলোড হয়েছে।`);
+      } catch (err) {
+        showSystemNotice('ছবি ডাউনলোডে সমস্যা হয়েছে; PDF ডাউনলোড ব্যবহার করুন।');
+      }
+    }
+
     function printStudentResultSheet(studentId) {
       const student = appState.students.find((s) => s.id === studentId);
       if (!student) return;
       const subs = Array.isArray(student.subjects) ? student.subjects : [];
       const totalMarksText = calculateMarksSummary(subs);
-      const att = student.resultAttachment;
 
       const rowsHtml = subs.map((sub, idx) => `
         <tr>
@@ -2363,10 +2134,6 @@
           </table>
         </div>
       ` : '';
-
-      const imagePrintHtml = (att && att.kind === 'image' && att.dataUrl)
-        ? `<div style="padding: 16px; text-align:center;"><img src="${att.dataUrl}" style="max-width:100%; max-height:760px; border:1px solid #cbd5e1;" /></div>`
-        : '';
 
       const docHtml = `<!DOCTYPE html>
 <html lang="bn">
@@ -2403,7 +2170,6 @@
       <div>আইডি কোড: <strong>${escapeHtml(student.id)}</strong></div>
     </div>
     ${tableHtml}
-    ${imagePrintHtml}
     <div class="sig">
       <span>শ্রেণি শিক্ষকের স্বাক্ষর</span>
       <span>প্রধান শিক্ষকের স্বাক্ষর (মো: আমজাদ হোসেন)</span>
@@ -2487,7 +2253,7 @@
       const newStudent = {
         id, roll, name: cleanName, className: cleanClass,
         guardianName: cleanGuardian, phone: cleanPhone, monthlyFee: 600,
-        due, gpa, grade, examName: 'বার্ষিক পরীক্ষা ২০২৬', subjects: [], resultAttachment: null, attendanceByDate: {}
+        due, gpa, grade, examName: 'বার্ষিক পরীক্ষা ২০২৬', subjects: [], attendanceByDate: {}
       };
       appState.students.push(newStudent);
       return { student: newStudent, mode: 'added' };
@@ -3145,7 +2911,7 @@
       appState.students.push({
         id: `PEHS-${nextRoll}`, roll: nextRoll, name, className,
         guardianName, phone, monthlyFee: 600, due: 600,
-        gpa: 'নতুন', grade: 'Pending', examName: 'বার্ষিক পরীক্ষা ২০২৬', subjects: [], resultAttachment: null, attendanceByDate: {}
+        gpa: 'নতুন', grade: 'Pending', examName: 'বার্ষিক পরীক্ষা ২০২৬', subjects: [], attendanceByDate: {}
       });
       appState.admissionCount += 1;
       selectedClassFilter = className;
