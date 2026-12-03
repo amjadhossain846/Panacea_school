@@ -579,34 +579,18 @@
         </div>
       </div>
 
-      <!-- OPTION 4 PANEL: SEPARATE SAVED DATE-WISE ATTENDANCE & DOWNLOAD -->
-      <div id="admin-panel-records" class="admin-option-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+      <!-- OPTION 4 PANEL: SEPARATE STUDENT & TEACHER ATTENDANCE LISTS + SEPARATE DOWNLOADS -->
+      <div id="admin-panel-records" class="admin-option-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
-            <h3 class="text-lg sm:text-xl font-bold text-slate-800">আলাদা ডেট রেকর্ড ও তারিখ অনুযায়ী ডাউনলোড</h3>
-            <p class="text-xs text-slate-500">প্রতিটি তারিখের হাজিরা আলাদা রেকর্ডে সেভ থাকে — তারিখ নির্বাচন করে দেখুন ও ডাউনলোড করুন</p>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800">ডেট রেকর্ড ও আলাদা ডাউনলোড</h3>
+            <p class="text-xs text-slate-500">নির্বাচিত তারিখের শিক্ষার্থীদের হাজিরা ও শিক্ষকদের হাজিরা আলাদা তালিকায় দেখুন এবং আলাদাভাবে ডাউনলোড করুন</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 no-print">
             <label for="admin-record-date" class="text-xs font-bold text-slate-700">তারিখ:</label>
             <input type="date" id="admin-record-date" onchange="renderAdminDateRecords()"
                    class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-white" />
-
-            <select id="admin-record-type-filter" onchange="renderAdminDateRecords()"
-                    class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-white">
-              <option value="all">সবাই (শিক্ষার্থী + শিক্ষক)</option>
-              <option value="student">শুধু শিক্ষার্থী</option>
-              <option value="teacher">শুধু শিক্ষক</option>
-            </select>
-
-            <button type="button" onclick="downloadSelectedDateAttendanceCsv()"
-                    class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
-              তারিখ অনুযায়ী ডাউনলোড (CSV)
-            </button>
-            <button type="button" onclick="printSelectedDateAttendanceReport()"
-                    class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
-              PDF / Print
-            </button>
           </div>
         </div>
 
@@ -617,21 +601,76 @@
 
         <p id="admin-date-record-summary" class="text-xs sm:text-sm font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl"></p>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
-                <th class="py-3 px-3">সিরিয়াল</th>
-                <th class="py-3 px-3">ধরন</th>
-                <th class="py-3 px-3">রোল / আইডি</th>
-                <th class="py-3 px-3">নাম</th>
-                <th class="py-3 px-3">শ্রেণি / পদবি</th>
-                <th class="py-3 px-3">প্রবেশ / ছুটি সময়</th>
-                <th class="py-3 px-3 text-right">অবস্থা</th>
-              </tr>
-            </thead>
-            <tbody id="admin-date-record-tbody" class="divide-y divide-slate-100"></tbody>
-          </table>
+        <!-- 1. SEPARATE STUDENTS ATTENDANCE LIST -->
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/30 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-base font-bold text-emerald-950">শিক্ষার্থীদের হাজিরা তালিকা</h4>
+              <p id="student-date-record-count" class="text-xs text-slate-600">০ জন শিক্ষার্থী</p>
+            </div>
+            <div class="flex flex-wrap gap-2 no-print">
+              <button type="button" onclick="downloadAttendanceByTypeCsv('student')"
+                      class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
+                শিক্ষার্থী হাজিরা ডাউনলোড (CSV)
+              </button>
+              <button type="button" onclick="printAttendanceByTypeReport('student')"
+                      class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
+                শিক্ষার্থী PDF / Print
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
+                  <th class="py-2.5 px-3">সিরিয়াল</th>
+                  <th class="py-2.5 px-3">রোল / আইডি</th>
+                  <th class="py-2.5 px-3">শিক্ষার্থীর নাম</th>
+                  <th class="py-2.5 px-3">শ্রেণি</th>
+                  <th class="py-2.5 px-3">প্রবেশ / ছুটি সময়</th>
+                  <th class="py-2.5 px-3 text-right">অবস্থা</th>
+                </tr>
+              </thead>
+              <tbody id="admin-student-date-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. SEPARATE TEACHERS ATTENDANCE LIST -->
+        <div class="rounded-2xl border border-indigo-200 bg-indigo-50/30 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-base font-bold text-indigo-950">শিক্ষকদের হাজিরা তালিকা</h4>
+              <p id="teacher-date-record-count" class="text-xs text-slate-600">০ জন শিক্ষক</p>
+            </div>
+            <div class="flex flex-wrap gap-2 no-print">
+              <button type="button" onclick="downloadAttendanceByTypeCsv('teacher')"
+                      class="px-3.5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
+                শিক্ষক হাজিরা ডাউনলোড (CSV)
+              </button>
+              <button type="button" onclick="printAttendanceByTypeReport('teacher')"
+                      class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
+                শিক্ষক PDF / Print
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
+                  <th class="py-2.5 px-3">সিরিয়াল</th>
+                  <th class="py-2.5 px-3">শিক্ষক আইডি</th>
+                  <th class="py-2.5 px-3">শিক্ষকের নাম</th>
+                  <th class="py-2.5 px-3">পদবি / বিষয়</th>
+                  <th class="py-2.5 px-3">প্রবেশ / ছুটি সময়</th>
+                  <th class="py-2.5 px-3 text-right">অবস্থা</th>
+                </tr>
+              </thead>
+              <tbody id="admin-teacher-date-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -2601,13 +2640,14 @@
       if (box) box.classList.add('hidden');
     }
 
+    /* ==================== SEPARATE STUDENT & TEACHER DATE RECORDS & DOWNLOADS ==================== */
     function getSelectedRecordDate() {
       return document.getElementById('admin-record-date')?.value || getTodayKey();
     }
 
-    function getFilteredRecordsForDate(dateKey, typeFilter = 'all') {
+    function getRecordsForDateAndType(dateKey, targetType) {
       const list = appState.savedRecordsByDate[dateKey] || [];
-      return typeFilter === 'all' ? list : list.filter((item) => item.type === typeFilter);
+      return list.filter((item) => item.type === targetType);
     }
 
     function renderSavedDateChips() {
@@ -2633,31 +2673,17 @@
       });
     }
 
-    function renderAdminDateRecords() {
-      renderSavedDateChips();
-      const dateKey = getSelectedRecordDate();
-      const typeFilter = document.getElementById('admin-record-type-filter')?.value || 'all';
-      const rows = getFilteredRecordsForDate(dateKey, typeFilter);
-
-      const summary = document.getElementById('admin-date-record-summary');
-      if (summary) {
-        const typeLabel = typeFilter === 'student' ? 'শুধু শিক্ষার্থী' : typeFilter === 'teacher' ? 'শুধু শিক্ষক' : 'শিক্ষার্থী ও শিক্ষক';
-        summary.textContent = `নির্বাচিত তারিখ: ${formatDateBn(dateKey)} • ক্যাটাগরি: ${typeLabel} • মোট রেকর্ড: ${toBanglaDigits(rows.length)}টি`;
-      }
-
-      const tbody = document.getElementById('admin-date-record-tbody');
+    function fillAttendanceListTbody(tbodyId, rows, emptyText) {
+      const tbody = document.getElementById(tbodyId);
       if (!tbody) return;
       tbody.innerHTML = '';
 
-      if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-6 px-3 text-center text-slate-500">${escapeHtml(formatDateBn(dateKey))} তারিখে কোনো হাজিরা রেকর্ড পাওয়া যায়নি।</td></tr>`;
+      if (!Array.isArray(rows) || rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-5 px-3 text-center text-slate-500">${escapeHtml(emptyText)}</td></tr>`;
         return;
       }
 
       rows.forEach((r, idx) => {
-        const typeBadge = r.type === 'teacher'
-          ? `<span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-xs font-bold">শিক্ষক</span>`
-          : `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">শিক্ষার্থী</span>`;
         const statusBadge = r.status === 'out'
           ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">ছুটি গেছে</span>`
           : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">উপস্থিত</span>`;
@@ -2665,29 +2691,65 @@
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td class="py-3 px-3 font-bold text-slate-700">${toBanglaDigits(idx + 1)}</td>
-          <td class="py-3 px-3">${typeBadge}</td>
-          <td class="py-3 px-3 font-semibold">${escapeHtml(toBanglaDigits(r.displayId))}</td>
-          <td class="py-3 px-3 font-medium text-slate-900">${escapeHtml(r.name)}</td>
-          <td class="py-3 px-3 text-slate-600">${escapeHtml(r.subInfo)}</td>
-          <td class="py-3 px-3 text-slate-600">${escapeHtml(timeText)}</td>
-          <td class="py-3 px-3 text-right">${statusBadge}</td>
+          <td class="py-2.5 px-3 font-bold text-slate-700">${toBanglaDigits(idx + 1)}</td>
+          <td class="py-2.5 px-3 font-semibold">${escapeHtml(toBanglaDigits(r.displayId))}</td>
+          <td class="py-2.5 px-3 font-medium text-slate-900">${escapeHtml(r.name)}</td>
+          <td class="py-2.5 px-3 text-slate-600">${escapeHtml(r.subInfo)}</td>
+          <td class="py-2.5 px-3 text-slate-600">${escapeHtml(timeText)}</td>
+          <td class="py-2.5 px-3 text-right">${statusBadge}</td>
         `;
         tbody.appendChild(tr);
       });
     }
 
-    function downloadSelectedDateAttendanceCsv() {
+    function renderAdminDateRecords() {
+      renderSavedDateChips();
       const dateKey = getSelectedRecordDate();
-      const typeFilter = document.getElementById('admin-record-type-filter')?.value || 'all';
-      const rows = getFilteredRecordsForDate(dateKey, typeFilter);
-      if (rows.length === 0) { showSystemNotice(`${formatDateBn(dateKey)} তারিখে ডাউনলোড করার মতো কোনো রেকর্ড নেই।`); return; }
+      const studentRows = getRecordsForDateAndType(dateKey, 'student');
+      const teacherRows = getRecordsForDateAndType(dateKey, 'teacher');
 
-      const headers = ['Serial', 'Date', 'Type', 'ID', 'Name', 'Class_or_Designation', 'In_Time', 'Out_Time', 'Status'];
+      const summary = document.getElementById('admin-date-record-summary');
+      if (summary) {
+        summary.textContent = `নির্বাচিত তারিখ: ${formatDateBn(dateKey)} • শিক্ষার্থী হাজিরা: ${toBanglaDigits(studentRows.length)} জন • শিক্ষক হাজিরা: ${toBanglaDigits(teacherRows.length)} জন`;
+      }
+
+      const stuCountEl = document.getElementById('student-date-record-count');
+      if (stuCountEl) stuCountEl.textContent = `${formatDateBn(dateKey)} • মোট: ${toBanglaDigits(studentRows.length)} জন শিক্ষার্থী`;
+
+      const tchCountEl = document.getElementById('teacher-date-record-count');
+      if (tchCountEl) tchCountEl.textContent = `${formatDateBn(dateKey)} • মোট: ${toBanglaDigits(teacherRows.length)} জন শিক্ষক`;
+
+      fillAttendanceListTbody(
+        'admin-student-date-tbody',
+        studentRows,
+        `${formatDateBn(dateKey)} তারিখে কোনো শিক্ষার্থীর হাজিরা রেকর্ড নেই।`
+      );
+
+      fillAttendanceListTbody(
+        'admin-teacher-date-tbody',
+        teacherRows,
+        `${formatDateBn(dateKey)} তারিখে কোনো শিক্ষকের হাজিরা রেকর্ড নেই।`
+      );
+    }
+
+    function downloadAttendanceByTypeCsv(targetType) {
+      const dateKey = getSelectedRecordDate();
+      const rows = getRecordsForDateAndType(dateKey, targetType);
+      const isTeacher = targetType === 'teacher';
+      const labelBn = isTeacher ? 'শিক্ষক' : 'শিক্ষার্থী';
+
+      if (rows.length === 0) {
+        showSystemNotice(`${formatDateBn(dateKey)} তারিখে ডাউনলোড করার মতো কোনো ${labelBn} হাজিরা নেই।`);
+        return;
+      }
+
+      const headers = ['Serial', 'Date', 'Role', 'ID', 'Name', isTeacher ? 'Designation' : 'Class', 'In_Time', 'Out_Time', 'Status'];
       const csvLines = [headers.join(',')];
       rows.forEach((r, idx) => {
         csvLines.push([
-          idx + 1, dateKey, r.type === 'teacher' ? 'Teacher' : 'Student',
+          idx + 1,
+          dateKey,
+          isTeacher ? 'Teacher' : 'Student',
           `"${String(r.displayId || '').replace(/"/g, '""')}"`,
           `"${String(r.name || '').replace(/"/g, '""')}"`,
           `"${String(r.subInfo || '').replace(/"/g, '""')}"`,
@@ -2701,24 +2763,28 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Attendance-${dateKey}-${typeFilter}.csv`;
+      a.download = `Attendance-${isTeacher ? 'Teachers' : 'Students'}-${dateKey}.csv`;
       document.body.appendChild(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showSystemNotice(`${formatDateBn(dateKey)} তারিখের হাজিরা CSV ডাউনলোড হয়েছে।`);
+      showSystemNotice(`${formatDateBn(dateKey)} তারিখের ${labelBn} হাজিরা CSV ডাউনলোড হয়েছে।`);
     }
 
-    function printSelectedDateAttendanceReport() {
+    function printAttendanceByTypeReport(targetType) {
       const dateKey = getSelectedRecordDate();
-      const typeFilter = document.getElementById('admin-record-type-filter')?.value || 'all';
-      const rows = getFilteredRecordsForDate(dateKey, typeFilter);
-      if (rows.length === 0) { showSystemNotice(`${formatDateBn(dateKey)} তারিখে প্রিন্ট/PDF করার মতো কোনো রেকর্ড নেই।`); return; }
+      const rows = getRecordsForDateAndType(dateKey, targetType);
+      const isTeacher = targetType === 'teacher';
+      const labelBn = isTeacher ? 'শিক্ষক' : 'শিক্ষার্থী';
+
+      if (rows.length === 0) {
+        showSystemNotice(`${formatDateBn(dateKey)} তারিখে প্রিন্ট/PDF করার মতো কোনো ${labelBn} হাজিরা নেই।`);
+        return;
+      }
 
       const trHtml = rows.map((r, idx) => `
         <tr>
           <td>${toBanglaDigits(idx + 1)}</td>
-          <td>${r.type === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'}</td>
           <td>${escapeHtml(toBanglaDigits(r.displayId))}</td>
           <td>${escapeHtml(r.name)}</td>
           <td>${escapeHtml(r.subInfo)}</td>
@@ -2732,7 +2798,7 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <title>হাজিরা রিপোর্ট - ${escapeHtml(dateKey)}</title>
+  <title>${labelBn} হাজিরা রিপোর্ট - ${escapeHtml(dateKey)}</title>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     body { font-family: 'Hind Siliguri', sans-serif; margin: 24px; color: #0f172a; }
@@ -2746,10 +2812,20 @@
   </style>
 </head>
 <body>
-  <h1>প্যানাসিয়া এডুকেয়ার হোম স্কুল — হাজিরা রিপোর্ট</h1>
+  <h1>প্যানাসিয়া এডুকেয়ার হোম স্কুল — ${labelBn} হাজিরা রিপোর্ট</h1>
   <p>তারিখ: ${escapeHtml(formatDateBn(dateKey))} • প্রধান শিক্ষক: মো: আমজাদ হোসেন</p>
   <table>
-    <thead><tr><th>ক্রমিক</th><th>ধরন</th><th>রোল / আইডি</th><th>নাম</th><th>শ্রেণি / পদবি</th><th>প্রবেশ</th><th>ছুটি</th><th>অবস্থা</th></tr></thead>
+    <thead>
+      <tr>
+        <th>ক্রমিক</th>
+        <th>${isTeacher ? 'শিক্ষক আইডি' : 'রোল / আইডি'}</th>
+        <th>${labelBn}ের নাম</th>
+        <th>${isTeacher ? 'পদবি / বিষয়' : 'শ্রেণি'}</th>
+        <th>প্রবেশ</th>
+        <th>ছুটি</th>
+        <th>অবস্থা</th>
+      </tr>
+    </thead>
     <tbody>${trHtml}</tbody>
   </table>
   <button class="btn" onclick="window.print()">Save as PDF / Print</button>
