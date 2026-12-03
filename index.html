@@ -256,23 +256,23 @@
         </div>
       </div>
 
-      <!-- OPTION 2 PANEL: RESULT UPLOAD (শিক্ষার্থীর নাম, শ্রেণি, রোল, বিষয়ের নাম, পরীক্ষার নাম) -->
+      <!-- OPTION 2 PANEL: MULTI-SUBJECT RESULT UPLOAD -->
       <div id="admin-panel-result" class="admin-option-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
-            <h3 class="text-lg sm:text-xl font-bold text-slate-800">রেজাল্ট আপলোড প্যানেল</h3>
-            <p class="text-xs text-slate-500">শিক্ষার্থীর নাম, শ্রেণি, রোল, বিষয়ের নাম ও পরীক্ষার নাম দিয়ে রেজাল্ট আপলোড করুন</p>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800">রেজাল্ট আপলোড প্যানেল (একাধিক বিষয় ও মার্কশিট)</h3>
+            <p class="text-xs text-slate-500">শিক্ষার্থীর নাম, শ্রেণি, রোল, পরীক্ষার নাম ও সবগুলো বিষয়ের নম্বর/গ্রেড একসাথে আপলোড করুন</p>
           </div>
           <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">
-            ফলাফল প্রকাশ ও আপডেট
+            মাল্টি-সাবজেক্ট রেজাল্ট শিট
           </span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
-            <h4 class="text-sm font-bold text-slate-900">শিক্ষার্থীর রেজাল্ট আপলোড / আপডেট করুন</h4>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="lg:col-span-2 rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+            <h4 class="text-sm font-bold text-slate-900">শিক্ষার্থীর বিষয়ভিত্তিক রেজাল্ট আপলোড করুন</h4>
             <form onsubmit="handleAdminUploadResult(event)" class="space-y-3">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <div>
                   <label for="res-up-name" class="block text-xs font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম *</label>
                   <input type="text" id="res-up-name" list="admin-student-name-datalist" required
@@ -285,9 +285,6 @@
                   <label for="res-up-class" class="block text-xs font-semibold text-slate-700 mb-1">শ্রেণি *</label>
                   <select id="res-up-class" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm class-select-all"></select>
                 </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label for="res-up-roll" class="block text-xs font-semibold text-slate-700 mb-1">রোল *</label>
                   <input type="text" id="res-up-roll" list="admin-student-roll-datalist" required
@@ -297,12 +294,6 @@
                   <datalist id="admin-student-roll-datalist"></datalist>
                 </div>
                 <div>
-                  <label for="res-up-subject" class="block text-xs font-semibold text-slate-700 mb-1">বিষয়ের নাম *</label>
-                  <input type="text" id="res-up-subject" required
-                         placeholder="যেমন: গণিত / বাংলা / ইংরেজি"
-                         class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
-                </div>
-                <div>
                   <label for="res-up-exam" class="block text-xs font-semibold text-slate-700 mb-1">পরীক্ষার নাম *</label>
                   <input type="text" id="res-up-exam" required
                          placeholder="যেমন: বার্ষিক পরীক্ষা ২০২৬"
@@ -310,27 +301,22 @@
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                  <label for="res-up-gpa" class="block text-xs font-semibold text-slate-700 mb-1">GPA *</label>
-                  <input type="text" id="res-up-gpa" required placeholder="যেমন: 5.00"
-                         class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+              <!-- Dynamic Multi-Subject Rows -->
+              <div class="space-y-2 pt-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-800">বিষয়সমূহের তালিকা (বিষয়ের নাম, নম্বর, গ্রেড ও GPA):</span>
+                  <button type="button" onclick="addResultSubjectRow()"
+                          class="px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+                    + আরও বিষয় যোগ করুন
+                  </button>
                 </div>
-                <div>
-                  <label for="res-up-grade" class="block text-xs font-semibold text-slate-700 mb-1">গ্রেড *</label>
-                  <input type="text" id="res-up-grade" required placeholder="যেমন: A+"
-                         class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
-                </div>
-                <div>
-                  <label for="res-up-marks" class="block text-xs font-semibold text-slate-700 mb-1">নম্বর / মন্তব্য</label>
-                  <input type="text" id="res-up-marks" placeholder="যেমন: ৯২/১০০ বা ৪৮৫/৫০০"
-                         class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
-                </div>
+
+                <div id="result-subject-rows-container" class="space-y-2"></div>
               </div>
 
               <button type="submit"
                       class="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm cursor-pointer">
-                রেজাল্ট আপলোড করুন
+                সব বিষয়ের রেজাল্ট আপলোড করুন
               </button>
             </form>
           </div>
@@ -341,11 +327,12 @@
                 <h4 class="text-sm font-bold text-slate-900">CSV ফাইল থেকে রেজাল্ট আপলোড</h4>
                 <button type="button" onclick="downloadResultCsvTemplate()"
                         class="px-3 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-bold cursor-pointer no-print">
-                  Result CSV Template ডাউনলোড
+                  CSV Template
                 </button>
               </div>
               <p class="text-xs text-slate-600 leading-relaxed">
-                কলাম ক্রম: <code class="bg-white px-1.5 py-0.5 rounded border text-[11px]">roll,name,className,subjectName,examName,gpa,grade,totalMarks</code>
+                একই রোলের একাধিক বিষয় আলাদা সারিতে লিখলে সবগুলো বিষয় একসাথে যুক্ত হবে:<br />
+                <code class="bg-white px-1.5 py-0.5 rounded border text-[11px] inline-block mt-1">roll,name,className,examName,subjectName,marks,grade,gpa</code>
               </p>
               <div>
                 <label for="admin-result-csv-file" class="block text-xs font-semibold text-slate-700 mb-1">রেজাল্ট CSV ফাইল নির্বাচন করুন *</label>
@@ -365,7 +352,7 @@
         </div>
 
         <div class="space-y-2 pt-2">
-          <h4 class="text-sm font-bold text-slate-800">আপলোডকৃত রেজাল্ট তালিকা</h4>
+          <h4 class="text-sm font-bold text-slate-800">আপলোডকৃত রেজাল্ট সারসংক্ষেপ</h4>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
@@ -373,10 +360,9 @@
                   <th class="py-2.5 px-3">রোল</th>
                   <th class="py-2.5 px-3">শিক্ষার্থীর নাম</th>
                   <th class="py-2.5 px-3">শ্রেণি</th>
-                  <th class="py-2.5 px-3">বিষয়ের নাম</th>
                   <th class="py-2.5 px-3">পরীক্ষার নাম</th>
-                  <th class="py-2.5 px-3">নম্বর</th>
-                  <th class="py-2.5 px-3 text-right">GPA ও গ্রেড</th>
+                  <th class="py-2.5 px-3">বিষয়সমূহ</th>
+                  <th class="py-2.5 px-3 text-right">গড় GPA ও গ্রেড</th>
                 </tr>
               </thead>
               <tbody id="admin-results-preview-tbody" class="divide-y divide-slate-100"></tbody>
@@ -817,10 +803,11 @@
         <div id="notice-list" class="space-y-3.5"></div>
       </div>
 
+      <!-- FULL RESULT SHEET VIEW -->
       <div id="ptab-view-results" class="portal-subtab hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
         <div>
-          <h3 class="text-lg font-bold text-slate-800">রেজাল্ট</h3>
-          <p class="text-xs text-slate-500">শিক্ষার্থীর নাম, শ্রেণি ও রোল/আইডি দিয়ে রেজাল্ট বের করুন</p>
+          <h3 class="text-lg font-bold text-slate-800">রেজাল্ট শিট (পূর্ণাঙ্গ নম্বরপত্র)</h3>
+          <p class="text-xs text-slate-500">শিক্ষার্থীর নাম, শ্রেণি ও রোল/আইডি দিয়ে সকল বিষয়ের রেজাল্ট শিট বের করুন</p>
         </div>
 
         <form onsubmit="handleResultSearch(event)" class="bg-slate-50 border border-slate-200 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end no-print">
@@ -841,14 +828,14 @@
           <div>
             <button type="submit"
                     class="w-full px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
-              রেজাল্ট দেখুন
+              রেজাল্ট শিট দেখুন
             </button>
           </div>
         </form>
 
         <div id="student-result-output">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-600">
-            শিক্ষার্থীর নাম, শ্রেণি ও রোল/আইডি দিয়ে <strong>"রেজাল্ট দেখুন"</strong> চাপলে ফলাফল এখানে দেখাবে।
+            শিক্ষার্থীর নাম, শ্রেণি ও রোল/আইডি দিয়ে <strong>"রেজাল্ট শিট দেখুন"</strong> চাপলে পূর্ণাঙ্গ Result Sheet এখানে দেখাবে।
           </div>
         </div>
       </div>
@@ -929,7 +916,7 @@
 
   <script>
     const STORAGE_KEY_DATE_RECORDS = 'pehs_attendance_date_records_v1';
-    const STORAGE_KEY_STUDENTS = 'pehs_students_roster_v1';
+    const STORAGE_KEY_STUDENTS = 'pehs_students_roster_v2';
     const STORAGE_KEY_SERIAL_IDS = 'pehs_attendance_serial_v1';
     const STORAGE_KEY_META = 'pehs_portal_meta_v1';
     const PUNCH_COOLDOWN_MS = 4000;
@@ -980,12 +967,76 @@
     ];
 
     const initialStudents = [
-      { id: 'PEHS-101', roll: '101', name: 'মো: রাহিম ইসলাম', className: '৩য় শ্রেণি', guardianName: 'মো: করিমুল ইসলাম', phone: '01712-456781', monthlyFee: 600, due: 1200, gpa: '5.00', grade: 'A+', subjectName: 'গণিত', examName: 'মূল্যায়ন ২০২৬', totalMarks: '৪৮৫/৫০০', attendanceByDate: {} },
-      { id: 'PEHS-102', roll: '102', name: 'মোছা: মিম আক্তার', className: '৩য় শ্রেণি', guardianName: 'মো: রফিকুল ইসলাম', phone: '01712-456782', monthlyFee: 600, due: 600, gpa: '4.85', grade: 'A+', subjectName: 'বাংলা', examName: 'মূল্যায়ন ২০২৬', totalMarks: '৪৭২/৫০০', attendanceByDate: {} },
-      { id: 'PEHS-103', roll: '103', name: 'মো: তানভীর আহমেদ', className: '৪র্থ শ্রেণি', guardianName: 'মো: শফিকুল ইসলাম', phone: '01712-456783', monthlyFee: 700, due: 1400, gpa: '4.70', grade: 'A', subjectName: 'ইংরেজি', examName: 'মূল্যায়ন ২০২৬', totalMarks: '৪৫৫/৫০০', attendanceByDate: {} },
-      { id: 'PEHS-104', roll: '104', name: 'মোছা: নুসরাত জাহান', className: '৪র্থ শ্রেণি', guardianName: 'মো: আনোয়ার হোসেন', phone: '01712-456784', monthlyFee: 700, due: 0, gpa: '5.00', grade: 'A+', subjectName: 'গণিত', examName: 'মূল্যায়ন ২০২৬', totalMarks: '৪৯০/৫০০', attendanceByDate: {} },
-      { id: 'PEHS-105', roll: '105', name: 'মো: সাকিব হাসান', className: '৫ম শ্রেণি', guardianName: 'মো: জাহিদুল ইসলাম', phone: '01712-456785', monthlyFee: 800, due: 1600, gpa: '4.60', grade: 'A', subjectName: 'বিজ্ঞান', examName: 'মূল্যায়ন ২০২৬', totalMarks: '৪৪০/৫০০', attendanceByDate: {} },
-      { id: 'PEHS-106', roll: '106', name: 'মোছা: ফাতেমা খাতুন', className: '৫ম শ্রেণি', guardianName: 'মো: মিজানুর রহমান', phone: '01712-456786', monthlyFee: 800, due: 1100, gpa: '4.92', grade: 'A+', subjectName: 'বাংলা ও ইংরেজি', examName: 'মূল্যায়ন ২০২৬', totalMarks: '৪৭৮/৫০০', attendanceByDate: {} }
+      {
+        id: 'PEHS-101', roll: '101', name: 'মো: রাহিম ইসলাম', className: '৩য় শ্রেণি',
+        guardianName: 'মো: করিমুল ইসলাম', phone: '01712-456781', monthlyFee: 600, due: 1200,
+        gpa: '5.00', grade: 'A+', examName: 'বার্ষিক পরীক্ষা ২০২৬',
+        subjects: [
+          { subjectName: 'বাংলা', marks: '92/100', grade: 'A+', gpa: '5.00' },
+          { subjectName: 'ইংরেজি', marks: '88/100', grade: 'A+', gpa: '5.00' },
+          { subjectName: 'গণিত', marks: '96/100', grade: 'A+', gpa: '5.00' },
+          { subjectName: 'বিজ্ঞান', marks: '90/100', grade: 'A+', gpa: '5.00' }
+        ],
+        attendanceByDate: {}
+      },
+      {
+        id: 'PEHS-102', roll: '102', name: 'মোছা: মিম আক্তার', className: '৩য় শ্রেণি',
+        guardianName: 'মো: রফিকুল ইসলাম', phone: '01712-456782', monthlyFee: 600, due: 600,
+        gpa: '4.88', grade: 'A+', examName: 'বার্ষিক পরীক্ষা ২০২৬',
+        subjects: [
+          { subjectName: 'বাংলা', marks: '90/100', grade: 'A+', gpa: '5.00' },
+          { subjectName: 'ইংরেজি', marks: '84/100', grade: 'A+', gpa: '5.00' },
+          { subjectName: 'গণিত', marks: '78/100', grade: 'A', gpa: '4.50' },
+          { subjectName: 'বিজ্ঞান', marks: '86/100', grade: 'A+', gpa: '5.00' }
+        ],
+        attendanceByDate: {}
+      },
+      {
+        id: 'PEHS-103', roll: '103', name: 'মো: তানভীর আহমেদ', className: '৪র্থ শ্রেণি',
+        guardianName: 'মো: শফিকুল ইসলাম', phone: '01712-456783', monthlyFee: 700, due: 1400,
+        gpa: '4.63', grade: 'A', examName: 'বার্ষিক পরীক্ষা ২০২৬',
+        subjects: [
+          { subjectName: 'বাংলা', marks: '79/100', grade: 'A', gpa: '4.50' },
+          { subjectName: 'ইংরেজি', marks: '75/100', grade: 'A', gpa: '4.50' },
+          { subjectName: 'গণিত', marks: '85/100', grade: 'A+', gpa: '5.00' },
+          { subjectName: 'বিজ্ঞান', marks: '76/100', grade: 'A', gpa: '4.50' }
+        ],
+        attendanceByDate: {}
+      },
+      {
+        id: 'PEHS-104', roll: '104', name: 'মোছা: নুসরাত জাহান', className: '৪র্থ শ্রেণি',
+        guardianName: 'মো: আনোয়ার হোসেন', phone: '01712-456784', monthlyFee: 700, due: 0,
+        gpa: '5.00', grade: 'A+', examName: 'বার্ষিক পরীক্ষা ২০২৬',
+        subjects: [
+          { subjectName: 'বাংলা', marks: '94/100', grade: 'A+', gpa: '5.00' },
+          { subjectName: 'ইংরেজি', marks: '91/100', grade: 'A+', gpa: '5.00' },
+          { subjectName: 'গণিত', marks: '95/100', grade: 'A+', gpa: '5.00' },
+          { subjectName: 'বিজ্ঞান', marks: '89/100', grade: 'A+', gpa: '5.00' }
+        ],
+        attendanceByDate: {}
+      },
+      {
+        id: 'PEHS-105', roll: '105', name: 'মো: সাকিব হাসান', className: '৫ম শ্রেণি',
+        guardianName: 'মো: জাহিদুল ইসলাম', phone: '01712-456785', monthlyFee: 800, due: 1600,
+        gpa: '4.50', grade: 'A', examName: 'বার্ষিক পরীক্ষা ২০২৬',
+        subjects: [
+          { subjectName: 'বাংলা', marks: '74/100', grade: 'A', gpa: '4.50' },
+          { subjectName: 'ইংরেজি', marks: '72/100', grade: 'A', gpa: '4.50' },
+          { subjectName: 'গণিত', marks: '78/100', grade: 'A', gpa: '4.50' }
+        ],
+        attendanceByDate: {}
+      },
+      {
+        id: 'PEHS-106', roll: '106', name: 'মোছা: ফাতেমা খাতুন', className: '৫ম শ্রেণি',
+        guardianName: 'মো: মিজানুর রহমান', phone: '01712-456786', monthlyFee: 800, due: 1100,
+        gpa: '4.83', grade: 'A+', examName: 'বার্ষিক পরীক্ষা ২০২৬',
+        subjects: [
+          { subjectName: 'বাংলা', marks: '88/100', grade: 'A+', gpa: '5.00' },
+          { subjectName: 'ইংরেজি', marks: '85/100', grade: 'A+', gpa: '5.00' },
+          { subjectName: 'গণিত', marks: '77/100', grade: 'A', gpa: '4.50' }
+        ],
+        attendanceByDate: {}
+      }
     ];
 
     const appState = {
@@ -1127,7 +1178,12 @@
         const raw = localStorage.getItem(STORAGE_KEY_STUDENTS);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) appState.students = parsed;
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            appState.students = parsed.map((s) => ({
+              ...s,
+              subjects: Array.isArray(s.subjects) ? s.subjects : []
+            }));
+          }
         }
       } catch (e) {}
     }
@@ -1387,16 +1443,72 @@
       if (shouldScroll && targetView) targetView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
+    /* ==================== MULTI-SUBJECT RESULT UPLOAD & SHEET ==================== */
+    function addResultSubjectRow(prefill = {}) {
+      const container = document.getElementById('result-subject-rows-container');
+      if (!container) return;
+
+      const row = document.createElement('div');
+      row.className = 'res-subject-row grid grid-cols-12 gap-2 items-center bg-white p-2 rounded-xl border border-slate-200';
+      row.innerHTML = `
+        <div class="col-span-12 sm:col-span-4">
+          <input type="text" class="res-sub-name w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm"
+                 placeholder="বিষয়ের নাম (যেমন: বাংলা)" value="${escapeHtml(prefill.subjectName || '')}" required />
+        </div>
+        <div class="col-span-4 sm:col-span-3">
+          <input type="text" class="res-sub-marks w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm"
+                 placeholder="নম্বর (যেমন: 88/100)" value="${escapeHtml(prefill.marks || '')}" required />
+        </div>
+        <div class="col-span-4 sm:col-span-2">
+          <input type="text" class="res-sub-grade w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm"
+                 placeholder="গ্রেড (A+)" value="${escapeHtml(prefill.grade || '')}" required />
+        </div>
+        <div class="col-span-3 sm:col-span-2">
+          <input type="text" class="res-sub-gpa w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm"
+                 placeholder="GPA (5.00)" value="${escapeHtml(prefill.gpa || '')}" required />
+        </div>
+        <div class="col-span-1 flex justify-end">
+          <button type="button" onclick="removeResultSubjectRow(this)" title="মুছুন"
+                  class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs cursor-pointer">
+            ✕
+          </button>
+        </div>
+      `;
+      container.appendChild(row);
+    }
+
+    function removeResultSubjectRow(btn) {
+      const container = document.getElementById('result-subject-rows-container');
+      if (!container) return;
+      if (container.children.length <= 1) {
+        showSystemNotice('কমপক্ষে ১টি বিষয় থাকতে হবে।');
+        return;
+      }
+      btn.closest('.res-subject-row')?.remove();
+    }
+
+    function resetResultSubjectRows(subjectsList = null) {
+      const container = document.getElementById('result-subject-rows-container');
+      if (!container) return;
+      container.innerHTML = '';
+      if (Array.isArray(subjectsList) && subjectsList.length > 0) {
+        subjectsList.forEach((item) => addResultSubjectRow(item));
+      } else {
+        addResultSubjectRow({ subjectName: 'বাংলা' });
+        addResultSubjectRow({ subjectName: 'ইংরেজি' });
+        addResultSubjectRow({ subjectName: 'গণিত' });
+      }
+    }
+
     function fillResultFormFromStudent(found) {
       if (!found) return;
       document.getElementById('res-up-name').value = found.name || '';
       if (found.className) document.getElementById('res-up-class').value = found.className;
       document.getElementById('res-up-roll').value = found.roll || '';
-      if (found.subjectName) document.getElementById('res-up-subject').value = found.subjectName;
       if (found.examName) document.getElementById('res-up-exam').value = found.examName;
-      if (found.gpa && found.gpa !== 'নতুন') document.getElementById('res-up-gpa').value = found.gpa;
-      if (found.grade && found.grade !== 'Pending') document.getElementById('res-up-grade').value = found.grade;
-      if (found.totalMarks && found.totalMarks !== '-') document.getElementById('res-up-marks').value = found.totalMarks;
+      if (Array.isArray(found.subjects) && found.subjects.length > 0) {
+        resetResultSubjectRows(found.subjects);
+      }
     }
 
     function autofillResultFormByName(nameVal) {
@@ -1411,85 +1523,126 @@
       fillResultFormFromStudent(found);
     }
 
+    function computeOverallGradeFromGpa(gpaNum) {
+      if (!Number.isFinite(gpaNum)) return '-';
+      if (gpaNum >= 5.0) return 'A+';
+      if (gpaNum >= 4.0) return 'A';
+      if (gpaNum >= 3.5) return 'A-';
+      if (gpaNum >= 3.0) return 'B';
+      if (gpaNum >= 2.0) return 'C';
+      if (gpaNum >= 1.0) return 'D';
+      return 'F';
+    }
+
+    function recalculateStudentOverallResult(student) {
+      const subs = Array.isArray(student.subjects) ? student.subjects : [];
+      if (subs.length === 0) return;
+
+      let gpaSum = 0;
+      let gpaCount = 0;
+      let hasFail = false;
+
+      subs.forEach((sub) => {
+        const gNum = parseFlexibleNumber(sub.gpa);
+        const gr = String(sub.grade || '').trim().toUpperCase();
+        if (gr === 'F' || gNum === 0) hasFail = true;
+        if (Number.isFinite(gNum)) {
+          gpaSum += gNum;
+          gpaCount++;
+        }
+      });
+
+      if (hasFail) {
+        student.gpa = '0.00';
+        student.grade = 'F';
+      } else if (gpaCount > 0) {
+        const avg = gpaSum / gpaCount;
+        student.gpa = avg.toFixed(2);
+        student.grade = computeOverallGradeFromGpa(avg);
+      }
+    }
+
+    function mergeSubjectsIntoStudent(student, incomingSubjects) {
+      student.subjects = Array.isArray(student.subjects) ? student.subjects : [];
+      incomingSubjects.forEach((inc) => {
+        const subName = String(inc.subjectName || '').trim();
+        if (!subName) return;
+        const idx = student.subjects.findIndex(
+          (existing) => String(existing.subjectName).trim().toLowerCase() === subName.toLowerCase()
+        );
+        const cleanItem = {
+          subjectName: subName,
+          marks: String(inc.marks || '-').trim(),
+          grade: String(inc.grade || '-').trim(),
+          gpa: String(inc.gpa || '-').trim()
+        };
+        if (idx >= 0) student.subjects[idx] = cleanItem;
+        else student.subjects.push(cleanItem);
+      });
+      recalculateStudentOverallResult(student);
+    }
+
     function setResultUploadFeedback(msg) {
       const box = document.getElementById('result-upload-feedback');
       if (box) box.textContent = msg;
-    }
-
-    function applyResultToStudent({ roll, name, className, subjectName, examName, gpa, grade, totalMarks }) {
-      const cleanRoll = normalizeDigitsToLatin(roll || '').replace(/^PEHS-/i, '');
-      const cleanName = String(name || '').trim();
-      const cleanClass = String(className || '').trim();
-      const cleanSubject = String(subjectName || '').trim() || 'সকল বিষয়';
-      const cleanExam = String(examName || '').trim() || 'পরীক্ষার ফলাফল';
-      const cleanGpa = String(gpa || '').trim();
-      const cleanGrade = String(grade || '').trim();
-      const cleanMarks = String(totalMarks || '').trim() || '-';
-
-      if (!cleanName || !cleanClass || !cleanGpa || !cleanGrade) return null;
-
-      let student = cleanRoll ? findStudentByRollOrId(cleanRoll) : null;
-      if (!student && cleanName) {
-        student = appState.students.find((s) => String(s.name).trim().toLowerCase() === cleanName.toLowerCase()) || null;
-      }
-
-      if (student) {
-        student.name = cleanName;
-        student.className = cleanClass;
-        if (cleanRoll) student.roll = cleanRoll;
-        student.subjectName = cleanSubject;
-        student.examName = cleanExam;
-        student.gpa = cleanGpa;
-        student.grade = cleanGrade;
-        student.totalMarks = cleanMarks;
-        return student;
-      }
-
-      const finalRoll = cleanRoll || generateNextRoll();
-      const created = {
-        id: `PEHS-${finalRoll}`,
-        roll: finalRoll,
-        name: cleanName,
-        className: cleanClass,
-        guardianName: 'অভিভাবক',
-        phone: '01700000000',
-        monthlyFee: 600,
-        due: 0,
-        subjectName: cleanSubject,
-        examName: cleanExam,
-        gpa: cleanGpa,
-        grade: cleanGrade,
-        totalMarks: cleanMarks,
-        attendanceByDate: {}
-      };
-      appState.students.push(created);
-      return created;
     }
 
     function handleAdminUploadResult(e) {
       e.preventDefault();
       if (!isAdminLoggedIn) { openAdminLoginModal(); return; }
 
-      const updated = applyResultToStudent({
-        name: document.getElementById('res-up-name').value.trim(),
-        className: document.getElementById('res-up-class').value.trim(),
-        roll: document.getElementById('res-up-roll').value.trim(),
-        subjectName: document.getElementById('res-up-subject').value.trim(),
-        examName: document.getElementById('res-up-exam').value.trim(),
-        gpa: document.getElementById('res-up-gpa').value.trim(),
-        grade: document.getElementById('res-up-grade').value.trim(),
-        totalMarks: document.getElementById('res-up-marks').value.trim()
-      });
+      const name = document.getElementById('res-up-name').value.trim();
+      const className = document.getElementById('res-up-class').value.trim();
+      const roll = normalizeDigitsToLatin(document.getElementById('res-up-roll').value.trim()).replace(/^PEHS-/i, '');
+      const examName = document.getElementById('res-up-exam').value.trim() || 'বার্ষিক পরীক্ষা ২০২৬';
 
-      if (!updated) {
-        showSystemNotice('শিক্ষার্থীর নাম, শ্রেণি, রোল, GPA ও গ্রেড সঠিকভাবে দিন।');
+      const rows = Array.from(document.querySelectorAll('#result-subject-rows-container .res-subject-row'));
+      const subjectsPayload = rows.map((r) => ({
+        subjectName: r.querySelector('.res-sub-name')?.value.trim() || '',
+        marks: r.querySelector('.res-sub-marks')?.value.trim() || '',
+        grade: r.querySelector('.res-sub-grade')?.value.trim() || '',
+        gpa: r.querySelector('.res-sub-gpa')?.value.trim() || ''
+      })).filter((item) => item.subjectName && item.marks && item.grade && item.gpa);
+
+      if (!name || !className || !roll || subjectsPayload.length === 0) {
+        showSystemNotice('শিক্ষার্থীর নাম, শ্রেণি, রোল ও কমপক্ষে ১টি বিষয়ের পূর্ণ তথ্য দিন।');
         return;
       }
 
+      let student = findStudentByRollOrId(roll) ||
+        appState.students.find((s) => String(s.name).trim().toLowerCase() === name.toLowerCase()) || null;
+
+      if (!student) {
+        student = {
+          id: `PEHS-${roll}`,
+          roll,
+          name,
+          className,
+          guardianName: 'অভিভাবক',
+          phone: '01700000000',
+          monthlyFee: 600,
+          due: 0,
+          gpa: '5.00',
+          grade: 'A+',
+          examName,
+          subjects: [],
+          attendanceByDate: {}
+        };
+        appState.students.push(student);
+      } else {
+        student.name = name;
+        student.className = className;
+        student.roll = roll;
+        student.examName = examName;
+      }
+
+      mergeSubjectsIntoStudent(student, subjectsPayload);
       persistStudentsToStorage();
       e.target.reset();
+      resetResultSubjectRows();
       renderAll();
-      const msg = `${updated.name} (রোল: ${toBanglaDigits(updated.roll)}, বিষয়: ${updated.subjectName}, পরীক্ষা: ${updated.examName})-এর রেজাল্ট সেভ হয়েছে।`;
+
+      const msg = `${student.name} (রোল: ${toBanglaDigits(student.roll)})-এর ${toBanglaDigits(subjectsPayload.length)}টি বিষয়ের রেজাল্ট আপলোড হয়েছে (গড় GPA: ${toBanglaDigits(student.gpa)})।`;
       setResultUploadFeedback(msg);
       showSystemNotice(msg);
     }
@@ -1508,20 +1661,40 @@
 
         let startIdx = 0;
         const firstCols = parseCsvLine(lines[0]).map((c) => c.toLowerCase());
-        if (firstCols.includes('gpa') || firstCols.includes('roll') || firstCols.includes('grade')) startIdx = 1;
+        if (firstCols.includes('gpa') || firstCols.includes('roll') || firstCols.includes('subjectname')) startIdx = 1;
 
-        let count = 0;
+        let subjectRowsCount = 0;
         for (let i = startIdx; i < lines.length; i++) {
           const cols = parseCsvLine(lines[i]);
-          if (cols.length < 5) continue;
-          const [roll, name, className, subjectName, examName, gpa, grade, totalMarks] = cols;
-          if (applyResultToStudent({ roll, name, className, subjectName, examName, gpa, grade, totalMarks })) count++;
+          if (cols.length < 7) continue;
+          const [rollRaw, name, className, examName, subjectName, marks, grade, gpa] = cols;
+          const roll = normalizeDigitsToLatin(rollRaw).replace(/^PEHS-/i, '');
+          if (!roll || !name || !className || !subjectName) continue;
+
+          let st = findStudentByRollOrId(roll) ||
+            appState.students.find((s) => String(s.name).trim().toLowerCase() === String(name).trim().toLowerCase()) || null;
+          if (!st) {
+            st = {
+              id: `PEHS-${roll}`, roll, name: name.trim(), className: className.trim(),
+              guardianName: 'অভিভাবক', phone: '01700000000', monthlyFee: 600, due: 0,
+              gpa: '5.00', grade: 'A+', examName: examName.trim() || 'বার্ষিক পরীক্ষা ২০২৬',
+              subjects: [], attendanceByDate: {}
+            };
+            appState.students.push(st);
+          } else {
+            st.name = name.trim();
+            st.className = className.trim();
+            st.examName = examName.trim() || st.examName;
+          }
+          mergeSubjectsIntoStudent(st, [{ subjectName, marks, grade, gpa }]);
+          subjectRowsCount++;
         }
-        if (count > 0) {
+
+        if (subjectRowsCount > 0) {
           persistStudentsToStorage();
           renderAll();
           fileInput.value = '';
-          const msg = `CSV থেকে ${toBanglaDigits(count)} জন শিক্ষার্থীর রেজাল্ট আপলোড হয়েছে।`;
+          const msg = `CSV থেকে মোট ${toBanglaDigits(subjectRowsCount)}টি বিষয়ের রেজাল্ট আপলোড হয়েছে।`;
           setResultUploadFeedback(msg);
           showSystemNotice(msg);
         }
@@ -1531,14 +1704,16 @@
 
     function downloadResultCsvTemplate() {
       const sample = [
-        'roll,name,className,subjectName,examName,gpa,grade,totalMarks',
-        '101,"মো: রাহিম ইসলাম","৩য় শ্রেণি","গণিত","বার্ষিক পরীক্ষা ২০২৬",5.00,A+,"৯৪/১০০"'
+        'roll,name,className,examName,subjectName,marks,grade,gpa',
+        '101,"মো: রাহিম ইসলাম","৩য় শ্রেণি","বার্ষিক পরীক্ষা ২০২৬","বাংলা","92/100",A+,5.00',
+        '101,"মো: রাহিম ইসলাম","৩য় শ্রেণি","বার্ষিক পরীক্ষা ২০২৬","ইংরেজি","88/100",A+,5.00',
+        '101,"মো: রাহিম ইসলাম","৩য় শ্রেণি","বার্ষিক পরীক্ষা ২০২৬","গণিত","96/100",A+,5.00'
       ].join('\n');
       const blob = new Blob(['\uFEFF' + sample], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'Results-Upload-Template.csv';
+      a.download = 'Multi-Subject-Result-Template.csv';
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1568,18 +1743,231 @@
       if (!tbody) return;
       tbody.innerHTML = '';
       appState.students.forEach((s) => {
+        const subs = Array.isArray(s.subjects) ? s.subjects : [];
+        const subSummary = subs.length > 0
+          ? subs.map((x) => `${x.subjectName} (${toBanglaDigits(x.marks)})`).join(', ')
+          : 'বিষয় যুক্ত হয়নি';
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td class="py-2.5 px-3 font-bold text-slate-900">${toBanglaDigits(s.roll)}</td>
           <td class="py-2.5 px-3 font-medium text-slate-900">${escapeHtml(s.name)}</td>
           <td class="py-2.5 px-3 text-slate-600">${escapeHtml(s.className)}</td>
-          <td class="py-2.5 px-3 font-semibold text-emerald-800">${escapeHtml(s.subjectName || '-')}</td>
           <td class="py-2.5 px-3 text-slate-600">${escapeHtml(s.examName || '-')}</td>
-          <td class="py-2.5 px-3 text-slate-700">${escapeHtml(toBanglaDigits(s.totalMarks || '-'))}</td>
+          <td class="py-2.5 px-3 text-xs text-emerald-900">${escapeHtml(subSummary)}</td>
           <td class="py-2.5 px-3 text-right font-bold text-blue-700">GPA ${toBanglaDigits(s.gpa)} (${escapeHtml(s.grade || '-')})</td>
         `;
         tbody.appendChild(tr);
       });
+    }
+
+    function calculateMarksSummary(subjects) {
+      let obtained = 0;
+      let full = 0;
+      let hasAnyNumeric = false;
+      (subjects || []).forEach((sub) => {
+        const raw = normalizeDigitsToLatin(sub.marks || '');
+        if (raw.includes('/')) {
+          const [a, b] = raw.split('/').map((v) => Number(v.trim()));
+          if (Number.isFinite(a) && Number.isFinite(b)) {
+            obtained += a;
+            full += b;
+            hasAnyNumeric = true;
+          }
+        } else {
+          const single = Number(raw);
+          if (Number.isFinite(single)) {
+            obtained += single;
+            full += 100;
+            hasAnyNumeric = true;
+          }
+        }
+      });
+      return hasAnyNumeric ? `${toBanglaDigits(obtained)} / ${toBanglaDigits(full)}` : '-';
+    }
+
+    function buildResultSheetHtml(student, includePrintButton = true) {
+      const subs = Array.isArray(student.subjects) ? student.subjects : [];
+      const totalMarksText = calculateMarksSummary(subs);
+
+      const subjectRowsHtml = subs.length > 0
+        ? subs.map((sub, idx) => `
+            <tr class="border-b border-slate-200">
+              <td class="py-2.5 px-3 font-semibold text-slate-700">${toBanglaDigits(idx + 1)}</td>
+              <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(sub.subjectName)}</td>
+              <td class="py-2.5 px-3 text-center font-semibold text-slate-800">${escapeHtml(toBanglaDigits(sub.marks))}</td>
+              <td class="py-2.5 px-3 text-center font-bold text-emerald-700">${escapeHtml(sub.grade)}</td>
+              <td class="py-2.5 px-3 text-right font-bold text-blue-700">${escapeHtml(toBanglaDigits(sub.gpa))}</td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="5" class="py-4 px-3 text-center text-slate-500">কোনো বিষয়ের নম্বর যুক্ত করা হয়নি।</td></tr>`;
+
+      return `
+        <div class="rounded-2xl border-2 border-emerald-700/30 bg-white shadow-md overflow-hidden max-w-3xl">
+          <!-- Result Sheet Header -->
+          <div class="bg-emerald-900 text-white p-4 sm:p-5 text-center space-y-1">
+            <h4 class="text-lg sm:text-xl font-bold">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h4>
+            <p class="text-xs text-emerald-200">শিমুলবাড়ী, জলঢাকা, নীলফামারী • প্রধান শিক্ষক: মো: আমজাদ হোসেন</p>
+            <div class="pt-1">
+              <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-bold">
+                ACADEMIC RESULT SHEET • ${escapeHtml(student.examName || 'বার্ষিক পরীক্ষা ২০২৬')}
+              </span>
+            </div>
+          </div>
+
+          <!-- Student Info Grid -->
+          <div class="p-4 sm:p-5 bg-emerald-50/50 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+            <div><span class="text-slate-500">শিক্ষার্থীর নাম:</span> <strong class="text-slate-900">${escapeHtml(student.name)}</strong></div>
+            <div><span class="text-slate-500">শ্রেণি:</span> <strong class="text-slate-900">${escapeHtml(student.className)}</strong></div>
+            <div><span class="text-slate-500">রোল নম্বর:</span> <strong class="text-slate-900">${toBanglaDigits(student.roll)}</strong></div>
+            <div><span class="text-slate-500">আইডি কোড:</span> <strong class="text-emerald-800">${escapeHtml(student.id)}</strong></div>
+            <div><span class="text-slate-500">অভিভাবকের নাম:</span> <strong class="text-slate-800">${escapeHtml(student.guardianName || '-')}</strong></div>
+            <div><span class="text-slate-500">পরীক্ষার নাম:</span> <strong class="text-slate-800">${escapeHtml(student.examName || '-')}</strong></div>
+          </div>
+
+          <!-- Subjects Marks Table -->
+          <div class="p-4 sm:p-5 overflow-x-auto">
+            <table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 border-b border-slate-200 text-slate-800">
+                  <th class="py-2.5 px-3">ক্রমিক</th>
+                  <th class="py-2.5 px-3">বিষয়ের নাম</th>
+                  <th class="py-2.5 px-3 text-center">প্রাপ্ত নম্বর</th>
+                  <th class="py-2.5 px-3 text-center">লেটার গ্রেড</th>
+                  <th class="py-2.5 px-3 text-right">GPA</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${subjectRowsHtml}
+              </tbody>
+              <tfoot>
+                <tr class="bg-emerald-50 border-t-2 border-emerald-700/30 font-bold text-slate-900">
+                  <td colspan="2" class="py-3 px-3">সর্বমোট নম্বর ও গড় ফলাফল (${toBanglaDigits(subs.length)}টি বিষয়)</td>
+                  <td class="py-3 px-3 text-center text-slate-900">${totalMarksText}</td>
+                  <td class="py-3 px-3 text-center text-emerald-800">গ্রেড: ${escapeHtml(student.grade || '-')}</td>
+                  <td class="py-3 px-3 text-right text-blue-800">GPA: ${toBanglaDigits(student.gpa)}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          ${includePrintButton ? `
+            <div class="px-4 sm:px-5 pb-4 flex flex-wrap items-center justify-between gap-2 no-print">
+              <span class="text-xs text-slate-500">প্রকাশিত ফলাফল • ডিজিটাল মার্কশিট</span>
+              <button type="button" onclick="printStudentResultSheet('${escapeHtml(student.id)}')"
+                      class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm cursor-pointer">
+                Result Sheet PDF / Print
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function printStudentResultSheet(studentId) {
+      const student = appState.students.find((s) => s.id === studentId);
+      if (!student) return;
+      const subs = Array.isArray(student.subjects) ? student.subjects : [];
+      const totalMarksText = calculateMarksSummary(subs);
+
+      const rowsHtml = subs.map((sub, idx) => `
+        <tr>
+          <td>${toBanglaDigits(idx + 1)}</td>
+          <td><strong>${escapeHtml(sub.subjectName)}</strong></td>
+          <td style="text-align:center;">${escapeHtml(toBanglaDigits(sub.marks))}</td>
+          <td style="text-align:center;">${escapeHtml(sub.grade)}</td>
+          <td style="text-align:right;">${escapeHtml(toBanglaDigits(sub.gpa))}</td>
+        </tr>
+      `).join('');
+
+      const docHtml = `<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <title>Result Sheet - ${escapeHtml(student.name)} (${escapeHtml(student.roll)})</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Hind Siliguri', sans-serif; margin: 28px; color: #0f172a; }
+    .box { border: 2px solid #047857; border-radius: 10px; overflow: hidden; max-width: 760px; margin: auto; }
+    .head { background: #064e3b; color: #fff; padding: 16px; text-align: center; }
+    .head h1 { margin: 0; font-size: 22px; }
+    .head p { margin: 4px 0 0; font-size: 13px; color: #a7f3d0; }
+    .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 14px 18px; background: #ecfdf5; border-bottom: 1px solid #cbd5e1; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+    th { background: #f1f5f9; }
+    tfoot td { background: #ecfdf5; font-weight: 700; }
+    .sig { display: flex; justify-content: space-between; padding: 36px 24px 16px; font-size: 13px; }
+    .btn { display: block; margin: 18px auto 0; padding: 9px 20px; background: #047857; color: #fff; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    @media print { .btn { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="head">
+      <h1>প্যানাসিয়া এডুকেয়ার হোম স্কুল</h1>
+      <p>শিমুলবাড়ী, জলঢাকা, নীলফামারী • RESULT SHEET (${escapeHtml(student.examName || 'বার্ষিক পরীক্ষা ২০২৬')})</p>
+    </div>
+    <div class="meta">
+      <div>শিক্ষার্থীর নাম: <strong>${escapeHtml(student.name)}</strong></div>
+      <div>শ্রেণি: <strong>${escapeHtml(student.className)}</strong></div>
+      <div>রোল নম্বর: <strong>${toBanglaDigits(student.roll)}</strong></div>
+      <div>আইডি কোড: <strong>${escapeHtml(student.id)}</strong></div>
+    </div>
+    <div style="padding: 16px;">
+      <table>
+        <thead>
+          <tr><th>ক্রমিক</th><th>বিষয়ের নাম</th><th style="text-align:center;">প্রাপ্ত নম্বর</th><th style="text-align:center;">গ্রেড</th><th style="text-align:right;">GPA</th></tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2">সর্বমোট নম্বর ও গড় ফলাফল</td>
+            <td style="text-align:center;">${totalMarksText}</td>
+            <td style="text-align:center;">গ্রেড: ${escapeHtml(student.grade || '-')}</td>
+            <td style="text-align:right;">GPA: ${toBanglaDigits(student.gpa)}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="sig">
+      <span>শ্রেণি শিক্ষকের স্বাক্ষর</span>
+      <span>প্রধান শিক্ষকের স্বাক্ষর (মো: আমজাদ হোসেন)</span>
+    </div>
+  </div>
+  <button class="btn" onclick="window.print()">Save as PDF / Print Result Sheet</button>
+</body>
+</html>`;
+
+      const win = window.open('', '_blank');
+      if (win && win.document) {
+        win.document.open();
+        win.document.write(docHtml);
+        win.document.close();
+        setTimeout(() => { try { win.print(); } catch (e) {} }, 250);
+      }
+    }
+
+    function handleResultSearch(e) {
+      e.preventDefault();
+      const out = document.getElementById('student-result-output');
+      if (!out) return;
+
+      const nameQ = normalizeDigitsToLatin(document.getElementById('result-student-name')?.value || '').toLowerCase();
+      const classQ = String(document.getElementById('result-student-class')?.value || '').trim();
+      const idQ = normalizeDigitsToLatin(document.getElementById('result-student-id')?.value || '').toUpperCase();
+
+      const matched = appState.students.find((s) =>
+        String(s.name).toLowerCase().includes(nameQ) &&
+        String(s.className) === classQ &&
+        (String(s.id).toUpperCase() === idQ || String(s.roll).toUpperCase() === idQ)
+      );
+
+      if (!matched) {
+        out.innerHTML = `<div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-700 font-medium">প্রদত্ত নাম, শ্রেণি ও রোল/আইডির সাথে মিলে এমন কোনো শিক্ষার্থীর রেজাল্ট পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      out.innerHTML = buildResultSheetHtml(matched, true);
     }
 
     function generateNextRoll() {
@@ -1624,7 +2012,7 @@
       const newStudent = {
         id, roll, name: cleanName, className: cleanClass,
         guardianName: cleanGuardian, phone: cleanPhone, monthlyFee: 600,
-        due, gpa, grade, subjectName: 'সকল বিষয়', examName: 'মূল্যায়ন ২০২৬', totalMarks: '-', attendanceByDate: {}
+        due, gpa, grade, examName: 'বার্ষিক পরীক্ষা ২০২৬', subjects: [], attendanceByDate: {}
       };
       appState.students.push(newStudent);
       return { student: newStudent, mode: 'added' };
@@ -2162,7 +2550,7 @@
           <div><span class="text-slate-500 text-xs">শিক্ষার্থী</span><p class="font-bold text-slate-900">${escapeHtml(st.name)}</p><p class="text-xs text-slate-600">${escapeHtml(st.className)} • রোল: ${toBanglaDigits(st.roll)}</p></div>
           <div><span class="text-slate-500 text-xs">আজকের হাজিরা ও সিরিয়াল</span><p class="font-bold text-emerald-800">${escapeHtml(attText)}</p></div>
           <div><span class="text-slate-500 text-xs">বকেয়া</span><p class="font-bold ${st.due > 0 ? 'text-rose-600' : 'text-emerald-700'}">${formatMoneyBn(st.due)}</p></div>
-          <div><span class="text-slate-500 text-xs">GPA</span><p class="font-bold text-blue-800">${toBanglaDigits(st.gpa)}</p></div>
+          <div><span class="text-slate-500 text-xs">GPA</span><p class="font-bold text-blue-800">${toBanglaDigits(st.gpa)} (${escapeHtml(st.grade || '-')})</p></div>
         </div>
       `;
     }
@@ -2282,7 +2670,7 @@
       appState.students.push({
         id: `PEHS-${nextRoll}`, roll: nextRoll, name, className,
         guardianName, phone, monthlyFee: 600, due: 600,
-        gpa: 'নতুন', grade: 'Pending', subjectName: 'সকল বিষয়', examName: 'মূল্যায়ন ২০২৬', totalMarks: '-', attendanceByDate: {}
+        gpa: 'নতুন', grade: 'Pending', examName: 'বার্ষিক পরীক্ষা ২০২৬', subjects: [], attendanceByDate: {}
       });
       appState.admissionCount += 1;
       selectedClassFilter = className;
@@ -2291,44 +2679,6 @@
       e.target.reset();
       renderAll();
       showSystemNotice(`${name}-এর ভর্তি আবেদন সম্পন্ন হয়েছে (${className}, রোল: ${toBanglaDigits(nextRoll)})।`);
-    }
-
-    function handleResultSearch(e) {
-      e.preventDefault();
-      const out = document.getElementById('student-result-output');
-      if (!out) return;
-
-      const nameQ = normalizeDigitsToLatin(document.getElementById('result-student-name')?.value || '').toLowerCase();
-      const classQ = String(document.getElementById('result-student-class')?.value || '').trim();
-      const idQ = normalizeDigitsToLatin(document.getElementById('result-student-id')?.value || '').toUpperCase();
-
-      const matched = appState.students.find((s) =>
-        String(s.name).toLowerCase().includes(nameQ) &&
-        String(s.className) === classQ &&
-        (String(s.id).toUpperCase() === idQ || String(s.roll).toUpperCase() === idQ)
-      );
-
-      if (!matched) {
-        out.innerHTML = `<div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-700 font-medium">প্রদত্ত নাম, শ্রেণি ও রোল/আইডির সাথে মিলে এমন কোনো শিক্ষার্থীর রেজাল্ট পাওয়া যায়নি।</div>`;
-        return;
-      }
-
-      out.innerHTML = `
-        <div class="p-5 rounded-xl border border-emerald-200 bg-emerald-50/60 space-y-3 max-w-xl">
-          <div class="flex items-center justify-between gap-2 border-b border-emerald-200 pb-2">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-700 text-white">রোল: ${toBanglaDigits(matched.roll)}</span>
-            <span class="text-xs font-bold text-slate-700">আইডি: ${escapeHtml(matched.id)}</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
-            <div><span class="text-slate-500">শিক্ষার্থীর নাম:</span> <strong class="text-slate-900">${escapeHtml(matched.name)}</strong></div>
-            <div><span class="text-slate-500">শ্রেণি:</span> <strong class="text-slate-900">${escapeHtml(matched.className)}</strong></div>
-            <div><span class="text-slate-500">বিষয়ের নাম:</span> <strong class="text-emerald-800">${escapeHtml(matched.subjectName || '-')}</strong></div>
-            <div><span class="text-slate-500">পরীক্ষার নাম:</span> <strong class="text-slate-800">${escapeHtml(matched.examName || '-')}</strong></div>
-            <div><span class="text-slate-500">নম্বর:</span> <strong class="text-slate-800">${escapeHtml(toBanglaDigits(matched.totalMarks || '-'))}</strong></div>
-            <div><span class="text-slate-500">GPA ও গ্রেড:</span> <strong class="text-blue-700">GPA ${toBanglaDigits(matched.gpa)} (${escapeHtml(matched.grade || '-')})</strong></div>
-          </div>
-        </div>
-      `;
     }
 
     function renderTeachersIntro() {
@@ -2478,6 +2828,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       populateAllClassSelects();
+      resetResultSubjectRows();
       loadStudentsFromStorage();
       loadDateRecordsFromStorage();
       loadSerialAndMetaFromStorage();
