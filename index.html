@@ -256,21 +256,85 @@
         </div>
       </div>
 
-      <!-- OPTION 2 PANEL: MULTI-SUBJECT + CAMERA PHOTO / PDF RESULT UPLOAD -->
-      <div id="admin-panel-result" class="admin-option-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+      <!-- OPTION 2 PANEL: CLASS BULK TABLE + SINGLE MULTI-SUBJECT + PHOTO/PDF + CSV -->
+      <div id="admin-panel-result" class="admin-option-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
-            <h3 class="text-lg sm:text-xl font-bold text-slate-800">রেজাল্ট আপলোড প্যানেল (বিষয়ভিত্তিক / ফোনে ছবি তুলে / PDF)</h3>
-            <p class="text-xs text-slate-500">বিষয়ের নম্বর লিখে আপলোড করুন অথবা ফোন দিয়ে সরাসরি রেজাল্ট শিটের ছবি তুলে / PDF ফাইল যুক্ত করুন</p>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800">রেজাল্ট আপলোড প্যানেল</h3>
+            <p class="text-xs text-slate-500">এক টেবিলে পুরো ক্লাসের সবার নম্বর বসান অথবা একক শিক্ষার্থীর রেজাল্ট / ছবি / PDF / CSV আপলোড করুন</p>
           </div>
           <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">
-            ছবি • PDF • মার্কশিট
+            ক্লাস টেবিল • মার্কশিট • ছবি • PDF
           </span>
         </div>
 
+        <!-- ONE-TABLE CLASS BULK MARKS ENTRY -->
+        <div class="rounded-2xl border-2 border-emerald-700/25 bg-emerald-50/40 p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-base font-bold text-emerald-950">এক টেবিলে পুরো ক্লাসের সবার নম্বর বসান</h4>
+              <p class="text-xs text-slate-600">শ্রেণি ও বিষয় সিলেক্ট করলে ওই শ্রেণির সবার নাম এক টেবিলে চলে আসবে — শুধু নম্বর লিখলেই গ্রেড ও GPA অটো হিসাব হবে</p>
+            </div>
+            <span id="bulk-class-student-badge" class="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-bold">
+              ০ জন শিক্ষার্থী
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label for="bulk-res-class" class="block text-xs font-semibold text-slate-700 mb-1">শ্রেণি নির্বাচন *</label>
+              <select id="bulk-res-class" onchange="renderClassBulkMarksTable()"
+                      class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold class-select-all"></select>
+            </div>
+            <div>
+              <label for="bulk-res-subject" class="block text-xs font-semibold text-slate-700 mb-1">বিষয়ের নাম *</label>
+              <input type="text" id="bulk-res-subject" value="বাংলা"
+                     placeholder="যেমন: বাংলা, গণিত, ইংরেজি"
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+            </div>
+            <div>
+              <label for="bulk-res-fullmarks" class="block text-xs font-semibold text-slate-700 mb-1">পূর্ণ নম্বর *</label>
+              <input type="number" id="bulk-res-fullmarks" value="100" min="1"
+                     oninput="recalculateAllBulkRows()"
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+            </div>
+            <div>
+              <label for="bulk-res-exam" class="block text-xs font-semibold text-slate-700 mb-1">পরীক্ষার নাম *</label>
+              <input type="text" id="bulk-res-exam" value="বার্ষিক পরীক্ষা ২০২৬"
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-100 text-slate-800">
+                  <th class="py-2.5 px-3">রোল</th>
+                  <th class="py-2.5 px-3">শিক্ষার্থীর নাম</th>
+                  <th class="py-2.5 px-3 w-36">প্রাপ্ত নম্বর</th>
+                  <th class="py-2.5 px-3 w-28 text-center">গ্রেড</th>
+                  <th class="py-2.5 px-3 w-28 text-right">GPA</th>
+                </tr>
+              </thead>
+              <tbody id="bulk-class-marks-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="text-xs text-slate-600">
+              টিপস: যে শিক্ষার্থীর নম্বর বসাবেন শুধু তার ঘরে নম্বর লিখলেই চলবে; অন্যদের ঘর খালি রাখলে আগের নম্বর অপরিবর্তিত থাকবে।
+            </p>
+            <button type="button" onclick="saveClassBulkMarks()"
+                    class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-sm cursor-pointer">
+              সব শিক্ষার্থীর নম্বর একসাথে সেভ করুন
+            </button>
+          </div>
+        </div>
+
+        <!-- SINGLE STUDENT MULTI-SUBJECT + PHONE PHOTO / PDF + CSV -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div class="lg:col-span-2 rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
-            <h4 class="text-sm font-bold text-slate-900">শিক্ষার্থীর রেজাল্ট (নম্বর অথবা ছবি/PDF) আপলোড করুন</h4>
+            <h4 class="text-sm font-bold text-slate-900">আলাদাভাবে একক শিক্ষার্থীর রেজাল্ট / ছবি / PDF আপলোড</h4>
             <form onsubmit="handleAdminUploadResult(event)" class="space-y-3">
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <div>
@@ -320,15 +384,11 @@
                   </div>
                 </div>
 
-                <!-- Hidden native phone camera input (opens rear camera on mobile) -->
                 <input type="file" id="res-camera-capture-input" accept="image/*" capture="environment"
                        onchange="handleResultAttachmentSelected(this)" class="hidden" />
-
-                <!-- Hidden image or PDF picker -->
                 <input type="file" id="res-file-upload-input" accept="image/*,application/pdf,.pdf"
                        onchange="handleResultAttachmentSelected(this)" class="hidden" />
 
-                <!-- Selected Photo / PDF Preview -->
                 <div id="res-attachment-preview-box" class="hidden rounded-lg bg-white border border-slate-200 p-2.5">
                   <div class="flex items-center justify-between gap-2">
                     <div id="res-attachment-preview-content" class="flex items-center gap-3 min-w-0"></div>
@@ -340,7 +400,7 @@
                 </div>
               </div>
 
-              <!-- Dynamic Multi-Subject Rows (Optional if photo/PDF attached) -->
+              <!-- Dynamic Multi-Subject Rows -->
               <div class="space-y-2 pt-1">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="text-xs font-bold text-slate-800">বিষয়সমূহের নম্বর (ছবি/PDF দিলে খালি রাখলেও চলবে):</span>
@@ -976,7 +1036,7 @@
       '১০ম শ্রেণি'
     ];
 
-    let selectedClassFilter = 'প্লে';
+    let selectedClassFilter = '৩য় শ্রেণি';
 
     const ADMIN_USER = 'admin';
     const ADMIN_PASS = '1234';
@@ -985,8 +1045,6 @@
 
     let cameraStream = null;
     let cameraScanTimer = null;
-
-    // Pending captured photo or PDF file for result upload
     let pendingResultAttachment = null;
 
     const teachersList = [
@@ -1106,6 +1164,8 @@
         ).join('');
         if (prev && CLASSES_PLAY_TO_10.includes(prev)) sel.value = prev;
       });
+      const bulkCls = document.getElementById('bulk-res-class');
+      if (bulkCls && !bulkCls.value) bulkCls.value = '৩য় শ্রেণি';
     }
 
     function renderClassFilterButtons() {
@@ -1495,6 +1555,137 @@
       if (tabName === 'notices') renderNotices();
       if (tabName === 'fees') renderStudentDatalist();
       if (shouldScroll && targetView) targetView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /* ==================== ONE-TABLE CLASS BULK MARKS ENTRY ==================== */
+    function computeGradeAndGpaFromPercentage(pct) {
+      if (!Number.isFinite(pct)) return { grade: '-', gpa: '-' };
+      if (pct >= 80) return { grade: 'A+', gpa: '5.00' };
+      if (pct >= 70) return { grade: 'A', gpa: '4.00' };
+      if (pct >= 60) return { grade: 'A-', gpa: '3.50' };
+      if (pct >= 50) return { grade: 'B', gpa: '3.00' };
+      if (pct >= 40) return { grade: 'C', gpa: '2.00' };
+      if (pct >= 33) return { grade: 'D', gpa: '1.00' };
+      return { grade: 'F', gpa: '0.00' };
+    }
+
+    function updateBulkRowAutoGradeGpa(tr) {
+      const marksInput = tr.querySelector('.bulk-marks-input');
+      const gradeInput = tr.querySelector('.bulk-grade-input');
+      const gpaInput = tr.querySelector('.bulk-gpa-input');
+      const fullMarks = Math.max(1, Number(normalizeDigitsToLatin(document.getElementById('bulk-res-fullmarks')?.value || '100')) || 100);
+
+      const rawMarks = String(marksInput?.value || '').trim();
+      const numMarks = parseFlexibleNumber(rawMarks);
+
+      if (!rawMarks || !Number.isFinite(numMarks)) {
+        if (gradeInput) gradeInput.value = '-';
+        if (gpaInput) gpaInput.value = '-';
+        return;
+      }
+
+      const pct = (numMarks / fullMarks) * 100;
+      const calc = computeGradeAndGpaFromPercentage(pct);
+      if (gradeInput) gradeInput.value = calc.grade;
+      if (gpaInput) gpaInput.value = calc.gpa;
+    }
+
+    function recalculateAllBulkRows() {
+      document.querySelectorAll('#bulk-class-marks-tbody tr.bulk-student-row').forEach((tr) => {
+        updateBulkRowAutoGradeGpa(tr);
+      });
+    }
+
+    function renderClassBulkMarksTable() {
+      const tbody = document.getElementById('bulk-class-marks-tbody');
+      const badge = document.getElementById('bulk-class-student-badge');
+      const cls = document.getElementById('bulk-res-class')?.value || '৩য় শ্রেণি';
+      if (!tbody) return;
+
+      const list = appState.students.filter((s) => s.className === cls);
+      if (badge) badge.textContent = `${cls}: ${toBanglaDigits(list.length)} জন শিক্ষার্থী`;
+
+      tbody.innerHTML = '';
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-5 px-3 text-center text-slate-500">${escapeHtml(cls)}-এ কোনো নিবন্ধিত শিক্ষার্থী নেই।</td></tr>`;
+        return;
+      }
+
+      list.forEach((s) => {
+        const tr = document.createElement('tr');
+        tr.className = 'bulk-student-row';
+        tr.dataset.studentId = s.id;
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 font-bold text-slate-900">${toBanglaDigits(s.roll)}</td>
+          <td class="py-2.5 px-3 font-semibold text-slate-800">${escapeHtml(s.name)}</td>
+          <td class="py-2 px-3">
+            <input type="text" oninput="updateBulkRowAutoGradeGpa(this.closest('tr'))"
+                   placeholder="যেমন: 88"
+                   class="bulk-marks-input w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm font-semibold" />
+          </td>
+          <td class="py-2 px-3">
+            <input type="text" value="-"
+                   class="bulk-grade-input w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-center text-xs sm:text-sm font-bold text-emerald-800" />
+          </td>
+          <td class="py-2 px-3">
+            <input type="text" value="-"
+                   class="bulk-gpa-input w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-right text-xs sm:text-sm font-bold text-blue-800" />
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function saveClassBulkMarks() {
+      if (!isAdminLoggedIn) { openAdminLoginModal(); return; }
+
+      const cls = document.getElementById('bulk-res-class')?.value || '';
+      const subjectName = document.getElementById('bulk-res-subject')?.value.trim() || '';
+      const fullMarks = Math.max(1, Number(normalizeDigitsToLatin(document.getElementById('bulk-res-fullmarks')?.value || '100')) || 100);
+      const examName = document.getElementById('bulk-res-exam')?.value.trim() || 'বার্ষিক পরীক্ষা ২০২৬';
+
+      if (!cls || !subjectName) {
+        showSystemNotice('শ্রেণি ও বিষয়ের নাম দিন।');
+        return;
+      }
+
+      const rows = Array.from(document.querySelectorAll('#bulk-class-marks-tbody tr.bulk-student-row'));
+      let savedCount = 0;
+
+      rows.forEach((tr) => {
+        const studentId = tr.dataset.studentId;
+        const student = appState.students.find((s) => s.id === studentId);
+        if (!student) return;
+
+        const rawMarks = String(tr.querySelector('.bulk-marks-input')?.value || '').trim();
+        if (!rawMarks) return;
+
+        const numMarks = parseFlexibleNumber(rawMarks);
+        const formattedMarks = Number.isFinite(numMarks) ? `${numMarks}/${fullMarks}` : rawMarks;
+        const grade = String(tr.querySelector('.bulk-grade-input')?.value || '').trim() || 'A+';
+        const gpa = String(tr.querySelector('.bulk-gpa-input')?.value || '').trim() || '5.00';
+
+        student.examName = examName;
+        mergeSubjectsIntoStudent(student, [{
+          subjectName,
+          marks: formattedMarks,
+          grade: grade === '-' ? 'A+' : grade,
+          gpa: gpa === '-' ? '5.00' : gpa
+        }]);
+        savedCount++;
+      });
+
+      if (savedCount === 0) {
+        showSystemNotice('কমপক্ষে ১ জন শিক্ষার্থীর নম্বর লিখুন।');
+        return;
+      }
+
+      persistStudentsToStorage();
+      renderClassBulkMarksTable();
+      renderAll();
+      const msg = `${cls} (${subjectName})-এর ${toBanglaDigits(savedCount)} জন শিক্ষার্থীর নম্বর একসাথে সেভ হয়েছে।`;
+      setResultUploadFeedback(msg);
+      showSystemNotice(msg);
     }
 
     /* ==================== PHONE PHOTO CAPTURE / PDF ATTACHMENT HANDLERS ==================== */
@@ -3094,6 +3285,7 @@
 
     function renderAdminWorkspacePanels() {
       renderAdminQuickStudentButtons();
+      renderClassBulkMarksTable();
       renderAdminResultsPreviewTable();
       renderAdminRegisteredStudentsTable();
       renderStudentQrCardsGrid();
