@@ -130,6 +130,43 @@
     </div>
   </div>
 
+  <!-- Teacher QR Code Modal (Photo directly above QR Code + Attendance / Leave trigger) -->
+  <div id="teacher-qr-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-sm p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <div>
+          <h3 id="tqr-modal-teacher-name" class="text-base font-bold text-slate-900">শিক্ষকের নাম</h3>
+          <p id="tqr-modal-teacher-meta" class="text-xs text-slate-500">আইডি • পদবি ও বিষয়</p>
+        </div>
+        <button type="button" onclick="closeTeacherQrModal()" class="text-slate-400 hover:text-slate-700 font-bold text-sm cursor-pointer">✕</button>
+      </div>
+
+      <!-- Capture box: Teacher picture directly above QR code -->
+      <div id="tqr-modal-capture-box" class="rounded-2xl border-2 border-indigo-700/25 bg-indigo-50/40 p-4 flex flex-col items-center space-y-2.5">
+        <div class="text-center">
+          <p class="text-[10px] font-semibold text-indigo-700">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
+          <p class="text-xs font-bold text-indigo-950">প্যানাসিয়া এডুকেয়ার হোম স্কুল</p>
+        </div>
+        <div id="tqr-teacher-photo-above" class="flex flex-col items-center justify-center"></div>
+        <div id="tqr-code-render-area" class="p-2.5 bg-white rounded-xl border border-slate-200 shadow-sm flex items-center justify-center"></div>
+        <p id="tqr-modal-code-label" class="text-xs font-bold text-indigo-950"></p>
+      </div>
+
+      <div id="tqr-modal-live-status" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700"></div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="triggerCurrentTeacherQrAttendance()"
+                class="py-2 px-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold cursor-pointer">
+          QR শো / স্ক্যান করুন
+        </button>
+        <button type="button" onclick="downloadCurrentTeacherQrPng()"
+                class="py-2 px-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer">
+          ছবি সহ QR ডাউনলোড
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
 
@@ -522,12 +559,12 @@
         </div>
       </div>
 
-      <!-- OPTION 4 PANEL: TEACHER INFORMATION & PHOTO UPLOAD -->
+      <!-- OPTION 4 PANEL: TEACHER INFORMATION & PHOTO UPLOAD + TEACHER QR -->
       <div id="admin-panel-teacher" class="admin-option-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
-            <h3 class="text-lg sm:text-xl font-bold text-slate-800">শিক্ষক তথ্য আপলোড প্যানেল</h3>
-            <p class="text-xs text-slate-500">নতুন শিক্ষকের তথ্য ও ছবি আপলোড করুন অথবা বিদ্যমান শিক্ষকের তথ্য আপডেট করুন</p>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800">শিক্ষক তথ্য আপলোড ও QR কোড প্যানেল</h3>
+            <p class="text-xs text-slate-500">নতুন শিক্ষকের তথ্য ও ছবি আপলোড করুন এবং প্রতিটি শিক্ষকের ছবি সহ QR কোড দেখুন/ডাউনলোড করুন</p>
           </div>
           <span id="admin-registered-teacher-count" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">
             মোট শিক্ষক: ১৫ জন
@@ -596,13 +633,13 @@
               </div>
             </div>
             <div class="p-3 rounded-xl bg-indigo-50/80 border border-indigo-100 text-[11px] text-indigo-950 leading-relaxed">
-              নতুন শিক্ষক যুক্ত করলে স্বয়ংক্রিয়ভাবে <strong>T-16</strong> ইত্যাদি আইডি তৈরি হবে এবং পোর্টালের <strong>শিক্ষক পরিচিতি</strong> অংশে তালিকাভুক্ত হবে।
+              নিচের তালিকা থেকে যেকোনো শিক্ষকের পাশে <strong>QR কোড</strong> বাটনে ক্লিক করে ছবি সহ QR দেখতে ও PNG ডাউনলোড করতে পারবেন।
             </div>
           </div>
         </div>
 
         <div class="space-y-2 pt-2">
-          <h4 class="text-sm font-bold text-slate-800">নিবন্ধিত শিক্ষক তালিকা</h4>
+          <h4 class="text-sm font-bold text-slate-800">নিবন্ধিত শিক্ষক তালিকা ও QR কোড</h4>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
@@ -612,7 +649,8 @@
                   <th class="py-2.5 px-3">আইডি</th>
                   <th class="py-2.5 px-3">শিক্ষকের নাম</th>
                   <th class="py-2.5 px-3">পদবি ও বিষয়</th>
-                  <th class="py-2.5 px-3 text-right">মোবাইল</th>
+                  <th class="py-2.5 px-3">মোবাইল</th>
+                  <th class="py-2.5 px-3 text-right">QR কোড</th>
                 </tr>
               </thead>
               <tbody id="admin-registered-teachers-tbody" class="divide-y divide-slate-100"></tbody>
@@ -1032,6 +1070,7 @@
     let pendingStudentPhotoDataUrl = '';
     let pendingTeacherPhotoDataUrl = '';
     let activeQrStudentId = null;
+    let activeQrTeacherId = null;
 
     const ADMIN_USER = 'admin';
     const ADMIN_PASS = '1234';
@@ -1171,6 +1210,22 @@
       const initial = escapeHtml(String(student?.name || 'S').replace(/^(মো:|মোছা:)\s*/, '').charAt(0) || 'S');
       return `
         <div class="w-20 h-20 rounded-2xl border-2 border-dashed border-emerald-600/50 bg-emerald-100 text-emerald-900 font-bold text-2xl flex items-center justify-center shadow-sm">
+          ${initial}
+        </div>
+      `;
+    }
+
+    function renderTeacherPhotoAboveQrHtml(teacher) {
+      const hasPhoto = Boolean(String(teacher?.photo || '').trim());
+      if (hasPhoto) {
+        return `
+          <img src="${escapeHtml(teacher.photo)}" alt="${escapeHtml(teacher.name)}"
+               class="w-20 h-20 rounded-2xl object-cover border-2 border-indigo-700 shadow-sm bg-white" />
+        `;
+      }
+      const initial = escapeHtml(String(teacher?.name || 'T').replace(/^(মো:|মোছা:)\s*/, '').charAt(0) || 'T');
+      return `
+        <div class="w-20 h-20 rounded-2xl border-2 border-dashed border-indigo-600/50 bg-indigo-100 text-indigo-900 font-bold text-2xl flex items-center justify-center shadow-sm">
           ${initial}
         </div>
       `;
@@ -1534,6 +1589,7 @@
     function logoutAdmin() {
       stopCameraScanner();
       closeStudentQrModal();
+      closeTeacherQrModal();
       isAdminLoggedIn = false;
       syncAdminHeaderUI();
       switchTopSection('portal');
@@ -1586,7 +1642,7 @@
 
     function switchTopSection(sec) {
       if (sec === 'admin' && !isAdminLoggedIn) { openAdminLoginModal(); return; }
-      if (sec !== 'admin') { stopCameraScanner(); closeStudentQrModal(); }
+      if (sec !== 'admin') { stopCameraScanner(); closeStudentQrModal(); closeTeacherQrModal(); }
 
       document.getElementById('section-admin-workspace').classList.toggle('hidden', sec !== 'admin');
       document.getElementById('section-portal').classList.toggle('hidden', sec !== 'portal');
@@ -1616,7 +1672,7 @@
       if (shouldScroll && targetView) targetView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    /* ==================== QR CODE MODAL & ATTENDANCE / LEAVE LOGIC ==================== */
+    /* ==================== QR CODE MODALS (STUDENT & TEACHER) ==================== */
     function refreshQrModalLiveStatus(student) {
       const liveBox = document.getElementById('qr-modal-live-status');
       if (!student || !liveBox) return;
@@ -1706,6 +1762,101 @@
         } catch (e) {}
       }
       showSystemNotice('QR ছবি ডাউনলোড করা যায়নি।');
+    }
+
+    function refreshTeacherQrModalLiveStatus(teacher) {
+      const liveBox = document.getElementById('tqr-modal-live-status');
+      if (!teacher || !liveBox) return;
+
+      const today = getTodayKey();
+      const rec = (appState.savedRecordsByDate[today] || []).find(
+        (r) => r.type === 'teacher' && r.id === teacher.id
+      );
+
+      if (rec?.status === 'out') {
+        liveBox.className = 'p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900';
+        liveBox.textContent = `আজ ছুটি নিয়েছেন • ছুটি সময়: ${rec.outTime || '-'}`;
+      } else if (rec?.status === 'in') {
+        liveBox.className = 'p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-semibold text-indigo-900';
+        liveBox.textContent = isSchoolClosedAfterFourPm()
+          ? `আজ উপস্থিত আছেন • বিকাল ৪:০০টার পর — "QR শো / স্ক্যান করুন" চাপলে ছুটি রেকর্ড হবে`
+          : `আজ উপস্থিত আছেন • প্রবেশ সময়: ${rec.inTime || '-'}`;
+      } else {
+        liveBox.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700';
+        liveBox.textContent = isSchoolClosedAfterFourPm()
+          ? 'বিকাল ৪:০০টার পর — QR শো করালে ছুটি হিসেবে রেকর্ড হবে।'
+          : 'QR শো করালে শিক্ষকের উপস্থিতি রেকর্ড হবে।';
+      }
+    }
+
+    function openTeacherQrModal(teacherId) {
+      if (!isAdminLoggedIn) { openAdminLoginModal(); return; }
+      const teacher = appState.teachers.find((t) => t.id === teacherId);
+      if (!teacher) return;
+
+      activeQrTeacherId = teacher.id;
+      document.getElementById('tqr-modal-teacher-name').textContent = teacher.name;
+      document.getElementById('tqr-modal-teacher-meta').textContent = `আইডি: ${teacher.id} • ${teacher.role}`;
+      document.getElementById('tqr-modal-code-label').textContent = `QR কোড: ${teacher.id}`;
+
+      const photoAboveEl = document.getElementById('tqr-teacher-photo-above');
+      if (photoAboveEl) photoAboveEl.innerHTML = renderTeacherPhotoAboveQrHtml(teacher);
+
+      const qrArea = document.getElementById('tqr-code-render-area');
+      qrArea.innerHTML = '';
+
+      if (typeof window.QRCode === 'function') {
+        new window.QRCode(qrArea, {
+          text: teacher.id,
+          width: 164,
+          height: 164,
+          colorDark: '#312e81',
+          colorLight: '#ffffff',
+          correctLevel: window.QRCode.CorrectLevel.M
+        });
+      } else {
+        qrArea.innerHTML = `<div class="text-xs font-bold text-slate-800 p-4">${escapeHtml(teacher.id)}</div>`;
+      }
+
+      refreshTeacherQrModalLiveStatus(teacher);
+      document.getElementById('teacher-qr-modal').classList.remove('hidden');
+    }
+
+    function closeTeacherQrModal() {
+      activeQrTeacherId = null;
+      const modal = document.getElementById('teacher-qr-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function triggerCurrentTeacherQrAttendance() {
+      if (!activeQrTeacherId) return;
+      const teacher = appState.teachers.find((t) => t.id === activeQrTeacherId);
+      if (!teacher) return;
+      processUnifiedScan(teacher.id);
+      const updated = appState.teachers.find((t) => t.id === activeQrTeacherId);
+      refreshTeacherQrModalLiveStatus(updated);
+    }
+
+    async function downloadCurrentTeacherQrPng() {
+      if (!activeQrTeacherId) return;
+      const teacher = appState.teachers.find((t) => t.id === activeQrTeacherId);
+      const captureEl = document.getElementById('tqr-modal-capture-box');
+      if (!teacher || !captureEl) return;
+
+      if (typeof window.html2canvas === 'function') {
+        try {
+          const canvas = await window.html2canvas(captureEl, { scale: 2, backgroundColor: '#ffffff' });
+          const link = document.createElement('a');
+          link.href = canvas.toDataURL('image/png');
+          link.download = `Teacher-QR-${teacher.id}-${teacher.name.replace(/\s+/g, '-')}.png`;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          showSystemNotice(`শিক্ষক ${teacher.name}-এর ছবি সহ QR কোড ডাউনলোড হয়েছে।`);
+          return;
+        } catch (e) {}
+      }
+      showSystemNotice('শিক্ষকের QR ছবি ডাউনলোড করা যায়নি।');
     }
 
     /* ==================== ONE-TABLE CLASS BULK MARKS ENTRY ==================== */
@@ -2471,7 +2622,7 @@
       showSystemNotice(msg);
     }
 
-    /* ==================== TEACHER INFORMATION UPLOAD ==================== */
+    /* ==================== TEACHER INFORMATION UPLOAD & QR ==================== */
     function generateNextTeacherId() {
       const nums = appState.teachers
         .map((t) => Number(normalizeDigitsToLatin(String(t.id || '').replace(/^T-/i, ''))))
@@ -2548,7 +2699,13 @@
           <td class="py-2.5 px-3 font-bold text-indigo-800">${escapeHtml(t.id)}</td>
           <td class="py-2.5 px-3 font-semibold text-slate-900">${escapeHtml(t.name)}</td>
           <td class="py-2.5 px-3 text-slate-600">${escapeHtml(t.role)}</td>
-          <td class="py-2.5 px-3 text-right text-slate-700">${escapeHtml(toBanglaDigits(t.phone))}</td>
+          <td class="py-2.5 px-3 text-slate-700">${escapeHtml(toBanglaDigits(t.phone))}</td>
+          <td class="py-2.5 px-3 text-right">
+            <button type="button" onclick="openTeacherQrModal('${escapeHtml(t.id)}')"
+                    class="px-3 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shadow-sm cursor-pointer">
+              QR কোড
+            </button>
+          </td>
         `;
         tbody.appendChild(tr);
       });
