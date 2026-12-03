@@ -157,7 +157,7 @@
               অ্যাডমিন কন্ট্রোল ও ম্যানেজমেন্ট প্যানেল
             </h2>
             <p class="text-xs sm:text-sm text-emerald-100">
-              নিচের বাটনগুলোতে ক্লিক করে স্ক্যান হাজিরা, রেজাল্ট আপলোড, শিক্ষার্থী তথ্য আপলোড, শিক্ষার্থী তালিকা বা তারিখভিত্তিক রেকর্ড চালু করুন
+              নিচের বাটনগুলোতে ক্লিক করে স্ক্যান হাজিরা, রেজাল্ট আপলোড, শিক্ষার্থী তথ্য আপলোড, শিক্ষার্থী তালিকা, শিক্ষক তথ্য আপলোড বা তারিখভিত্তিক রেকর্ড চালু করুন
             </p>
           </div>
           <div class="flex flex-wrap gap-2 shrink-0 no-print">
@@ -190,6 +190,10 @@
         <button type="button" id="admin-btn-student-list" onclick="openAdminOption('studentList')"
                 class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
           শিক্ষার্থী তালিকা
+        </button>
+        <button type="button" id="admin-btn-teacher" onclick="openAdminOption('teacher')"
+                class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
+          শিক্ষক তথ্য আপলোড
         </button>
         <button type="button" id="admin-btn-records" onclick="openAdminOption('records')"
                 class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
@@ -237,13 +241,7 @@
             <div id="admin-quick-student-buttons" class="flex flex-wrap gap-1.5"></div>
 
             <p class="text-xs font-bold text-slate-700 pt-1">দ্রুত শিক্ষক স্ক্যান (আইডি):</p>
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="processUnifiedScan('T-01')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 text-xs font-bold cursor-pointer">T-01 (আমজাদ হোসেন)</button>
-              <button type="button" onclick="processUnifiedScan('T-02')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 text-xs font-bold cursor-pointer">T-02 (তাসলিমা বেগম)</button>
-              <button type="button" onclick="processUnifiedScan('T-03')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 text-xs font-bold cursor-pointer">T-03 (আশরাফুল ইসলাম)</button>
-              <button type="button" onclick="processUnifiedScan('T-04')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 text-xs font-bold cursor-pointer">T-04 (শামীমা আক্তার)</button>
-              <button type="button" onclick="processUnifiedScan('T-05')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 text-xs font-bold cursor-pointer">T-05 (মাহবুবুর রহমান)</button>
-            </div>
+            <div id="admin-quick-teacher-buttons" class="flex flex-wrap gap-1.5"></div>
           </div>
         </div>
 
@@ -255,7 +253,7 @@
             </div>
           </div>
           <div class="text-[11px] text-slate-500 bg-emerald-50/70 border border-emerald-100 p-3 rounded-xl">
-            শিক্ষক আইডি: <strong>T-01</strong> থেকে <strong>T-15</strong> • শিক্ষার্থী: <strong>রোল / PEHS-আইডি</strong>
+            শিক্ষক আইডি: <strong>T-01</strong> থেকে <strong>T-15+</strong> • শিক্ষার্থী: <strong>রোল / PEHS-আইডি</strong>
           </div>
         </div>
       </div>
@@ -563,7 +561,107 @@
         </div>
       </div>
 
-      <!-- OPTION 4 PANEL: SEPARATE STUDENT & TEACHER ATTENDANCE LISTS + SEPARATE DOWNLOADS -->
+      <!-- OPTION 4 PANEL: TEACHER INFORMATION & PHOTO UPLOAD -->
+      <div id="admin-panel-teacher" class="admin-option-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800">শিক্ষক তথ্য আপলোড প্যানেল</h3>
+            <p class="text-xs text-slate-500">নতুন শিক্ষকের তথ্য ও ছবি আপলোড করুন অথবা বিদ্যমান শিক্ষকের তথ্য আপডেট করুন</p>
+          </div>
+          <span id="admin-registered-teacher-count" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">
+            মোট শিক্ষক: ১৫ জন
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="lg:col-span-2 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-4">
+            <h4 class="text-sm font-bold text-slate-900">নতুন শিক্ষকের তথ্য ও ছবি যুক্ত করুন</h4>
+            <form onsubmit="handleAdminAddTeacher(event)" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="upload-tch-name" class="block text-xs font-semibold text-slate-700 mb-1">শিক্ষকের নাম *</label>
+                  <input type="text" id="upload-tch-name" required placeholder="যেমন: মো: নুরুল ইসলাম"
+                         class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                </div>
+                <div>
+                  <label for="upload-tch-id" class="block text-xs font-semibold text-slate-700 mb-1">শিক্ষক আইডি (খালি রাখলে অটো)</label>
+                  <input type="text" id="upload-tch-id" placeholder="যেমন: T-16"
+                         class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="upload-tch-role" class="block text-xs font-semibold text-slate-700 mb-1">পদবি ও বিষয় *</label>
+                  <input type="text" id="upload-tch-role" required placeholder="যেমন: সহকারী শিক্ষক • গণিত ও বিজ্ঞান"
+                         class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                </div>
+                <div>
+                  <label for="upload-tch-phone" class="block text-xs font-semibold text-slate-700 mb-1">মোবাইল নম্বর *</label>
+                  <input type="tel" id="upload-tch-phone" required placeholder="017XXXXXXXX"
+                         class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                </div>
+              </div>
+
+              <!-- Teacher Photo Upload Field -->
+              <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2">
+                <label for="upload-tch-photo" class="block text-xs font-semibold text-slate-700">শিক্ষকের ছবি আপলোড (JPG / PNG / WebP)</label>
+                <div class="flex items-center gap-3">
+                  <img id="upload-tch-photo-preview" src="" alt="শিক্ষক ছবি প্রিভিউ"
+                       class="hidden w-14 h-14 rounded-xl object-cover border border-indigo-200 shrink-0" />
+                  <div id="upload-tch-photo-placeholder"
+                       class="w-14 h-14 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-slate-400 flex items-center justify-center text-[11px] font-bold shrink-0">
+                    ছবি
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <input type="file" id="upload-tch-photo" accept="image/*" onchange="handleTeacherPhotoInputChange(event)"
+                           class="w-full text-xs text-slate-700 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-700 file:text-white hover:file:bg-indigo-800 cursor-pointer" />
+                    <p class="text-[11px] text-slate-500 mt-1">ছবি সিলেক্ট করলে এখানে প্রিভিউ দেখাবে</p>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit"
+                      class="w-full py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs sm:text-sm cursor-pointer">
+                শিক্ষকের তথ্য ও ছবি সেভ করুন
+              </button>
+            </form>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <h4 class="text-sm font-bold text-slate-900">আপলোড স্ট্যাটাস</h4>
+              <div id="teacher-upload-feedback" class="p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-600">
+                সর্বশেষ আপলোড: এখনো কোনো নতুন শিক্ষক আপলোড করা হয়নি।
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-indigo-50/80 border border-indigo-100 text-[11px] text-indigo-950 leading-relaxed">
+              নতুন শিক্ষক যুক্ত করলে স্বয়ংক্রিয়ভাবে <strong>T-16</strong> ইত্যাদি আইডি তৈরি হবে এবং পোর্টালের <strong>শিক্ষক পরিচিতি</strong> অংশে তালিকাভুক্ত হবে।
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-2">
+          <h4 class="text-sm font-bold text-slate-800">নিবন্ধিত শিক্ষক তালিকা</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
+                  <th class="py-2.5 px-3">ক্রমিক</th>
+                  <th class="py-2.5 px-3">ছবি</th>
+                  <th class="py-2.5 px-3">আইডি</th>
+                  <th class="py-2.5 px-3">শিক্ষকের নাম</th>
+                  <th class="py-2.5 px-3">পদবি ও বিষয়</th>
+                  <th class="py-2.5 px-3 text-right">মোবাইল</th>
+                </tr>
+              </thead>
+              <tbody id="admin-registered-teachers-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPTION 5 PANEL: SEPARATE STUDENT & TEACHER ATTENDANCE LISTS + SEPARATE DOWNLOADS -->
       <div id="admin-panel-records" class="admin-option-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
@@ -671,14 +769,10 @@
               প্যানাসিয়া এডুকেয়ার হোম স্কুল — ডিজিটাল পোর্টাল
             </h2>
             <p class="text-xs sm:text-sm text-emerald-100">
-              প্রধান শিক্ষক: মো: আমজাদ হোসেন • শ্রেণিভিত্তিক শিক্ষার্থী, আজকের হাজিরা, বেতন ও বকেয়া, নোটিশ, রেজাল্ট ও ভর্তি আবেদন
+              প্রধান শিক্ষক: মো: আমজাদ হোসেন • আজকের হাজিরা, বেতন ও বকেয়া, নোটিশ, রেজাল্ট ও ভর্তি আবেদন
             </p>
           </div>
           <div class="flex flex-wrap gap-2 shrink-0">
-            <button type="button" onclick="openPortalTab('students', true)"
-                    class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm cursor-pointer">
-              শিক্ষার্থী তালিকা
-            </button>
             <button type="button" onclick="openPortalTab('admission', true)"
                     class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm cursor-pointer">
               + ভর্তি আবেদন
@@ -692,10 +786,6 @@
       </div>
 
       <div id="portal-tabs-bar" class="bg-white p-2 rounded-xl border border-slate-200 shadow-sm flex flex-wrap gap-2 no-print">
-        <button type="button" id="ptab-students" onclick="openPortalTab('students', true)"
-                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
-          শিক্ষার্থী
-        </button>
         <button type="button" id="ptab-attendance" onclick="openPortalTab('attendance', true)"
                 class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
           আজকের হাজিরা
@@ -734,44 +824,6 @@
         <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
           <p class="text-xs text-slate-500">মোট বকেয়া</p>
           <p id="stat-total-due" class="text-2xl sm:text-3xl font-bold text-amber-600 mt-1">৳৫,৯০০</p>
-        </div>
-      </div>
-
-      <!-- STUDENTS BY CLASS -->
-      <div id="ptab-view-students" class="portal-subtab hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-3">
-          <div>
-            <h3 class="text-lg sm:text-xl font-bold text-slate-800">শিক্ষার্থী তালিকা (শ্রেণি অনুযায়ী)</h3>
-            <p class="text-xs text-slate-500">নিচের যেকোনো শ্রেণির বাটনে ক্লিক করে ওই শ্রেণির সকল শিক্ষার্থীর নাম ও তথ্য দেখুন</p>
-          </div>
-          <div class="w-full sm:w-64">
-            <input type="text" id="class-student-search" oninput="renderClassStudentsView()"
-                   placeholder="নাম, রোল বা আইডি দিয়ে খুঁজুন..."
-                   class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-          </div>
-        </div>
-
-        <div id="class-filter-buttons" class="flex flex-wrap gap-2 no-print"></div>
-
-        <div id="selected-class-summary"
-             class="px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-semibold text-emerald-900">
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
-                <th class="py-3 px-3">ক্রমিক</th>
-                <th class="py-3 px-3">ছবি</th>
-                <th class="py-3 px-3">রোল</th>
-                <th class="py-3 px-3">আইডি</th>
-                <th class="py-3 px-3">শিক্ষার্থীর নাম</th>
-                <th class="py-3 px-3">শ্রেণি</th>
-                <th class="py-3 px-3 text-right">অভিভাবক ও মোবাইল</th>
-              </tr>
-            </thead>
-            <tbody id="class-students-tbody" class="divide-y divide-slate-100"></tbody>
-          </table>
         </div>
       </div>
 
@@ -973,10 +1025,10 @@
       <div id="section-teachers-intro" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
-            <h2 class="text-lg sm:text-xl font-bold text-slate-800">শিক্ষক পরিচিতি (১৫ জন)</h2>
+            <h2 id="portal-teachers-heading" class="text-lg sm:text-xl font-bold text-slate-800">শিক্ষক পরিচিতি (১৫ জন)</h2>
             <p class="text-xs text-slate-500">প্রতিটি শিক্ষকের নামের পাশে ছবি যুক্ত করার জায়গা রয়েছে</p>
           </div>
-          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+          <span id="portal-teachers-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
             মোট শিক্ষক: ১৫ জন
           </span>
         </div>
@@ -988,7 +1040,7 @@
     <section id="section-demo" class="hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
       <h2 class="text-xl font-bold text-slate-800">ব্যানার ও সিস্টেম ডেমো</h2>
       <p class="text-sm text-slate-600">
-        প্যানাসিয়া এডুকেয়ার হোম স্কুলের ডিজিটাল পোর্টালে শ্রেণিভিত্তিক শিক্ষার্থী, আজকের হাজিরা, বেতন ও বকেয়া, নোটিশ, রেজাল্ট ও ভর্তি আবেদন দেখা যায়।
+        প্যানাসিয়া এডুকেয়ার হোম স্কুলের ডিজিটাল পোর্টালে আজকের হাজিরা, বেতন ও বকেয়া, নোটিশ, রেজাল্ট ও ভর্তি আবেদন দেখা যায়।
       </p>
       <button type="button" onclick="switchTopSection('portal')"
               class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold cursor-pointer">
@@ -1004,6 +1056,7 @@
   <script>
     const STORAGE_KEY_DATE_RECORDS = 'pehs_attendance_date_records_v1';
     const STORAGE_KEY_STUDENTS = 'pehs_students_roster_v4';
+    const STORAGE_KEY_TEACHERS = 'pehs_teachers_roster_v1';
     const STORAGE_KEY_SERIAL_IDS = 'pehs_attendance_serial_v1';
     const STORAGE_KEY_META = 'pehs_portal_meta_v1';
     const PUNCH_COOLDOWN_MS = 4000;
@@ -1025,8 +1078,8 @@
       '১০ম শ্রেণি'
     ];
 
-    let selectedClassFilter = '৩য় শ্রেণি';
     let pendingStudentPhotoDataUrl = '';
+    let pendingTeacherPhotoDataUrl = '';
 
     const ADMIN_USER = 'admin';
     const ADMIN_PASS = '1234';
@@ -1036,7 +1089,7 @@
     let cameraStream = null;
     let cameraScanTimer = null;
 
-    const teachersList = [
+    const initialTeachers = [
       { no: 1, id: 'T-01', codeAlt: 'TCH-01', name: 'মো: আমজাদ হোসেন', role: 'প্রধান শিক্ষক • গণিত ও ইংরেজি', phone: '01780840847', photo: '' },
       { no: 2, id: 'T-02', codeAlt: 'TCH-02', name: 'মোছা: তাসলিমা বেগম', role: 'সহকারী শিক্ষক • বাংলা', phone: '01711-223301', photo: '' },
       { no: 3, id: 'T-03', codeAlt: 'TCH-03', name: 'মো: আশরাফুল ইসলাম', role: 'সহকারী শিক্ষক • গণিত', phone: '01711-223302', photo: '' },
@@ -1129,6 +1182,7 @@
 
     const appState = {
       students: JSON.parse(JSON.stringify(initialStudents)),
+      teachers: JSON.parse(JSON.stringify(initialTeachers)),
       attendanceSerialIds: [],
       savedRecordsByDate: {},
       notices: [
@@ -1139,13 +1193,35 @@
       admissionCount: 1
     };
 
-    function renderStudentAvatarHtml(student, sizeClass = 'w-11 h-11') {
-      const hasPhoto = Boolean(String(student?.photo || '').trim());
+    function renderPersonAvatarHtml(person, sizeClass = 'w-11 h-11', badgeText = 'T') {
+      const hasPhoto = Boolean(String(person?.photo || '').trim());
       if (hasPhoto) {
-        return `<img src="${escapeHtml(student.photo)}" alt="${escapeHtml(student.name)}" class="${sizeClass} rounded-xl object-cover border border-emerald-200 shrink-0 bg-white" />`;
+        return `<img src="${escapeHtml(person.photo)}" alt="${escapeHtml(person.name)}" class="${sizeClass} rounded-xl object-cover border border-emerald-200 shrink-0 bg-white" />`;
       }
-      const initial = escapeHtml(String(student?.name || '?').replace(/^(মো:|মোছা:)\s*/, '').charAt(0) || 'S');
+      const initial = escapeHtml(String(person?.name || badgeText).replace(/^(মো:|মোছা:)\s*/, '').charAt(0) || badgeText);
       return `<div class="${sizeClass} rounded-xl border border-slate-200 bg-emerald-50 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">${initial}</div>`;
+    }
+
+    function readResizedImageDataUrl(file, callback) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxSide = 320;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxSide) { h = Math.round((h * maxSide) / w); w = maxSide; }
+          else if (h >= w && h > maxSide) { w = Math.round((w * maxSide) / h); h = maxSide; }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.src = String(ev.target?.result || '');
+      };
+      reader.readAsDataURL(file);
     }
 
     function handleStudentPhotoInputChange(e) {
@@ -1166,31 +1242,14 @@
         return;
       }
 
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const maxSide = 320;
-          let w = img.width;
-          let h = img.height;
-          if (w > h && w > maxSide) { h = Math.round((h * maxSide) / w); w = maxSide; }
-          else if (h >= w && h > maxSide) { w = Math.round((w * maxSide) / h); h = maxSide; }
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          pendingStudentPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.82);
-
-          if (previewImg) {
-            previewImg.src = pendingStudentPhotoDataUrl;
-            previewImg.classList.remove('hidden');
-          }
-          if (placeholder) placeholder.classList.add('hidden');
-        };
-        img.src = String(ev.target?.result || '');
-      };
-      reader.readAsDataURL(file);
+      readResizedImageDataUrl(file, (dataUrl) => {
+        pendingStudentPhotoDataUrl = dataUrl;
+        if (previewImg) {
+          previewImg.src = pendingStudentPhotoDataUrl;
+          previewImg.classList.remove('hidden');
+        }
+        if (placeholder) placeholder.classList.add('hidden');
+      });
     }
 
     function resetStudentPhotoUploader() {
@@ -1198,6 +1257,44 @@
       const photoInput = document.getElementById('upload-stu-photo');
       const previewImg = document.getElementById('upload-stu-photo-preview');
       const placeholder = document.getElementById('upload-stu-photo-placeholder');
+      if (photoInput) photoInput.value = '';
+      if (previewImg) { previewImg.src = ''; previewImg.classList.add('hidden'); }
+      if (placeholder) placeholder.classList.remove('hidden');
+    }
+
+    function handleTeacherPhotoInputChange(e) {
+      const file = e.target?.files?.[0];
+      const previewImg = document.getElementById('upload-tch-photo-preview');
+      const placeholder = document.getElementById('upload-tch-photo-placeholder');
+
+      if (!file) {
+        pendingTeacherPhotoDataUrl = '';
+        if (previewImg) { previewImg.src = ''; previewImg.classList.add('hidden'); }
+        if (placeholder) placeholder.classList.remove('hidden');
+        return;
+      }
+
+      if (!String(file.type || '').startsWith('image/')) {
+        showSystemNotice('শুধুমাত্র ছবি ফাইল (JPG, PNG, WebP) নির্বাচন করুন।');
+        e.target.value = '';
+        return;
+      }
+
+      readResizedImageDataUrl(file, (dataUrl) => {
+        pendingTeacherPhotoDataUrl = dataUrl;
+        if (previewImg) {
+          previewImg.src = pendingTeacherPhotoDataUrl;
+          previewImg.classList.remove('hidden');
+        }
+        if (placeholder) placeholder.classList.add('hidden');
+      });
+    }
+
+    function resetTeacherPhotoUploader() {
+      pendingTeacherPhotoDataUrl = '';
+      const photoInput = document.getElementById('upload-tch-photo');
+      const previewImg = document.getElementById('upload-tch-photo-preview');
+      const placeholder = document.getElementById('upload-tch-photo-placeholder');
       if (photoInput) photoInput.value = '';
       if (previewImg) { previewImg.src = ''; previewImg.classList.add('hidden'); }
       if (placeholder) placeholder.classList.remove('hidden');
@@ -1223,70 +1320,6 @@
         ).join('');
         adminListCls.value = prevListCls;
       }
-    }
-
-    function renderClassFilterButtons() {
-      const wrap = document.getElementById('class-filter-buttons');
-      if (!wrap) return;
-      wrap.innerHTML = '';
-
-      CLASSES_PLAY_TO_10.forEach((cls) => {
-        const count = appState.students.filter((s) => s.className === cls).length;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.onclick = () => {
-          selectedClassFilter = cls;
-          renderClassStudentsView();
-        };
-        const active = selectedClassFilter === cls;
-        btn.className = active
-          ? 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow-sm cursor-pointer'
-          : 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer';
-        btn.textContent = `${cls} (${toBanglaDigits(count)})`;
-        wrap.appendChild(btn);
-      });
-    }
-
-    function renderClassStudentsView() {
-      renderClassFilterButtons();
-      const tbody = document.getElementById('class-students-tbody');
-      const summary = document.getElementById('selected-class-summary');
-      const q = normalizeDigitsToLatin(document.getElementById('class-student-search')?.value || '').toLowerCase();
-
-      const classList = appState.students.filter((s) => s.className === selectedClassFilter);
-      const filtered = q
-        ? classList.filter((s) =>
-            String(s.name).toLowerCase().includes(q) ||
-            String(s.roll).toLowerCase().includes(q) ||
-            String(s.id).toLowerCase().includes(q)
-          )
-        : classList;
-
-      if (summary) {
-        summary.textContent = `নির্বাচিত শ্রেণি: ${selectedClassFilter} • মোট শিক্ষার্থী: ${toBanglaDigits(classList.length)} জন ${q ? `• মিলছে: ${toBanglaDigits(filtered.length)} জন` : ''}`;
-      }
-
-      if (!tbody) return;
-      tbody.innerHTML = '';
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-6 px-3 text-center text-slate-500">${escapeHtml(selectedClassFilter)}-এ কোনো শিক্ষার্থী পাওয়া যায়নি।</td></tr>`;
-        return;
-      }
-
-      filtered.forEach((s, idx) => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td class="py-3 px-3 font-bold text-slate-700">${toBanglaDigits(idx + 1)}</td>
-          <td class="py-2 px-3">${renderStudentAvatarHtml(s, 'w-10 h-10')}</td>
-          <td class="py-3 px-3 font-bold text-slate-900">${toBanglaDigits(s.roll)}</td>
-          <td class="py-3 px-3 font-semibold text-emerald-800">${escapeHtml(s.id)}</td>
-          <td class="py-3 px-3 font-bold text-slate-900">${escapeHtml(s.name)}</td>
-          <td class="py-3 px-3 text-slate-600">${escapeHtml(s.className)}</td>
-          <td class="py-3 px-3 text-right text-slate-600">${escapeHtml(s.guardianName)} • ${escapeHtml(toBanglaDigits(s.phone))}</td>
-        `;
-        tbody.appendChild(tr);
-      });
     }
 
     function getTodayKey() {
@@ -1358,6 +1391,31 @@
       } catch (e) {}
     }
 
+    function persistTeachersToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_TEACHERS, JSON.stringify(appState.teachers));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function loadTeachersFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_TEACHERS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            appState.teachers = parsed.map((t, idx) => ({
+              ...t,
+              no: idx + 1,
+              photo: t.photo || ''
+            }));
+          }
+        }
+      } catch (e) {}
+    }
+
     function persistDateRecordsToStorage() {
       try { localStorage.setItem(STORAGE_KEY_DATE_RECORDS, JSON.stringify(appState.savedRecordsByDate)); } catch (e) {}
     }
@@ -1392,7 +1450,7 @@
         if (rawMeta) {
           const meta = JSON.parse(rawMeta);
           if (typeof meta.admissionCount === 'number' && meta.admissionCount >= 1) appState.admissionCount = meta.admissionCount;
-          if (['scan', 'result', 'student', 'studentList', 'records'].includes(meta.activeAdminOption)) activeAdminOption = meta.activeAdminOption;
+          if (['scan', 'result', 'student', 'studentList', 'teacher', 'records'].includes(meta.activeAdminOption)) activeAdminOption = meta.activeAdminOption;
         }
       } catch (e) {}
     }
@@ -1440,7 +1498,7 @@
         }
       });
 
-      const demoTeacher = teachersList[0];
+      const demoTeacher = appState.teachers[0];
       if (demoTeacher) {
         upsertDateRecordEntry(today, {
           type: 'teacher', id: demoTeacher.id, displayId: demoTeacher.id,
@@ -1467,10 +1525,10 @@
     function findTeacherByScanCode(rawInput) {
       const q = normalizeDigitsToLatin(rawInput).toUpperCase().replace(/\s+/g, '');
       if (!q) return null;
-      return teachersList.find(
+      return appState.teachers.find(
         (t) =>
           String(t.id).toUpperCase() === q ||
-          String(t.codeAlt).toUpperCase() === q ||
+          String(t.codeAlt || '').toUpperCase() === q ||
           String(t.no) === q ||
           String(t.phone).replace(/[^0-9]/g, '') === q.replace(/[^0-9]/g, '')
       ) || null;
@@ -1551,6 +1609,7 @@
         result: document.getElementById('admin-panel-result'),
         student: document.getElementById('admin-panel-student'),
         studentList: document.getElementById('admin-panel-student-list'),
+        teacher: document.getElementById('admin-panel-teacher'),
         records: document.getElementById('admin-panel-records')
       };
 
@@ -1569,6 +1628,7 @@
         result: document.getElementById('admin-btn-result'),
         student: document.getElementById('admin-btn-student'),
         studentList: document.getElementById('admin-btn-student-list'),
+        teacher: document.getElementById('admin-btn-teacher'),
         records: document.getElementById('admin-btn-records')
       };
 
@@ -1609,7 +1669,6 @@
           ? 'portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800 cursor-pointer'
           : 'portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer';
       });
-      if (tabName === 'students') renderClassStudentsView();
       if (tabName === 'notices') renderNotices();
       if (tabName === 'fees') renderStudentDatalist();
       if (shouldScroll && targetView) targetView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2383,7 +2442,6 @@
       });
 
       if (!res) { showSystemNotice('শিক্ষার্থীর নাম ও শ্রেণি আবশ্যক।'); return; }
-      selectedClassFilter = res.student.className;
       persistStudentsToStorage();
       e.target.reset();
       resetStudentPhotoUploader();
@@ -2392,6 +2450,98 @@
       const msg = `${res.student.name} (${res.student.className}, রোল: ${toBanglaDigits(res.student.roll)})-এর তথ্য ও ছবি সেভ হয়েছে।`;
       setUploadFeedback(msg);
       showSystemNotice(msg);
+    }
+
+    /* ==================== TEACHER INFORMATION UPLOAD ==================== */
+    function generateNextTeacherId() {
+      const nums = appState.teachers
+        .map((t) => Number(normalizeDigitsToLatin(String(t.id || '').replace(/^T-/i, ''))))
+        .filter((n) => Number.isFinite(n) && n > 0);
+      const nextNum = nums.length > 0 ? Math.max(...nums) + 1 : 1;
+      return `T-${String(nextNum).padStart(2, '0')}`;
+    }
+
+    function setTeacherUploadFeedback(msg) {
+      const box = document.getElementById('teacher-upload-feedback');
+      if (box) box.textContent = msg;
+    }
+
+    function handleAdminAddTeacher(e) {
+      e.preventDefault();
+      if (!isAdminLoggedIn) { openAdminLoginModal(); return; }
+
+      const name = document.getElementById('upload-tch-name').value.trim();
+      const rawId = normalizeDigitsToLatin(document.getElementById('upload-tch-id').value.trim()).toUpperCase();
+      const role = document.getElementById('upload-tch-role').value.trim();
+      const phone = document.getElementById('upload-tch-phone').value.trim();
+
+      if (!name || !role || !phone) {
+        showSystemNotice('শিক্ষকের নাম, পদবি/বিষয় ও মোবাইল নম্বর আবশ্যক।');
+        return;
+      }
+
+      const id = rawId || generateNextTeacherId();
+      const existingIdx = appState.teachers.findIndex((t) => String(t.id).toUpperCase() === id);
+
+      let savedTeacher;
+      let actionLabel;
+      if (existingIdx >= 0) {
+        const existing = appState.teachers[existingIdx];
+        savedTeacher = {
+          ...existing,
+          id,
+          name,
+          role,
+          phone,
+          photo: pendingTeacherPhotoDataUrl || existing.photo || ''
+        };
+        appState.teachers[existingIdx] = savedTeacher;
+        actionLabel = 'আপডেট';
+      } else {
+        savedTeacher = {
+          no: appState.teachers.length + 1,
+          id,
+          codeAlt: `TCH-${String(appState.teachers.length + 1).padStart(2, '0')}`,
+          name,
+          role,
+          phone,
+          photo: pendingTeacherPhotoDataUrl || ''
+        };
+        appState.teachers.push(savedTeacher);
+        actionLabel = 'যুক্ত';
+      }
+
+      appState.teachers.forEach((t, idx) => { t.no = idx + 1; });
+      persistTeachersToStorage();
+      e.target.reset();
+      resetTeacherPhotoUploader();
+      renderAll();
+
+      const msg = `শিক্ষক ${savedTeacher.name} (আইডি: ${savedTeacher.id}) সফলভাবে ${actionLabel} হয়েছে।`;
+      setTeacherUploadFeedback(msg);
+      showSystemNotice(msg);
+    }
+
+    function renderAdminTeachersPanel() {
+      const countBadge = document.getElementById('admin-registered-teacher-count');
+      if (countBadge) countBadge.textContent = `মোট শিক্ষক: ${toBanglaDigits(appState.teachers.length)} জন`;
+
+      const tbody = document.getElementById('admin-registered-teachers-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      appState.teachers.forEach((t, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 font-bold text-slate-700">${toBanglaDigits(idx + 1)}</td>
+          <td class="py-2 px-3">${renderPersonAvatarHtml(t, 'w-10 h-10', 'T')}</td>
+          <td class="py-2.5 px-3 font-bold text-indigo-800">${escapeHtml(t.id)}</td>
+          <td class="py-2.5 px-3 font-semibold text-slate-900">${escapeHtml(t.name)}</td>
+          <td class="py-2.5 px-3 text-slate-600">${escapeHtml(t.role)}</td>
+          <td class="py-2.5 px-3 text-right text-slate-700">${escapeHtml(toBanglaDigits(t.phone))}</td>
+        `;
+        tbody.appendChild(tr);
+      });
     }
 
     function renderAdminQuickStudentButtons() {
@@ -2405,6 +2555,21 @@
         btn.className = 'px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-bold cursor-pointer';
         const shortName = String(s.name).replace(/^(মো:|মোছা:)\s*/, '').split(' ')[0];
         btn.textContent = `${toBanglaDigits(s.roll)} (${shortName})`;
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderAdminQuickTeacherButtons() {
+      const wrap = document.getElementById('admin-quick-teacher-buttons');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      appState.teachers.slice(0, 6).forEach((t) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => processUnifiedScan(t.id);
+        btn.className = 'px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 text-xs font-bold cursor-pointer';
+        const shortName = String(t.name).replace(/^(মো:|মোছা:)\s*/, '').split(' ')[0];
+        btn.textContent = `${t.id} (${shortName})`;
         wrap.appendChild(btn);
       });
     }
@@ -2447,7 +2612,7 @@
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td class="py-2.5 px-3 font-bold text-slate-700">${toBanglaDigits(idx + 1)}</td>
-          <td class="py-2 px-3">${renderStudentAvatarHtml(s, 'w-10 h-10')}</td>
+          <td class="py-2 px-3">${renderPersonAvatarHtml(s, 'w-10 h-10', 'S')}</td>
           <td class="py-2.5 px-3 font-bold text-slate-800">${toBanglaDigits(s.roll)}</td>
           <td class="py-2.5 px-3 font-semibold text-emerald-800">${escapeHtml(s.id)}</td>
           <td class="py-2.5 px-3 font-medium text-slate-900">${escapeHtml(s.name)}</td>
@@ -2848,7 +3013,7 @@
 
       resBox.innerHTML = `
         <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 flex flex-col sm:flex-row sm:items-center gap-4 text-xs sm:text-sm">
-          ${renderStudentAvatarHtml(st, 'w-14 h-14')}
+          ${renderPersonAvatarHtml(st, 'w-14 h-14', 'S')}
           <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div><span class="text-slate-500 text-xs">শিক্ষার্থী</span><p class="font-bold text-slate-900">${escapeHtml(st.name)}</p><p class="text-xs text-slate-600">${escapeHtml(st.className)} • রোল: ${toBanglaDigits(st.roll)}</p></div>
             <div><span class="text-slate-500 text-xs">আজকের হাজিরা ও সিরিয়াল</span><p class="font-bold text-emerald-800">${escapeHtml(attText)}</p></div>
@@ -2975,7 +3140,6 @@
         gpa: 'নতুন', grade: 'Pending', photo: '', examName: 'বার্ষিক পরীক্ষা ২০২৬', subjects: [], attendanceByDate: {}
       });
       appState.admissionCount += 1;
-      selectedClassFilter = className;
       persistStudentsToStorage();
       persistSerialAndMetaToStorage();
       e.target.reset();
@@ -2985,21 +3149,26 @@
 
     function renderTeachersIntro() {
       const grid = document.getElementById('teachers-grid');
+      const heading = document.getElementById('portal-teachers-heading');
+      const badge = document.getElementById('portal-teachers-badge');
+      if (heading) heading.textContent = `শিক্ষক পরিচিতি (${toBanglaDigits(appState.teachers.length)} জন)`;
+      if (badge) badge.textContent = `মোট শিক্ষক: ${toBanglaDigits(appState.teachers.length)} জন`;
       if (!grid) return;
       grid.innerHTML = '';
 
-      teachersList.forEach((t) => {
+      appState.teachers.forEach((t, idx) => {
+        const serialNo = t.no || idx + 1;
         const hasPhoto = Boolean(String(t.photo || '').trim());
         const photoHtml = hasPhoto
           ? `<img src="${escapeHtml(t.photo)}" alt="${escapeHtml(t.name)}" class="w-14 h-14 rounded-xl object-cover border border-emerald-200 shrink-0 bg-white" />`
-          : `<div class="w-14 h-14 rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50 text-emerald-800 flex flex-col items-center justify-center shrink-0"><span class="text-[11px] font-bold leading-tight">ছবি</span><span class="text-[10px] text-emerald-600">#${toBanglaDigits(t.no)}</span></div>`;
+          : `<div class="w-14 h-14 rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50 text-emerald-800 flex flex-col items-center justify-center shrink-0"><span class="text-[11px] font-bold leading-tight">ছবি</span><span class="text-[10px] text-emerald-600">#${toBanglaDigits(serialNo)}</span></div>`;
 
         const card = document.createElement('div');
         card.className = 'p-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50/40 transition flex items-center justify-between gap-3';
         card.innerHTML = `
           <div class="min-w-0 space-y-0.5">
             <div class="flex items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded bg-emerald-700 text-white text-[10px] font-bold shrink-0">${toBanglaDigits(t.no)}</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-700 text-white text-[10px] font-bold shrink-0">${toBanglaDigits(serialNo)}</span>
               <h3 class="text-sm font-bold text-slate-900 truncate">${escapeHtml(t.name)}</h3>
             </div>
             <p class="text-xs text-slate-600">${escapeHtml(t.role)}</p>
@@ -3112,15 +3281,16 @@
 
     function renderAdminWorkspacePanels() {
       renderAdminQuickStudentButtons();
+      renderAdminQuickTeacherButtons();
       renderClassBulkMarksTable();
       renderAdminResultsPreviewTable();
       renderAdminStudentListPanel();
+      renderAdminTeachersPanel();
       renderAdminDateRecords();
     }
 
     function renderAll() {
       renderStats();
-      renderClassStudentsView();
       renderAttendanceSerialList();
       renderStudentDatalist();
       renderNotices();
@@ -3132,6 +3302,7 @@
       populateAllClassSelects();
       resetResultSubjectRows();
       loadStudentsFromStorage();
+      loadTeachersFromStorage();
       loadDateRecordsFromStorage();
       loadSerialAndMetaFromStorage();
       seedInitialTodayDemoAttendance();
