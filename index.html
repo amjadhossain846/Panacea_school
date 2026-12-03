@@ -437,12 +437,12 @@
         </div>
       </div>
 
-      <!-- OPTION 3 PANEL: STUDENT INFORMATION UPLOAD + AUTO QR CODES -->
+      <!-- OPTION 3 PANEL: STUDENT INFORMATION UPLOAD (NO DUE/GPA/GRADE + PHOTO UPLOAD + AUTO QR) -->
       <div id="admin-panel-student" class="admin-option-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
-            <h3 class="text-lg sm:text-xl font-bold text-slate-800">শিক্ষার্থীদের তথ্য আপলোড ও অটো QR কোড</h3>
-            <p class="text-xs text-slate-500">শিক্ষার্থীর তথ্য দিলে সাথে সাথে তার আইডি ও রোলের QR কোড তৈরি হয়ে যাবে</p>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800">শিক্ষার্থীদের তথ্য ও ছবি আপলোড</h3>
+            <p class="text-xs text-slate-500">শিক্ষার্থীর তথ্য ও ছবি দিলে সাথে সাথে তার আইডি ও রোলের QR কোড তৈরি হয়ে যাবে</p>
           </div>
           <span id="admin-registered-student-count" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
             মোট নিবন্ধিত শিক্ষার্থী: ৬ জন
@@ -451,7 +451,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
-            <h4 class="text-sm font-bold text-slate-900">নতুন শিক্ষার্থীর তথ্য যুক্ত করুন</h4>
+            <h4 class="text-sm font-bold text-slate-900">নতুন শিক্ষার্থীর তথ্য ও ছবি যুক্ত করুন</h4>
             <form onsubmit="handleAdminAddStudent(event)" class="space-y-3">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
@@ -491,27 +491,27 @@
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                  <label for="upload-stu-due" class="block text-xs font-semibold text-slate-700 mb-1">বকেয়া (৳)</label>
-                  <input type="text" id="upload-stu-due" placeholder="0"
-                         class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
-                </div>
-                <div>
-                  <label for="upload-stu-gpa" class="block text-xs font-semibold text-slate-700 mb-1">GPA</label>
-                  <input type="text" id="upload-stu-gpa" placeholder="5.00"
-                         class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
-                </div>
-                <div>
-                  <label for="upload-stu-grade" class="block text-xs font-semibold text-slate-700 mb-1">গ্রেড</label>
-                  <input type="text" id="upload-stu-grade" placeholder="A+"
-                         class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+              <!-- Student Photo Upload Field -->
+              <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2">
+                <label for="upload-stu-photo" class="block text-xs font-semibold text-slate-700">শিক্ষার্থীর ছবি আপলোড (JPG / PNG / WebP)</label>
+                <div class="flex items-center gap-3">
+                  <img id="upload-stu-photo-preview" src="" alt="ছবি প্রিভিউ"
+                       class="hidden w-14 h-14 rounded-xl object-cover border border-emerald-200 shrink-0" />
+                  <div id="upload-stu-photo-placeholder"
+                       class="w-14 h-14 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-slate-400 flex items-center justify-center text-[11px] font-bold shrink-0">
+                    ছবি
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <input type="file" id="upload-stu-photo" accept="image/*" onchange="handleStudentPhotoInputChange(event)"
+                           class="w-full text-xs text-slate-700 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 cursor-pointer" />
+                    <p class="text-[11px] text-slate-500 mt-1">ছবি সিলেক্ট করলে এখানে প্রিভিউ দেখাবে</p>
+                  </div>
                 </div>
               </div>
 
               <button type="submit"
                       class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm cursor-pointer">
-                শিক্ষার্থীর তথ্য ও QR কোড তৈরি করুন
+                শিক্ষার্থীর তথ্য, ছবি ও QR কোড সেভ করুন
               </button>
             </form>
           </div>
@@ -526,7 +526,7 @@
                 </button>
               </div>
               <p class="text-xs text-slate-600 leading-relaxed">
-                কলাম ক্রম: <code class="bg-white px-1.5 py-0.5 rounded border text-[11px]">roll,id,name,className,guardianName,phone,due,gpa,grade</code>
+                কলাম ক্রম: <code class="bg-white px-1.5 py-0.5 rounded border text-[11px]">roll,id,name,className,guardianName,phone</code>
               </p>
               <div>
                 <label for="admin-student-csv-file" class="block text-xs font-semibold text-slate-700 mb-1">CSV ফাইল নির্বাচন করুন *</label>
@@ -548,7 +548,7 @@
         <div class="space-y-3 pt-2 border-t border-slate-100">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 class="text-sm sm:text-base font-bold text-slate-800">শিক্ষার্থীদের অটো-জেনারেটেড QR কোড</h4>
+              <h4 class="text-sm sm:text-base font-bold text-slate-800">শিক্ষার্থীদের ছবি ও অটো-জেনারেটেড QR কোড</h4>
               <p class="text-xs text-slate-500">তথ্য যুক্ত হলে বা আপডেট হলে নিচের QR কোডগুলো স্বয়ংক্রিয়ভাবে তৈরি হয়</p>
             </div>
             <button type="button" onclick="window.print()"
@@ -565,12 +565,12 @@
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
+                  <th class="py-2.5 px-3">ছবি</th>
                   <th class="py-2.5 px-3">রোল</th>
                   <th class="py-2.5 px-3">আইডি</th>
                   <th class="py-2.5 px-3">শিক্ষার্থীর নাম</th>
                   <th class="py-2.5 px-3">শ্রেণি</th>
-                  <th class="py-2.5 px-3">অভিভাবক ও ফোন</th>
-                  <th class="py-2.5 px-3 text-right">বকেয়া / GPA</th>
+                  <th class="py-2.5 px-3 text-right">অভিভাবক ও ফোন</th>
                 </tr>
               </thead>
               <tbody id="admin-registered-students-tbody" class="divide-y divide-slate-100"></tbody>
@@ -778,12 +778,12 @@
             <thead>
               <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
                 <th class="py-3 px-3">ক্রমিক</th>
+                <th class="py-3 px-3">ছবি</th>
                 <th class="py-3 px-3">রোল</th>
                 <th class="py-3 px-3">আইডি</th>
                 <th class="py-3 px-3">শিক্ষার্থীর নাম</th>
                 <th class="py-3 px-3">শ্রেণি</th>
-                <th class="py-3 px-3">অভিভাবক ও মোবাইল</th>
-                <th class="py-3 px-3 text-right">বকেয়া / GPA</th>
+                <th class="py-3 px-3 text-right">অভিভাবক ও মোবাইল</th>
               </tr>
             </thead>
             <tbody id="class-students-tbody" class="divide-y divide-slate-100"></tbody>
@@ -1019,7 +1019,7 @@
 
   <script>
     const STORAGE_KEY_DATE_RECORDS = 'pehs_attendance_date_records_v1';
-    const STORAGE_KEY_STUDENTS = 'pehs_students_roster_v3';
+    const STORAGE_KEY_STUDENTS = 'pehs_students_roster_v4';
     const STORAGE_KEY_SERIAL_IDS = 'pehs_attendance_serial_v1';
     const STORAGE_KEY_META = 'pehs_portal_meta_v1';
     const PUNCH_COOLDOWN_MS = 4000;
@@ -1042,6 +1042,7 @@
     ];
 
     let selectedClassFilter = '৩য় শ্রেণি';
+    let pendingStudentPhotoDataUrl = '';
 
     const ADMIN_USER = 'admin';
     const ADMIN_PASS = '1234';
@@ -1073,7 +1074,7 @@
       {
         id: 'PEHS-101', roll: '101', name: 'মো: রাহিম ইসলাম', className: '৩য় শ্রেণি',
         guardianName: 'মো: করিমুল ইসলাম', phone: '01712-456781', monthlyFee: 600, due: 1200,
-        gpa: '5.00', grade: 'A+', examName: 'বার্ষিক পরীক্ষা ২০২৬',
+        gpa: '5.00', grade: 'A+', photo: '', examName: 'বার্ষিক পরীক্ষা ২০২৬',
         subjects: [
           { subjectName: 'বাংলা', marks: '92/100', grade: 'A+', gpa: '5.00' },
           { subjectName: 'ইংরেজি', marks: '88/100', grade: 'A+', gpa: '5.00' },
@@ -1085,7 +1086,7 @@
       {
         id: 'PEHS-102', roll: '102', name: 'মোছা: মিম আক্তার', className: '৩য় শ্রেণি',
         guardianName: 'মো: রফিকুল ইসলাম', phone: '01712-456782', monthlyFee: 600, due: 600,
-        gpa: '4.88', grade: 'A+', examName: 'বার্ষিক পরীক্ষা ২০২৬',
+        gpa: '4.88', grade: 'A+', photo: '', examName: 'বার্ষিক পরীক্ষা ২০২৬',
         subjects: [
           { subjectName: 'বাংলা', marks: '90/100', grade: 'A+', gpa: '5.00' },
           { subjectName: 'ইংরেজি', marks: '84/100', grade: 'A+', gpa: '5.00' },
@@ -1097,7 +1098,7 @@
       {
         id: 'PEHS-103', roll: '103', name: 'মো: তানভীর আহমেদ', className: '৪র্থ শ্রেণি',
         guardianName: 'মো: শফিকুল ইসলাম', phone: '01712-456783', monthlyFee: 700, due: 1400,
-        gpa: '4.63', grade: 'A', examName: 'বার্ষিক পরীক্ষা ২০২৬',
+        gpa: '4.63', grade: 'A', photo: '', examName: 'বার্ষিক পরীক্ষা ২০২৬',
         subjects: [
           { subjectName: 'বাংলা', marks: '79/100', grade: 'A', gpa: '4.50' },
           { subjectName: 'ইংরেজি', marks: '75/100', grade: 'A', gpa: '4.50' },
@@ -1109,7 +1110,7 @@
       {
         id: 'PEHS-104', roll: '104', name: 'মোছা: নুসরাত জাহান', className: '৪র্থ শ্রেণি',
         guardianName: 'মো: আনোয়ার হোসেন', phone: '01712-456784', monthlyFee: 700, due: 0,
-        gpa: '5.00', grade: 'A+', examName: 'বার্ষিক পরীক্ষা ২০২৬',
+        gpa: '5.00', grade: 'A+', photo: '', examName: 'বার্ষিক পরীক্ষা ২০২৬',
         subjects: [
           { subjectName: 'বাংলা', marks: '94/100', grade: 'A+', gpa: '5.00' },
           { subjectName: 'ইংরেজি', marks: '91/100', grade: 'A+', gpa: '5.00' },
@@ -1121,7 +1122,7 @@
       {
         id: 'PEHS-105', roll: '105', name: 'মো: সাকিব হাসান', className: '৫ম শ্রেণি',
         guardianName: 'মো: জাহিদুল ইসলাম', phone: '01712-456785', monthlyFee: 800, due: 1600,
-        gpa: '4.50', grade: 'A', examName: 'বার্ষিক পরীক্ষা ২০২৬',
+        gpa: '4.50', grade: 'A', photo: '', examName: 'বার্ষিক পরীক্ষা ২০২৬',
         subjects: [
           { subjectName: 'বাংলা', marks: '74/100', grade: 'A', gpa: '4.50' },
           { subjectName: 'ইংরেজি', marks: '72/100', grade: 'A', gpa: '4.50' },
@@ -1132,7 +1133,7 @@
       {
         id: 'PEHS-106', roll: '106', name: 'মোছা: ফাতেমা খাতুন', className: '৫ম শ্রেণি',
         guardianName: 'মো: মিজানুর রহমান', phone: '01712-456786', monthlyFee: 800, due: 1100,
-        gpa: '4.83', grade: 'A+', examName: 'বার্ষিক পরীক্ষা ২০২৬',
+        gpa: '4.83', grade: 'A+', photo: '', examName: 'বার্ষিক পরীক্ষা ২০২৬',
         subjects: [
           { subjectName: 'বাংলা', marks: '88/100', grade: 'A+', gpa: '5.00' },
           { subjectName: 'ইংরেজি', marks: '85/100', grade: 'A+', gpa: '5.00' },
@@ -1153,6 +1154,70 @@
       ],
       admissionCount: 1
     };
+
+    function renderStudentAvatarHtml(student, sizeClass = 'w-11 h-11') {
+      const hasPhoto = Boolean(String(student?.photo || '').trim());
+      if (hasPhoto) {
+        return `<img src="${escapeHtml(student.photo)}" alt="${escapeHtml(student.name)}" class="${sizeClass} rounded-xl object-cover border border-emerald-200 shrink-0 bg-white" />`;
+      }
+      const initial = escapeHtml(String(student?.name || '?').replace(/^(মো:|মোছা:)\s*/, '').charAt(0) || 'S');
+      return `<div class="${sizeClass} rounded-xl border border-slate-200 bg-emerald-50 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">${initial}</div>`;
+    }
+
+    function handleStudentPhotoInputChange(e) {
+      const file = e.target?.files?.[0];
+      const previewImg = document.getElementById('upload-stu-photo-preview');
+      const placeholder = document.getElementById('upload-stu-photo-placeholder');
+
+      if (!file) {
+        pendingStudentPhotoDataUrl = '';
+        if (previewImg) { previewImg.src = ''; previewImg.classList.add('hidden'); }
+        if (placeholder) placeholder.classList.remove('hidden');
+        return;
+      }
+
+      if (!String(file.type || '').startsWith('image/')) {
+        showSystemNotice('শুধুমাত্র ছবি ফাইল (JPG, PNG, WebP) নির্বাচন করুন।');
+        e.target.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxSide = 320;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxSide) { h = Math.round((h * maxSide) / w); w = maxSide; }
+          else if (h >= w && h > maxSide) { w = Math.round((w * maxSide) / h); h = maxSide; }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          pendingStudentPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+
+          if (previewImg) {
+            previewImg.src = pendingStudentPhotoDataUrl;
+            previewImg.classList.remove('hidden');
+          }
+          if (placeholder) placeholder.classList.add('hidden');
+        };
+        img.src = String(ev.target?.result || '');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetStudentPhotoUploader() {
+      pendingStudentPhotoDataUrl = '';
+      const photoInput = document.getElementById('upload-stu-photo');
+      const previewImg = document.getElementById('upload-stu-photo-preview');
+      const placeholder = document.getElementById('upload-stu-photo-placeholder');
+      if (photoInput) photoInput.value = '';
+      if (previewImg) { previewImg.src = ''; previewImg.classList.add('hidden'); }
+      if (placeholder) placeholder.classList.remove('hidden');
+    }
 
     function populateAllClassSelects() {
       document.querySelectorAll('select.class-select-all').forEach((sel) => {
@@ -1219,12 +1284,12 @@
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td class="py-3 px-3 font-bold text-slate-700">${toBanglaDigits(idx + 1)}</td>
+          <td class="py-2 px-3">${renderStudentAvatarHtml(s, 'w-10 h-10')}</td>
           <td class="py-3 px-3 font-bold text-slate-900">${toBanglaDigits(s.roll)}</td>
           <td class="py-3 px-3 font-semibold text-emerald-800">${escapeHtml(s.id)}</td>
           <td class="py-3 px-3 font-bold text-slate-900">${escapeHtml(s.name)}</td>
           <td class="py-3 px-3 text-slate-600">${escapeHtml(s.className)}</td>
-          <td class="py-3 px-3 text-slate-600">${escapeHtml(s.guardianName)} • ${escapeHtml(toBanglaDigits(s.phone))}</td>
-          <td class="py-3 px-3 text-right font-semibold">${formatMoneyBn(s.due)} • GPA ${toBanglaDigits(s.gpa)}</td>
+          <td class="py-3 px-3 text-right text-slate-600">${escapeHtml(s.guardianName)} • ${escapeHtml(toBanglaDigits(s.phone))}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -1291,6 +1356,7 @@
           if (Array.isArray(parsed) && parsed.length > 0) {
             appState.students = parsed.map((s) => ({
               ...s,
+              photo: s.photo || '',
               subjects: Array.isArray(s.subjects) ? s.subjects : []
             }));
           }
@@ -1855,19 +1921,9 @@
 
       if (!student) {
         student = {
-          id: `PEHS-${roll}`,
-          roll,
-          name,
-          className,
-          guardianName: 'অভিভাবক',
-          phone: '01700000000',
-          monthlyFee: 600,
-          due: 0,
-          gpa: '5.00',
-          grade: 'A+',
-          examName,
-          subjects: [],
-          attendanceByDate: {}
+          id: `PEHS-${roll}`, roll, name, className,
+          guardianName: 'অভিভাবক', phone: '01700000000', monthlyFee: 600, due: 0,
+          gpa: '5.00', grade: 'A+', photo: '', examName, subjects: [], attendanceByDate: {}
         };
         appState.students.push(student);
       } else {
@@ -1918,7 +1974,7 @@
             st = {
               id: `PEHS-${roll}`, roll, name: name.trim(), className: className.trim(),
               guardianName: 'অভিভাবক', phone: '01700000000', monthlyFee: 600, due: 0,
-              gpa: '5.00', grade: 'A+', examName: examName.trim() || 'বার্ষিক পরীক্ষা ২০২৬',
+              gpa: '5.00', grade: 'A+', photo: '', examName: examName.trim() || 'বার্ষিক পরীক্ষা ২০২৬',
               subjects: [], attendanceByDate: {}
             };
             appState.students.push(st);
@@ -2271,20 +2327,18 @@
 
       const roll = normalizeDigitsToLatin(payload.roll || '') || generateNextRoll();
       const id = normalizeDigitsToLatin(payload.id || '').toUpperCase() || `PEHS-${roll}`;
-      const dueNum = parseFlexibleNumber(payload.due);
-      const due = Number.isFinite(dueNum) && dueNum >= 0 ? dueNum : 0;
-      const gpa = String(payload.gpa || '').trim() || '5.00';
-      const grade = String(payload.grade || '').trim() || 'A+';
 
       const existingIdx = appState.students.findIndex(
         (s) => String(s.id).toUpperCase() === id || String(s.roll) === roll
       );
 
       if (existingIdx >= 0) {
+        const existing = appState.students[existingIdx];
         appState.students[existingIdx] = {
-          ...appState.students[existingIdx],
+          ...existing,
           id, roll, name: cleanName, className: cleanClass,
-          guardianName: cleanGuardian, phone: cleanPhone, due, gpa, grade
+          guardianName: cleanGuardian, phone: cleanPhone,
+          photo: payload.photo || existing.photo || ''
         };
         return { student: appState.students[existingIdx], mode: 'updated' };
       }
@@ -2292,7 +2346,9 @@
       const newStudent = {
         id, roll, name: cleanName, className: cleanClass,
         guardianName: cleanGuardian, phone: cleanPhone, monthlyFee: 600,
-        due, gpa, grade, examName: 'বার্ষিক পরীক্ষা ২০২৬', subjects: [], attendanceByDate: {}
+        due: 0, gpa: 'নতুন', grade: 'Pending',
+        photo: payload.photo || '',
+        examName: 'বার্ষিক পরীক্ষা ২০২৬', subjects: [], attendanceByDate: {}
       };
       appState.students.push(newStudent);
       return { student: newStudent, mode: 'added' };
@@ -2309,18 +2365,17 @@
         id: document.getElementById('upload-stu-id').value.trim(),
         guardianName: document.getElementById('upload-stu-guardian').value.trim(),
         phone: document.getElementById('upload-stu-phone').value.trim(),
-        due: document.getElementById('upload-stu-due').value.trim(),
-        gpa: document.getElementById('upload-stu-gpa').value.trim(),
-        grade: document.getElementById('upload-stu-grade').value.trim()
+        photo: pendingStudentPhotoDataUrl
       });
 
       if (!res) { showSystemNotice('শিক্ষার্থীর নাম ও শ্রেণি আবশ্যক।'); return; }
       selectedClassFilter = res.student.className;
       persistStudentsToStorage();
       e.target.reset();
+      resetStudentPhotoUploader();
       renderAll();
 
-      const msg = `${res.student.name} (${res.student.className}, রোল: ${toBanglaDigits(res.student.roll)})-এর তথ্য ও QR কোড তৈরি হয়েছে।`;
+      const msg = `${res.student.name} (${res.student.className}, রোল: ${toBanglaDigits(res.student.roll)})-এর তথ্য, ছবি ও QR কোড সেভ হয়েছে।`;
       setUploadFeedback(msg);
       showSystemNotice(msg);
     }
@@ -2363,8 +2418,8 @@
         for (let i = startIdx; i < lines.length; i++) {
           const cols = parseCsvLine(lines[i]);
           if (cols.length < 2) continue;
-          const [roll, id, name, className, guardianName, phone, due, gpa, grade] = cols;
-          if (addOrUpdateStudentRecord({ roll, id, name, className, guardianName, phone, due, gpa, grade })) count++;
+          const [roll, id, name, className, guardianName, phone] = cols;
+          if (addOrUpdateStudentRecord({ roll, id, name, className, guardianName, phone })) count++;
         }
         if (count > 0) {
           persistStudentsToStorage();
@@ -2380,8 +2435,8 @@
 
     function downloadStudentCsvTemplate() {
       const sample = [
-        'roll,id,name,className,guardianName,phone,due,gpa,grade',
-        '107,PEHS-107,"মো: সায়েম ইসলাম","৩য় শ্রেণি","মো: আবুল কালাম",01715000107,600,4.90,A+'
+        'roll,id,name,className,guardianName,phone',
+        '107,PEHS-107,"মো: সায়েম ইসলাম","৩য় শ্রেণি","মো: আবুল কালাম",01715000107'
       ].join('\n');
       const blob = new Blob(['\uFEFF' + sample], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
@@ -2408,13 +2463,18 @@
         const card = document.createElement('div');
         card.className = 'bg-slate-50 rounded-xl border border-slate-200 p-3 flex flex-col items-center text-center space-y-1.5';
 
+        const topRow = document.createElement('div');
+        topRow.className = 'flex items-center justify-center gap-2';
+        topRow.innerHTML = renderStudentAvatarHtml(s, 'w-10 h-10');
+
         const qrBox = document.createElement('div');
-        qrBox.className = 'p-1.5 bg-white rounded-lg border border-slate-100';
+        qrBox.className = 'p-1 bg-white rounded-lg border border-slate-100';
+        topRow.appendChild(qrBox);
 
         new QRCode(qrBox, {
           text: String(s.id || s.roll).trim(),
-          width: 96,
-          height: 96,
+          width: 84,
+          height: 84,
           correctLevel: QRCode.CorrectLevel.M
         });
 
@@ -2430,7 +2490,7 @@
         classEl.className = 'text-[11px] text-slate-500';
         classEl.textContent = s.className;
 
-        card.appendChild(qrBox);
+        card.appendChild(topRow);
         card.appendChild(codeBadge);
         card.appendChild(nameEl);
         card.appendChild(classEl);
@@ -2463,12 +2523,12 @@
       appState.students.forEach((s) => {
         const tr = document.createElement('tr');
         tr.innerHTML = `
+          <td class="py-2 px-3">${renderStudentAvatarHtml(s, 'w-10 h-10')}</td>
           <td class="py-2.5 px-3 font-bold text-slate-800">${toBanglaDigits(s.roll)}</td>
           <td class="py-2.5 px-3 font-semibold text-emerald-800">${escapeHtml(s.id)}</td>
           <td class="py-2.5 px-3 font-medium text-slate-900">${escapeHtml(s.name)}</td>
           <td class="py-2.5 px-3 text-slate-600">${escapeHtml(s.className)}</td>
-          <td class="py-2.5 px-3 text-slate-600">${escapeHtml(s.guardianName)} (${escapeHtml(toBanglaDigits(s.phone))})</td>
-          <td class="py-2.5 px-3 text-right font-semibold">${formatMoneyBn(s.due)} • GPA ${toBanglaDigits(s.gpa)}</td>
+          <td class="py-2.5 px-3 text-right text-slate-600">${escapeHtml(s.guardianName)} (${escapeHtml(toBanglaDigits(s.phone))})</td>
         `;
         tbody.appendChild(tr);
       });
@@ -2863,11 +2923,13 @@
         'আজ এখনো হাজিরা দেয়নি';
 
       resBox.innerHTML = `
-        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
-          <div><span class="text-slate-500 text-xs">শিক্ষার্থী</span><p class="font-bold text-slate-900">${escapeHtml(st.name)}</p><p class="text-xs text-slate-600">${escapeHtml(st.className)} • রোল: ${toBanglaDigits(st.roll)}</p></div>
-          <div><span class="text-slate-500 text-xs">আজকের হাজিরা ও সিরিয়াল</span><p class="font-bold text-emerald-800">${escapeHtml(attText)}</p></div>
-          <div><span class="text-slate-500 text-xs">বকেয়া</span><p class="font-bold ${st.due > 0 ? 'text-rose-600' : 'text-emerald-700'}">${formatMoneyBn(st.due)}</p></div>
-          <div><span class="text-slate-500 text-xs">GPA</span><p class="font-bold text-blue-800">${toBanglaDigits(st.gpa)} (${escapeHtml(st.grade || '-')})</p></div>
+        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 flex flex-col sm:flex-row sm:items-center gap-4 text-xs sm:text-sm">
+          ${renderStudentAvatarHtml(st, 'w-14 h-14')}
+          <div class="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div><span class="text-slate-500 text-xs">শিক্ষার্থী</span><p class="font-bold text-slate-900">${escapeHtml(st.name)}</p><p class="text-xs text-slate-600">${escapeHtml(st.className)} • রোল: ${toBanglaDigits(st.roll)}</p></div>
+            <div><span class="text-slate-500 text-xs">আজকের হাজিরা ও সিরিয়াল</span><p class="font-bold text-emerald-800">${escapeHtml(attText)}</p></div>
+            <div><span class="text-slate-500 text-xs">বকেয়া</span><p class="font-bold ${st.due > 0 ? 'text-rose-600' : 'text-emerald-700'}">${formatMoneyBn(st.due)}</p></div>
+          </div>
         </div>
       `;
     }
@@ -2987,7 +3049,7 @@
       appState.students.push({
         id: `PEHS-${nextRoll}`, roll: nextRoll, name, className,
         guardianName, phone, monthlyFee: 600, due: 600,
-        gpa: 'নতুন', grade: 'Pending', examName: 'বার্ষিক পরীক্ষা ২০২৬', subjects: [], attendanceByDate: {}
+        gpa: 'নতুন', grade: 'Pending', photo: '', examName: 'বার্ষিক পরীক্ষা ২০২৬', subjects: [], attendanceByDate: {}
       });
       appState.admissionCount += 1;
       selectedClassFilter = className;
