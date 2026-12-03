@@ -1,20 +1,16 @@
 <!DOCTYPE html>
-<html lang="bn" class="scroll-smooth">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>প্যানাসিয়া এডুকেয়ার হোম স্কুল | শিমুলবাড়ী, জলঢাকা, নীলফামারী</title>
+  <title>প্যানাসিয়া এডুকেয়ার হোম স্কুল — পোর্টাল ও অ্যাডমিন</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     body {
-      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      font-family: 'Hind Siliguri', sans-serif;
     }
     @media print {
       .no-print {
@@ -23,202 +19,121 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- Top Bar -->
-  <div class="bg-emerald-950 text-emerald-50 text-xs py-2 px-3 sm:px-6 no-print">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex flex-wrap items-center gap-3">
-        <span>শিমুলবাড়ী, জলঢাকা, নীলফামারী</span>
-        <span>•</span>
-        <span>01780840847</span>
-      </div>
-      <div class="flex items-center gap-3">
-        <span>প্রধান শিক্ষক: মো: আমজাদ হোসেন</span>
-        <a href="https://wa.me/8801780840847" target="_blank" rel="noopener noreferrer"
-           class="px-2.5 py-0.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">
-          WhatsApp
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Main Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-11 h-11 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-lg shadow shrink-0">
-          PE
+  <!-- Top Header -->
+  <header class="bg-emerald-950 text-white shadow-md sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 font-bold flex items-center justify-center text-sm shadow">
+          PEHS
         </div>
-        <div class="min-w-0">
-          <h1 class="text-base sm:text-xl font-bold text-slate-900 truncate">
-            প্যানাসিয়া এডুকেয়ার হোম স্কুল
-          </h1>
-          <p class="text-[11px] sm:text-xs text-slate-500 truncate">
-            শিমুলবাড়ী, জলঢাকা, নীলফামারী • প্রধান শিক্ষক: মো: আমজাদ হোসেন
-          </p>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold leading-tight">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h1>
+          <p class="text-[11px] text-emerald-200">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <span id="admin-status-pill" class="hidden sm:inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="switchTopSection('portal')"
+                class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold cursor-pointer">
+          মূল পোর্টাল
+        </button>
+        <button type="button" onclick="handleAttendanceQuickAction()"
+                class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-xs font-bold cursor-pointer">
+          QR স্ক্যান / হাজিরা
+        </button>
+        <span id="admin-status-pill" class="hidden px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-bold">
           অ্যাডমিন সক্রিয়
         </span>
         <button type="button" id="btn-admin-login-top" onclick="openAdminLoginModal()"
-                class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm cursor-pointer">
+                class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold cursor-pointer">
           Admin Login
         </button>
         <button type="button" id="btn-admin-logout-top" onclick="logoutAdmin()"
-                class="hidden px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm cursor-pointer">
+                class="hidden px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
           Logout
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Admin Login Modal -->
-  <div id="admin-login-modal"
-       class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4 overflow-y-auto no-print">
-    <div class="bg-white w-full max-w-md rounded-2xl border border-slate-200 shadow-2xl p-5 space-y-4 my-auto">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="text-lg font-bold text-slate-900">অ্যাডমিন লগইন</h2>
-          <p class="text-xs text-slate-500">লগইন করলে অ্যাডমিন মেইন পেজ ও অপশন বাটনগুলো খুলবে</p>
-        </div>
-        <button type="button" onclick="closeAdminLoginModal()"
-                class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm cursor-pointer">
-          ✕
-        </button>
-      </div>
+  <!-- System Notice Toast -->
+  <div id="system-status-bar"
+       class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-2xl border border-slate-700 no-print">
+  </div>
 
-      <form id="admin-login-form" onsubmit="handleAdminLoginSubmit(event)" class="space-y-3">
+  <!-- SMS Toast Container -->
+  <div id="sms-toast-container" class="fixed bottom-4 right-4 z-40 no-print"></div>
+
+  <!-- Admin Login Modal -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-sm p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <h3 class="text-base font-bold text-slate-900">অ্যাডমিন লগইন</h3>
+        <button type="button" onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-slate-700 font-bold text-sm cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="handleAdminLoginSubmit(event)" class="space-y-3">
         <div>
-          <label for="admin-username" class="block text-xs font-semibold text-slate-700 mb-1">ইউজার / আইডি</label>
+          <label for="admin-username" class="block text-xs font-semibold text-slate-700 mb-1">ইউজারনেম</label>
           <input type="text" id="admin-username" required placeholder="admin"
-                 class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+                 class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
         </div>
         <div>
           <label for="admin-password" class="block text-xs font-semibold text-slate-700 mb-1">পাসওয়ার্ড</label>
-          <input type="password" id="admin-password" required placeholder="••••"
-                 class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          <input type="password" id="admin-password" required placeholder="1234"
+                 class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
         </div>
-        <p class="text-[11px] text-slate-500 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-          ডেমো: ইউজার <strong>admin</strong> • পাসওয়ার্ড <strong>1234</strong>
-        </p>
-        <div class="flex items-center justify-end gap-2 pt-1">
-          <button type="button" onclick="closeAdminLoginModal()"
-                  class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
-            বাতিল
-          </button>
-          <button type="submit"
-                  class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white cursor-pointer">
-            লগইন
-          </button>
-        </div>
+        <button type="submit"
+                class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer">
+          লগইন করুন
+        </button>
       </form>
     </div>
   </div>
 
-  <!-- Student QR Code Modal -->
-  <div id="student-qr-modal"
-       class="hidden fixed inset-0 z-50 bg-slate-950/65 flex items-center justify-center p-4 overflow-y-auto no-print">
-    <div class="bg-white w-full max-w-md rounded-2xl border border-slate-200 shadow-2xl p-5 space-y-4 my-auto">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+  <!-- Student QR Code Modal (Photo directly above QR Code + 4:00 PM school closure status) -->
+  <div id="student-qr-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-sm p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
         <div>
-          <h3 id="qr-modal-student-name" class="text-base sm:text-lg font-bold text-slate-900">শিক্ষার্থীর QR কোড</h3>
+          <h3 id="qr-modal-student-name" class="text-base font-bold text-slate-900">শিক্ষার্থীর নাম</h3>
           <p id="qr-modal-student-meta" class="text-xs text-slate-500">রোল • শ্রেণি • আইডি</p>
         </div>
-        <button type="button" onclick="closeStudentQrModal()"
-                class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm cursor-pointer">
-          ✕
-        </button>
+        <button type="button" onclick="closeStudentQrModal()" class="text-slate-400 hover:text-slate-700 font-bold text-sm cursor-pointer">✕</button>
       </div>
 
-      <div id="qr-modal-capture-box" class="rounded-2xl border-2 border-emerald-700/20 bg-emerald-50/40 p-4 flex flex-col items-center text-center space-y-3">
-        <div id="qr-code-render-area" class="p-3 bg-white rounded-xl border border-slate-200 shadow-sm flex items-center justify-center min-h-[184px] min-w-[184px]"></div>
-        <div class="space-y-0.5">
-          <p id="qr-modal-code-label" class="text-xs font-bold text-emerald-900">PEHS-101</p>
-          <p class="text-[11px] text-slate-500">বিকাল ৪:০০টার পর QR দেখালে "স্কুল ছুটি হয়েছে" দেখাবে</p>
-        </div>
+      <!-- Capture box: Student picture directly above QR code -->
+      <div id="qr-modal-capture-box" class="rounded-2xl border-2 border-emerald-700/25 bg-emerald-50/40 p-4 flex flex-col items-center space-y-2.5">
+        <div id="qr-student-photo-above" class="flex flex-col items-center justify-center"></div>
+        <div id="qr-code-render-area" class="p-2.5 bg-white rounded-xl border border-slate-200 shadow-sm flex items-center justify-center"></div>
+        <p id="qr-modal-code-label" class="text-xs font-bold text-emerald-950"></p>
       </div>
 
-      <div id="qr-modal-live-status" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
-        QR কোড শো করালে হাজিরা বা ছুটির সময় এখানে আপডেট হবে।
-      </div>
+      <div id="qr-modal-live-status" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700"></div>
 
-      <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+      <div class="grid grid-cols-2 gap-2">
         <button type="button" onclick="triggerCurrentStudentQrAttendance()"
-                class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
-          QR শো করান (হাজিরা/ছুটি)
+                class="py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+          QR শো / স্ক্যান করুন
         </button>
         <button type="button" onclick="downloadCurrentStudentQrPng()"
-                class="px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer">
-          QR ডাউনলোড (PNG)
+                class="py-2 px-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer">
+          ছবি সহ QR ডাউনলোড
         </button>
       </div>
     </div>
-  </div>
-
-  <!-- SMS Toast Container -->
-  <div id="sms-toast-container" class="fixed top-24 right-3 z-50 flex flex-col items-end pointer-events-none no-print"></div>
-
-  <!-- System Notice Bar -->
-  <div id="system-status-bar"
-       class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl no-print">
   </div>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
 
-    <!-- Top Quick Action Strip -->
-    <div class="flex flex-wrap items-center gap-2 no-print">
-      <button type="button" onclick="switchTopSection('portal')" id="quick-btn-portal"
-              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow-sm cursor-pointer">
-        অভিভাবক পোর্টাল
-      </button>
-      <button type="button" onclick="handleAttendanceQuickAction()" id="quick-btn-attendance"
-              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer">
-        অ্যাডমিন প্যানেল
-      </button>
-      <button type="button" onclick="switchTopSection('demo')" id="quick-btn-demo"
-              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-sm cursor-pointer">
-        ব্যানার/সিস্টেম ডেমো
-      </button>
-    </div>
-
-    <!-- ==================== ADMIN MAIN WORKSPACE WITH SEPARATE OPTION BUTTONS ==================== -->
-    <section id="section-admin-workspace" class="hidden space-y-6">
-      <div class="rounded-2xl bg-gradient-to-r from-slate-900 via-emerald-900 to-teal-900 text-white p-5 sm:p-7 shadow-lg">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div class="space-y-1">
-            <span class="inline-block text-xs bg-white/15 px-3 py-1 rounded-full text-emerald-200 font-semibold">
-              অ্যাডমিন মেইন প্যানেল • আলাদা বাটনে অপশন চালু করুন
-            </span>
-            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold">
-              অ্যাডমিন কন্ট্রোল ও ম্যানেজমেন্ট প্যানেল
-            </h2>
-            <p class="text-xs sm:text-sm text-emerald-100">
-              নিচের বাটনগুলোতে ক্লিক করে স্ক্যান হাজিরা, রেজাল্ট আপলোড, শিক্ষার্থী তথ্য আপলোড, শিক্ষার্থী তালিকা, শিক্ষক তথ্য আপলোড বা তারিখভিত্তিক রেকর্ড চালু করুন
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 shrink-0 no-print">
-            <button type="button" onclick="switchTopSection('portal')"
-                    class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm border border-white/20 cursor-pointer">
-              ← অভিভাবক পোর্টালে যান
-            </button>
-            <button type="button" onclick="logoutAdmin()"
-                    class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm cursor-pointer">
-              Logout
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Separate Admin Option Buttons -->
-      <div id="admin-option-buttons-bar" class="bg-white p-2.5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap gap-2 no-print">
+    <!-- ==================== ADMIN WORKSPACE SECTION ==================== -->
+    <section id="section-admin-workspace" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm flex flex-wrap gap-2 no-print">
         <button type="button" id="admin-btn-scan" onclick="openAdminOption('scan')"
                 class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow-sm cursor-pointer">
-          স্ক্যান হাজিরা
+          QR / কোড স্ক্যান হাজিরা
         </button>
         <button type="button" id="admin-btn-result" onclick="openAdminOption('result')"
                 class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
@@ -248,7 +163,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-lg font-bold text-slate-800">শিক্ষার্থী ও শিক্ষক স্ক্যান হাজিরা</h3>
-              <p class="text-xs text-slate-500">QR/Barcode স্ক্যান করুন অথবা রোল/আইডি (যেমন: 101, PEHS-101, T-01) লিখে স্ক্যান করুন • বিকাল ৪টার পর "স্কুল ছুটি হয়েছে" দেখাবে</p>
+              <p class="text-xs text-slate-500">QR/Barcode স্ক্যান করুন অথবা রোল/আইডি (যেমন: 101, PEHS-101, T-01) লিখে স্ক্যান করুন • বিকাল ৪টার পর Present শিক্ষার্থীদের "স্কুল ছুটি হয়েছে" দেখাবে</p>
             </div>
             <button type="button" id="btn-toggle-camera" onclick="toggleCameraScanner()"
                     class="px-3.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer no-print">
@@ -294,7 +209,7 @@
             </div>
           </div>
           <div class="text-[11px] text-slate-500 bg-emerald-50/70 border border-emerald-100 p-3 rounded-xl">
-            বিকাল <strong>৪:০০টার</strong> পর QR কোড শো/স্ক্যান করলে <strong>স্কুল ছুটি হয়েছে</strong> দেখাবে; আগে ছুটি নিলে <strong>কখন ছুটি নিয়েছে</strong> তা দেখাবে।
+            বিকাল <strong>৪:০০টার</strong> পর Present শিক্ষার্থীর QR কোড শো/স্ক্যান করলে <strong>স্কুল ছুটি হয়েছে</strong> দেখাবে; আগে ছুটি নিলে <strong>কখন ছুটি নিয়েছে</strong> তা দেখাবে।
           </div>
         </div>
       </div>
@@ -566,7 +481,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
             <h3 class="text-lg sm:text-xl font-bold text-slate-800">শিক্ষার্থী তালিকা (অ্যাডমিন)</h3>
-            <p class="text-xs text-slate-500">প্রতিটি শিক্ষার্থীর QR কোড দেখুন ও শো করান — বিকাল ৪টার পর QR দেখালে "স্কুল ছুটি হয়েছে" দেখাবে</p>
+            <p class="text-xs text-slate-500">প্রতিটি শিক্ষার্থীর QR কোড দেখুন ও শো করান — বিকাল ৪টার পর Present শিক্ষার্থীর QR দেখালে "স্কুল ছুটি হয়েছে" দেখাবে</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <select id="admin-student-list-class" onchange="renderAdminStudentListPanel()"
@@ -806,7 +721,7 @@
               প্যানাসিয়া এডুকেয়ার হোম স্কুল • শিমুলবাড়ী, জলঢাকা, নীলফামারী • 01780840847
             </span>
             <h2 class="text-xl sm:text-2xl md:text-3xl font-bold">
-              প্যানাসিয়া এডুকেয়ার হোম স্কুল
+              প্যানাসিয়া এডুকেয়ার হোম স্কুল — ডিজিটাল পোর্টাল
             </h2>
             <p class="text-xs sm:text-sm text-emerald-100">
               প্রধান শিক্ষক: মো: আমজাদ হোসেন • আজকের হাজিরা, বেতন ও বকেয়া, নোটিশ, রেজাল্ট ও ভর্তি আবেদন
@@ -1247,6 +1162,22 @@
       }
       const initial = escapeHtml(String(person?.name || badgeText).replace(/^(মো:|মোছা:)\s*/, '').charAt(0) || badgeText);
       return `<div class="${sizeClass} rounded-xl border border-slate-200 bg-emerald-50 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">${initial}</div>`;
+    }
+
+    function renderStudentPhotoAboveQrHtml(student) {
+      const hasPhoto = Boolean(String(student?.photo || '').trim());
+      if (hasPhoto) {
+        return `
+          <img src="${escapeHtml(student.photo)}" alt="${escapeHtml(student.name)}"
+               class="w-20 h-20 rounded-2xl object-cover border-2 border-emerald-700 shadow-sm bg-white" />
+        `;
+      }
+      const initial = escapeHtml(String(student?.name || 'S').replace(/^(মো:|মোছা:)\s*/, '').charAt(0) || 'S');
+      return `
+        <div class="w-20 h-20 rounded-2xl border-2 border-dashed border-emerald-600/50 bg-emerald-100 text-emerald-900 font-bold text-2xl flex items-center justify-center shadow-sm">
+          ${initial}
+        </div>
+      `;
     }
 
     function readResizedImageDataUrl(file, callback) {
@@ -1695,6 +1626,27 @@
     }
 
     /* ==================== QR CODE MODAL & ATTENDANCE / LEAVE LOGIC ==================== */
+    function refreshQrModalLiveStatus(student) {
+      const liveBox = document.getElementById('qr-modal-live-status');
+      if (!student || !liveBox) return;
+
+      const rec = student.attendanceByDate?.[getTodayKey()];
+      if (rec?.status === 'out') {
+        liveBox.className = 'p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900';
+        liveBox.textContent = `ইতিমধ্যে ছুটি নিয়েছে • ছুটি নেওয়ার সময়: ${rec.outTime || '-'}`;
+      } else if (rec?.status === 'in') {
+        liveBox.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-900';
+        liveBox.textContent = isSchoolClosedAfterFourPm()
+          ? `আজ Present আছে • এখন বিকাল ৪:০০টার পর — "QR শো / স্ক্যান করুন" চাপলে "স্কুল ছুটি হয়েছে" দেখাবে`
+          : `আজ উপস্থিত আছে • প্রবেশ সময়: ${rec.inTime || '-'}`;
+      } else {
+        liveBox.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700';
+        liveBox.textContent = isSchoolClosedAfterFourPm()
+          ? 'এখন বিকাল ৪:০০টার পর — QR শো করালে "স্কুল ছুটি হয়েছে" দেখাবে।'
+          : 'QR শো করালে উপস্থিত হিসেবে রেকর্ড হবে।';
+      }
+    }
+
     function openStudentQrModal(studentId) {
       if (!isAdminLoggedIn) { openAdminLoginModal(); return; }
       const student = appState.students.find((s) => s.id === studentId);
@@ -1704,6 +1656,9 @@
       document.getElementById('qr-modal-student-name').textContent = student.name;
       document.getElementById('qr-modal-student-meta').textContent = `রোল: ${toBanglaDigits(student.roll)} • ${student.className} • আইডি: ${student.id}`;
       document.getElementById('qr-modal-code-label').textContent = `QR কোড: ${student.id} (রোল ${toBanglaDigits(student.roll)})`;
+
+      const photoAboveEl = document.getElementById('qr-student-photo-above');
+      if (photoAboveEl) photoAboveEl.innerHTML = renderStudentPhotoAboveQrHtml(student);
 
       const qrArea = document.getElementById('qr-code-render-area');
       qrArea.innerHTML = '';
@@ -1721,22 +1676,7 @@
         qrArea.innerHTML = `<div class="text-xs font-bold text-slate-800 p-4">${escapeHtml(student.id)}</div>`;
       }
 
-      const today = getTodayKey();
-      const rec = student.attendanceByDate?.[today];
-      const liveBox = document.getElementById('qr-modal-live-status');
-      if (rec?.status === 'out') {
-        liveBox.className = 'p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900';
-        liveBox.textContent = `ইতিমধ্যে ছুটি নিয়েছে • ছুটি নেওয়ার সময়: ${rec.outTime || '-'}`;
-      } else if (rec?.status === 'in') {
-        liveBox.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-900';
-        liveBox.textContent = `আজ উপস্থিত আছে • প্রবেশ সময়: ${rec.inTime || '-'}`;
-      } else {
-        liveBox.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700';
-        liveBox.textContent = isSchoolClosedAfterFourPm()
-          ? 'এখন বিকাল ৪:০০টার পর — QR শো করালে "স্কুল ছুটি হয়েছে" দেখাবে।'
-          : 'QR শো করালে উপস্থিত হিসেবে রেকর্ড হবে।';
-      }
-
+      refreshQrModalLiveStatus(student);
       document.getElementById('student-qr-modal').classList.remove('hidden');
     }
 
@@ -1752,17 +1692,7 @@
       if (!student) return;
       processUnifiedScan(student.id);
       const updated = appState.students.find((s) => s.id === activeQrStudentId);
-      const rec = updated?.attendanceByDate?.[getTodayKey()];
-      const liveBox = document.getElementById('qr-modal-live-status');
-      if (rec && liveBox) {
-        if (rec.status === 'out') {
-          liveBox.className = 'p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900';
-          liveBox.textContent = `স্কুল ছুটি হয়েছে • ছুটি নেওয়ার সময়: ${rec.outTime || '-'}`;
-        } else {
-          liveBox.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900';
-          liveBox.textContent = `Present (উপস্থিত) • প্রবেশ সময়: ${rec.inTime || '-'}`;
-        }
-      }
+      refreshQrModalLiveStatus(updated);
     }
 
     async function downloadCurrentStudentQrPng() {
@@ -1780,7 +1710,7 @@
           document.body.appendChild(link);
           link.click();
           link.remove();
-          showSystemNotice(`${student.name}-এর QR কোড ডাউনলোড হয়েছে।`);
+          showSystemNotice(`${student.name}-এর ছবি সহ QR কোড ডাউনলোড হয়েছে।`);
           return;
         } catch (e) {}
       }
@@ -2760,7 +2690,6 @@
         student.attendanceByDate = student.attendanceByDate || {};
         const cur = student.attendanceByDate[today] || { status: 'none', inTime: null, outTime: null };
 
-        // Case 1: Already took leave / left earlier today -> show when leave was taken
         if (cur.status === 'out') {
           const leaveTime = cur.outTime || 'রেকর্ড করা সময় নেই';
           updateLastScanCard(`
@@ -2775,7 +2704,6 @@
           return;
         }
 
-        // Case 2: School closed after 4:00 PM -> mark leave / school closed
         if (afterFourPm) {
           cur.status = 'out';
           if (!cur.inTime) cur.inTime = 'সকাল ০৯:০০ AM';
@@ -2804,7 +2732,6 @@
           return;
         }
 
-        // Case 3: Before 4:00 PM
         if (cur.status === 'none') {
           cur.status = 'in';
           cur.inTime = timeStr;
