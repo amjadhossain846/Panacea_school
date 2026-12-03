@@ -24,12 +24,17 @@
   <!-- Top Header -->
   <header class="bg-emerald-950 text-white shadow-md sticky top-0 z-30 no-print">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 font-bold flex items-center justify-center text-sm shadow">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-amber-400 text-slate-950 font-bold flex items-center justify-center text-base shadow shrink-0">
           PEHS
         </div>
         <div>
-          <h1 class="text-sm sm:text-base font-bold leading-tight">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h1>
+          <p class="text-[11px] sm:text-xs font-semibold text-amber-300 tracking-wide leading-tight">
+            বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়
+          </p>
+          <h1 class="text-lg sm:text-xl md:text-2xl font-bold leading-tight text-white">
+            প্যানাসিয়া এডুকেয়ার হোম স্কুল
+          </h1>
           <p class="text-[11px] text-emerald-200">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
         </div>
       </div>
@@ -105,6 +110,10 @@
 
       <!-- Capture box: Student picture directly above QR code -->
       <div id="qr-modal-capture-box" class="rounded-2xl border-2 border-emerald-700/25 bg-emerald-50/40 p-4 flex flex-col items-center space-y-2.5">
+        <div class="text-center">
+          <p class="text-[10px] font-semibold text-emerald-700">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
+          <p class="text-xs font-bold text-emerald-950">প্যানাসিয়া এডুকেয়ার হোম স্কুল</p>
+        </div>
         <div id="qr-student-photo-above" class="flex flex-col items-center justify-center"></div>
         <div id="qr-code-render-area" class="p-2.5 bg-white rounded-xl border border-slate-200 shadow-sm flex items-center justify-center"></div>
         <p id="qr-modal-code-label" class="text-xs font-bold text-emerald-950"></p>
@@ -717,14 +726,14 @@
       <div class="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-800 to-teal-900 text-white p-5 sm:p-7 shadow-lg">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div class="space-y-1.5">
-            <span class="inline-block text-xs bg-white/10 px-3 py-1 rounded-full text-amber-200 font-semibold">
-              প্যানাসিয়া এডুকেয়ার হোম স্কুল • শিমুলবাড়ী, জলঢাকা, নীলফামারী • 01780840847
-            </span>
-            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold">
-              প্যানাসিয়া এডুকেয়ার হোম স্কুল — ডিজিটাল পোর্টাল
+            <p class="text-xs sm:text-sm font-bold text-amber-300 tracking-wide">
+              বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়
+            </p>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white">
+              প্যানাসিয়া এডুকেয়ার হোম স্কুল
             </h2>
-            <p class="text-xs sm:text-sm text-emerald-100">
-              প্রধান শিক্ষক: মো: আমজাদ হোসেন • আজকের হাজিরা, বেতন ও বকেয়া, নোটিশ, রেজাল্ট ও ভর্তি আবেদন
+            <p class="text-xs sm:text-sm text-emerald-100 pt-0.5">
+              শিমুলবাড়ী, জলঢাকা, নীলফামারী • প্রধান শিক্ষক: মো: আমজাদ হোসেন • 01780840847
             </p>
           </div>
           <div class="flex flex-wrap gap-2 shrink-0">
@@ -1005,6 +1014,7 @@
   </main>
 
   <footer class="bg-white border-t border-slate-200 py-4 px-3 sm:px-6 text-center text-xs text-slate-500 no-print">
+    <p class="font-bold text-emerald-800 mb-0.5">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
     প্যানাসিয়া এডুকেয়ার হোম স্কুল • শিমুলবাড়ী, জলঢাকা, নীলফামারী • প্রধান শিক্ষক: মো: আমজাদ হোসেন • 01780840847
   </footer>
 
@@ -2236,7 +2246,8 @@
         <div class="space-y-3 max-w-3xl">
           <div id="marksheet-capture-card-${escapeHtml(student.id)}" class="rounded-2xl border-2 border-emerald-700/30 bg-white shadow-md overflow-hidden">
             <div class="bg-emerald-900 text-white p-4 sm:p-5 text-center space-y-1">
-              <h4 class="text-lg sm:text-xl font-bold">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h4>
+              <p class="text-xs font-semibold text-amber-300">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
+              <h4 class="text-xl sm:text-2xl font-bold">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h4>
               <p class="text-xs text-emerald-200">শিমুলবাড়ী, জলঢাকা, নীলফামারী • প্রধান শিক্ষক: মো: আমজাদ হোসেন</p>
               <div class="pt-1">
                 <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-bold">
@@ -2341,7 +2352,8 @@
     body { font-family: 'Hind Siliguri', sans-serif; margin: 28px; color: #0f172a; }
     .box { border: 2px solid #047857; border-radius: 10px; overflow: hidden; max-width: 760px; margin: auto; }
     .head { background: #064e3b; color: #fff; padding: 16px; text-align: center; }
-    .head h1 { margin: 0; font-size: 22px; }
+    .head .slogan { margin: 0 0 2px; font-size: 13px; color: #fcd34d; font-weight: 600; }
+    .head h1 { margin: 0; font-size: 24px; }
     .head p { margin: 4px 0 0; font-size: 13px; color: #a7f3d0; }
     .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 14px 18px; background: #ecfdf5; border-bottom: 1px solid #cbd5e1; font-size: 14px; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -2356,6 +2368,7 @@
 <body>
   <div class="box">
     <div class="head">
+      <div class="slogan">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</div>
       <h1>প্যানাসিয়া এডুকেয়ার হোম স্কুল</h1>
       <p>শিমুলবাড়ী, জলঢাকা, নীলফামারী • RESULT SHEET (${escapeHtml(student.examName || 'বার্ষিক পরীক্ষা ২০২৬')})</p>
     </div>
@@ -3041,7 +3054,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     body { font-family: 'Hind Siliguri', sans-serif; margin: 24px; color: #0f172a; }
-    h1 { margin: 0; font-size: 20px; color: #064e3b; }
+    .slogan { font-size: 13px; color: #b45309; font-weight: 700; margin: 0; }
+    h1 { margin: 2px 0 0; font-size: 22px; color: #064e3b; }
     p { margin: 4px 0 14px; font-size: 13px; color: #475569; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; }
@@ -3051,6 +3065,7 @@
   </style>
 </head>
 <body>
+  <div class="slogan">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</div>
   <h1>প্যানাসিয়া এডুকেয়ার হোম স্কুল — ${labelBn} হাজিরা রিপোর্ট</h1>
   <p>তারিখ: ${escapeHtml(formatDateBn(dateKey))} • প্রধান শিক্ষক: মো: আমজাদ হোসেন</p>
   <table>
@@ -3186,7 +3201,8 @@
   <style>
     body { font-family: 'Hind Siliguri', sans-serif; margin: 28px; color: #0f172a; }
     .header { border-bottom: 2px solid #047857; padding-bottom: 12px; margin-bottom: 18px; }
-    .school-name { font-size: 22px; font-weight: 700; color: #064e3b; margin: 0; }
+    .slogan { font-size: 13px; font-weight: 700; color: #b45309; margin: 0 0 2px; }
+    .school-name { font-size: 24px; font-weight: 700; color: #064e3b; margin: 0; }
     .school-meta { font-size: 13px; color: #475569; margin-top: 4px; }
     .date-badge { display: inline-block; background: #d1fae5; color: #065f46; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
     .notice-title { font-size: 20px; font-weight: 700; margin: 0 0 12px; }
@@ -3197,6 +3213,7 @@
 </head>
 <body>
   <div class="header">
+    <p class="slogan">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
     <h1 class="school-name">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h1>
     <p class="school-meta">শিমুলবাড়ী, জলঢাকা, নীলফামারী • প্রধান শিক্ষক: মো: আমজাদ হোসেন • 01780840847</p>
   </div>
