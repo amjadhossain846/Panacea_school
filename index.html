@@ -93,7 +93,7 @@
     </div>
   </div>
 
-  <!-- Student QR Code Modal (Photo directly above QR Code + 4:00 PM school closure status) -->
+  <!-- Student QR Code Modal -->
   <div id="student-qr-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-sm p-5 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
@@ -104,7 +104,6 @@
         <button type="button" onclick="closeStudentQrModal()" class="text-slate-400 hover:text-slate-700 font-bold text-sm cursor-pointer">✕</button>
       </div>
 
-      <!-- Capture box: Student picture directly above QR code -->
       <div id="qr-modal-capture-box" class="rounded-2xl border-2 border-emerald-700/25 bg-emerald-50/40 p-4 flex flex-col items-center space-y-2.5">
         <div class="text-center">
           <p class="text-[10px] font-semibold text-emerald-700">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
@@ -130,7 +129,7 @@
     </div>
   </div>
 
-  <!-- Teacher QR Code Modal (Photo directly above QR Code + Attendance / Leave trigger) -->
+  <!-- Teacher QR Code Modal -->
   <div id="teacher-qr-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-sm p-5 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
@@ -141,7 +140,6 @@
         <button type="button" onclick="closeTeacherQrModal()" class="text-slate-400 hover:text-slate-700 font-bold text-sm cursor-pointer">✕</button>
       </div>
 
-      <!-- Capture box: Teacher picture directly above QR code -->
       <div id="tqr-modal-capture-box" class="rounded-2xl border-2 border-indigo-700/25 bg-indigo-50/40 p-4 flex flex-col items-center space-y-2.5">
         <div class="text-center">
           <p class="text-[10px] font-semibold text-indigo-700">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
@@ -199,59 +197,131 @@
         </button>
       </div>
 
-      <!-- OPTION 1 PANEL: SCAN ATTENDANCE -->
-      <div id="admin-panel-scan" class="admin-option-panel grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-lg font-bold text-slate-800">শিক্ষার্থী ও শিক্ষক স্ক্যান হাজিরা</h3>
-              <p class="text-xs text-slate-500">QR/Barcode স্ক্যান করুন অথবা রোল/আইডি (যেমন: 101, PEHS-101, T-01) লিখে স্ক্যান করুন • বিকাল ৪টার পর Present শিক্ষার্থীদের "স্কুল ছুটি হয়েছে" দেখাবে</p>
+      <!-- OPTION 1 PANEL: SCAN ATTENDANCE + EARLY DISMISSAL + SPECIAL HOLIDAY MANAGER -->
+      <div id="admin-panel-scan" class="admin-option-panel space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-slate-800">শিক্ষার্থী ও শিক্ষক স্ক্যান হাজিরা</h3>
+                <p class="text-xs text-slate-500">সাপ্তাহিক ছুটি শুধু শুক্রবার • বিকাল ৪:০০টার পর QR ছাড়াই স্কুল ছুটি • ৪টার আগে ছুটি নিলে QR দেখালে "ছুটি নিয়েছে" দেখাবে</p>
+              </div>
+              <button type="button" id="btn-toggle-camera" onclick="toggleCameraScanner()"
+                      class="px-3.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer no-print">
+                ক্যামেরা স্ক্যান চালু/বন্ধ
+              </button>
             </div>
-            <button type="button" id="btn-toggle-camera" onclick="toggleCameraScanner()"
-                    class="px-3.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer no-print">
-              ক্যামেরা স্ক্যান চালু/বন্ধ
-            </button>
+
+            <!-- Early School Dismissal Controls (Before 4:00 PM) -->
+            <div class="rounded-xl border border-amber-300 bg-amber-50/70 p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 no-print">
+              <div class="space-y-0.5">
+                <p id="early-dismissal-status-text" class="text-xs sm:text-sm font-bold text-amber-950">
+                  ৪:০০টার আগে স্কুল ছুটি: বন্ধ (স্বাভাবিক সময়সূচি চালু)
+                </p>
+                <p class="text-[11px] text-amber-800">
+                  কোনো দিন ৪:০০টার আগেই স্কুল ছুটি হলে নিচের বাটনে চাপলে সবাইকে "স্কুল ছুটি হয়েছে" দেখাবে।
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2 shrink-0">
+                <button type="button" id="btn-declare-early-dismissal" onclick="declareEarlySchoolDismissal()"
+                        class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm cursor-pointer">
+                  ৪:০০টার আগেই স্কুল ছুটি ঘোষণা করুন
+                </button>
+                <button type="button" id="btn-cancel-early-dismissal" onclick="cancelEarlySchoolDismissal()"
+                        class="hidden px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
+                  ছুটি বাতিল করুন
+                </button>
+              </div>
+            </div>
+
+            <form onsubmit="handleAdminScanSubmit(event)" class="flex flex-col sm:flex-row gap-2.5 no-print">
+              <input type="text" id="admin-scan-input" required
+                     placeholder="স্ক্যান কোড বা রোল / শিক্ষক আইডি লিখুন (যেমন: 101 বা T-01)..."
+                     class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              <button type="submit"
+                      class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer">
+                স্ক্যান হাজিরা দিন
+              </button>
+            </form>
+
+            <div id="camera-scanner-box" class="hidden rounded-xl border border-slate-300 bg-slate-950 p-3 space-y-2 no-print">
+              <div class="flex items-center justify-between text-xs text-slate-200">
+                <span>ক্যামেরা স্ক্যানার প্রিভিউ</span>
+                <button type="button" onclick="stopCameraScanner()" class="text-rose-400 font-bold cursor-pointer">বন্ধ করুন</button>
+              </div>
+              <video id="camera-video" autoplay playsinline class="w-full max-h-60 rounded-lg bg-black object-cover"></video>
+              <p id="camera-scan-hint" class="text-[11px] text-emerald-300">
+                QR কোড ক্যামেরার সামনে ধরুন অথবা নিচের কুইক বাটন ব্যবহার করুন।
+              </p>
+            </div>
+
+            <div class="space-y-2 pt-1 no-print">
+              <p class="text-xs font-bold text-slate-700">দ্রুত শিক্ষার্থী স্ক্যান (রোল):</p>
+              <div id="admin-quick-student-buttons" class="flex flex-wrap gap-1.5"></div>
+
+              <p class="text-xs font-bold text-slate-700 pt-1">দ্রুত শিক্ষক স্ক্যান (আইডি):</p>
+              <div id="admin-quick-teacher-buttons" class="flex flex-wrap gap-1.5"></div>
+            </div>
           </div>
 
-          <form onsubmit="handleAdminScanSubmit(event)" class="flex flex-col sm:flex-row gap-2.5 no-print">
-            <input type="text" id="admin-scan-input" required
-                   placeholder="স্ক্যান কোড বা রোল / শিক্ষক আইডি লিখুন (যেমন: 101 বা T-01)..."
-                   class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-            <button type="submit"
-                    class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer">
-              স্ক্যান হাজিরা দিন
-            </button>
-          </form>
-
-          <div id="camera-scanner-box" class="hidden rounded-xl border border-slate-300 bg-slate-950 p-3 space-y-2 no-print">
-            <div class="flex items-center justify-between text-xs text-slate-200">
-              <span>ক্যামেরা স্ক্যানার প্রিভিউ</span>
-              <button type="button" onclick="stopCameraScanner()" class="text-rose-400 font-bold cursor-pointer">বন্ধ করুন</button>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="text-base font-bold text-slate-800">সর্বশেষ স্ক্যান স্ট্যাটাস</h3>
+              <div id="last-scan-card" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-600">
+                এখনো কোনো স্ক্যান করা হয়নি। রোল বা শিক্ষক আইডি স্ক্যান করলে বিস্তারিত এখানে দেখাবে।
+              </div>
             </div>
-            <video id="camera-video" autoplay playsinline class="w-full max-h-60 rounded-lg bg-black object-cover"></video>
-            <p id="camera-scan-hint" class="text-[11px] text-emerald-300">
-              QR কোড ক্যামেরার সামনে ধরুন অথবা নিচের কুইক বাটন ব্যবহার করুন।
-            </p>
-          </div>
-
-          <div class="space-y-2 pt-1 no-print">
-            <p class="text-xs font-bold text-slate-700">দ্রুত শিক্ষার্থী স্ক্যান (রোল):</p>
-            <div id="admin-quick-student-buttons" class="flex flex-wrap gap-1.5"></div>
-
-            <p class="text-xs font-bold text-slate-700 pt-1">দ্রুত শিক্ষক স্ক্যান (আইডি):</p>
-            <div id="admin-quick-teacher-buttons" class="flex flex-wrap gap-1.5"></div>
+            <div class="text-[11px] text-slate-600 bg-emerald-50/80 border border-emerald-200 p-3 rounded-xl space-y-1">
+              <p>• <strong>শুক্রবার:</strong> সাপ্তাহিক ছুটি (শুধু শুক্রবার ছুটি থাকবে)।</p>
+              <p>• <strong>বিকাল ৪:০০টার পর:</strong> QR ছাড়াই পোর্টালে <strong>স্কুল ছুটি হয়েছে</strong> দেখাবে।</p>
+              <p>• <strong>৪টার আগে ছুটি নিলে:</strong> QR দেখালে <strong>ছুটি নিয়েছে</strong> দেখাবে।</p>
+            </div>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
-          <div class="space-y-2">
-            <h3 class="text-base font-bold text-slate-800">সর্বশেষ স্ক্যান স্ট্যাটাস</h3>
-            <div id="last-scan-card" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-600">
-              এখনো কোনো স্ক্যান করা হয়নি। রোল বা শিক্ষক আইডি স্ক্যান করলে বিস্তারিত এখানে দেখাবে।
+        <!-- Special / Unexpected School Closure Manager (Beyond Weekly Friday Holiday) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h4 class="text-base sm:text-lg font-bold text-slate-800">বিশেষ / আকস্মিক স্কুল বন্ধ ব্যবস্থাপনা (শুক্রবার ছাড়া অন্যান্য দিন)</h4>
+              <p class="text-xs text-slate-500">দুর্যোগ, শোক, সরকারি/বিশেষ ছুটি বা অন্য কোনো কারণে কোনো দিন স্কুল বন্ধ থাকলে তারিখ ও কারণ সেভ করুন — পোর্টালে ও নোটিশে স্বয়ংক্রিয়ভাবে দেখাবে ও হাজিরা বন্ধ থাকবে</p>
             </div>
+            <span id="special-holidays-count-badge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">
+              ০টি বিশেষ বন্ধের দিন
+            </span>
           </div>
-          <div class="text-[11px] text-slate-500 bg-emerald-50/70 border border-emerald-100 p-3 rounded-xl">
-            বিকাল <strong>৪:০০টার</strong> পর Present শিক্ষার্থীর QR কোড শো/স্ক্যান করলে <strong>স্কুল ছুটি হয়েছে</strong> দেখাবে; আগে ছুটি নিলে <strong>কখন ছুটি নিয়েছে</strong> তা দেখাবে।
+
+          <form onsubmit="handleAddSpecialHoliday(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+            <div>
+              <label for="holiday-date-input" class="block text-xs font-semibold text-slate-700 mb-1">বন্ধের তারিখ *</label>
+              <input type="date" id="holiday-date-input" required
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="holiday-reason-input" class="block text-xs font-semibold text-slate-700 mb-1">স্কুল বন্ধ থাকার কারণ *</label>
+              <input type="text" id="holiday-reason-input" required
+                     placeholder="যেমন: বৈরী আবহাওয়া / বিশেষ ছুটি / জরুরি রক্ষণাবেক্ষণ"
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+            </div>
+            <div>
+              <button type="submit"
+                      class="w-full py-2 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
+                স্কুল বন্ধ ঘোষণা সেভ করুন
+              </button>
+            </div>
+          </form>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
+                  <th class="py-2 px-3">তারিখ</th>
+                  <th class="py-2 px-3">কারণ</th>
+                  <th class="py-2 px-3 text-right">ব্যবস্থা</th>
+                </tr>
+              </thead>
+              <tbody id="special-holidays-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -268,7 +338,6 @@
           </span>
         </div>
 
-        <!-- ONE-TABLE CLASS BULK MARKS ENTRY -->
         <div class="rounded-2xl border-2 border-emerald-700/25 bg-emerald-50/40 p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -331,7 +400,6 @@
           </div>
         </div>
 
-        <!-- SINGLE STUDENT MULTI-SUBJECT + CSV -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div class="lg:col-span-2 rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
             <h4 class="text-sm font-bold text-slate-900">আলাদাভাবে একক শিক্ষার্থীর রেজাল্ট আপলোড</h4>
@@ -365,7 +433,6 @@
                 </div>
               </div>
 
-              <!-- Dynamic Multi-Subject Rows -->
               <div class="space-y-2 pt-1">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="text-xs font-bold text-slate-800">বিষয়সমূহের নম্বর:</span>
@@ -374,7 +441,6 @@
                     + আরও বিষয় যোগ করুন
                   </button>
                 </div>
-
                 <div id="result-subject-rows-container" class="space-y-2"></div>
               </div>
 
@@ -385,7 +451,6 @@
             </form>
           </div>
 
-          <!-- CSV Bulk Upload Column -->
           <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between space-y-4">
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
@@ -523,7 +588,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
             <h3 class="text-lg sm:text-xl font-bold text-slate-800">শিক্ষার্থী তালিকা (অ্যাডমিন)</h3>
-            <p class="text-xs text-slate-500">প্রতিটি শিক্ষার্থীর QR কোড দেখুন ও শো করান — বিকাল ৪টার পর Present শিক্ষার্থীর QR দেখালে "স্কুল ছুটি হয়েছে" দেখাবে</p>
+            <p class="text-xs text-slate-500">৪টার আগে ছুটি নিয়ে চলে গেলে QR দেখালে "ছুটি নিয়েছে" দেখাবে; বিকাল ৪টার পর বা আগাম ছুটিতে "স্কুল ছুটি হয়েছে" দেখাবে</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <select id="admin-student-list-class" onchange="renderAdminStudentListPanel()"
@@ -773,6 +838,11 @@
         </div>
       </div>
 
+      <!-- Live Day / Closure / Holiday Banner (Automatic without QR) -->
+      <div id="portal-day-status-banner"
+           class="rounded-2xl border p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      </div>
+
       <div id="portal-tabs-bar" class="bg-white p-2 rounded-xl border border-slate-200 shadow-sm flex flex-wrap gap-2 no-print">
         <button type="button" id="ptab-attendance" onclick="openPortalTab('attendance', true)"
                 class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
@@ -803,11 +873,11 @@
         </div>
         <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
           <p class="text-xs text-slate-500">আজ উপস্থিত</p>
-          <p id="stat-present-today" class="text-2xl sm:text-3xl font-bold text-emerald-700 mt-1">৪ জন</p>
+          <p id="stat-present-today" class="text-2xl sm:text-3xl font-bold text-emerald-700 mt-1">০ জন</p>
         </div>
         <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
           <p class="text-xs text-slate-500">আজ অনুপস্থিত</p>
-          <p id="stat-absent-today" class="text-2xl sm:text-3xl font-bold text-rose-600 mt-1">২ জন</p>
+          <p id="stat-absent-today" class="text-2xl sm:text-3xl font-bold text-rose-600 mt-1">০ জন</p>
         </div>
         <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
           <p class="text-xs text-slate-500">মোট বকেয়া</p>
@@ -822,7 +892,7 @@
             <p class="text-xs text-slate-500">হাজিরা দেওয়ার ক্রমানুসারে শিক্ষার্থীদের সিরিয়াল দেখানো হচ্ছে</p>
           </div>
           <span id="attended-count-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
-            মোট হাজিরা: ৪ জন
+            মোট হাজিরা: ০ জন
           </span>
         </div>
 
@@ -1048,6 +1118,9 @@
     const STORAGE_KEY_TEACHERS = 'pehs_teachers_roster_v1';
     const STORAGE_KEY_SERIAL_IDS = 'pehs_attendance_serial_v1';
     const STORAGE_KEY_META = 'pehs_portal_meta_v1';
+    const STORAGE_KEY_SPECIAL_HOLIDAYS = 'pehs_special_holidays_v1';
+    const STORAGE_KEY_EARLY_DISMISSAL = 'pehs_early_dismissal_v1';
+
     const PUNCH_COOLDOWN_MS = 2500;
     const MAX_SMS_CARDS = 2;
     const lastPunchTimeMap = new Map();
@@ -1176,6 +1249,8 @@
       teachers: JSON.parse(JSON.stringify(initialTeachers)),
       attendanceSerialIds: [],
       savedRecordsByDate: {},
+      specialHolidays: [], // [{ date: 'YYYY-MM-DD', reason: '...' }]
+      earlyDismissalByDate: {}, // { 'YYYY-MM-DD': { declaredAt: '...' } }
       notices: [
         { id: 1, title: 'হাজিরা কার্ড ব্যবহার নির্দেশিকা', date: '2026-12-02', body: 'সকল শিক্ষার্থীকে নিয়মিত নিজ নিজ আইডি কার্ড সাথে আনতে হবে। সকাল ৮:৪৫-এর মধ্যে স্কুলে উপস্থিত থাকতে হবে।' },
         { id: 2, title: 'অভিভাবক সমাবেশ নোটিশ', date: '2026-12-01', body: 'আগামী শনিবার সকাল ১০টায় স্কুল প্রাঙ্গণে অভিভাবক সভা অনুষ্ঠিত হবে। সকল অভিভাবককে উপস্থিত থাকার জন্য অনুরোধ করা হলো।' },
@@ -1184,12 +1259,239 @@
       admissionCount: 1
     };
 
-    /* ==================== TIME & 4:00 PM SCHOOL CLOSURE RULE ==================== */
-    function isSchoolClosedAfterFourPm() {
-      const now = new Date();
-      return now.getHours() >= 16; // 4:00 PM (16:00) or later
+    /* ==================== DAY, FRIDAY HOLIDAY, SPECIAL HOLIDAY & 4:00 PM DISMISSAL RULES ==================== */
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
+    function isWeeklyFridayHoliday(dateKey = getTodayKey()) {
+      const parts = String(dateKey || '').split('-').map(Number);
+      if (parts.length !== 3 || !parts[0] || !parts[1] || !parts[2]) {
+        return new Date().getDay() === 5;
+      }
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      return dt.getDay() === 5; // ONLY Friday (5) is weekly holiday; Saturday (6) is open
+    }
+
+    function getSpecialHolidayForDate(dateKey = getTodayKey()) {
+      return (appState.specialHolidays || []).find((h) => h.date === dateKey) || null;
+    }
+
+    function isAnyHolidayOnDate(dateKey = getTodayKey()) {
+      if (isWeeklyFridayHoliday(dateKey)) {
+        return { isHoliday: true, reason: 'আজ শুক্রবার — সাপ্তাহিক ছুটি' };
+      }
+      const sp = getSpecialHolidayForDate(dateKey);
+      if (sp) {
+        return { isHoliday: true, reason: `আজ স্কুল বন্ধ • কারণ: ${sp.reason}` };
+      }
+      return { isHoliday: false, reason: '' };
+    }
+
+    function isEarlyDismissalDeclaredToday(dateKey = getTodayKey()) {
+      return Boolean(appState.earlyDismissalByDate?.[dateKey]);
+    }
+
+    function isFourPmOrLater() {
+      return new Date().getHours() >= 16; // 4:00 PM (16:00) or later
+    }
+
+    function isSchoolDismissedNow(dateKey = getTodayKey()) {
+      return isFourPmOrLater() || isEarlyDismissalDeclaredToday(dateKey);
+    }
+
+    function renderPortalDayStatusBanner() {
+      const banner = document.getElementById('portal-day-status-banner');
+      if (!banner) return;
+
+      const today = getTodayKey();
+      const holidayInfo = isAnyHolidayOnDate(today);
+
+      if (holidayInfo.isHoliday) {
+        banner.className = 'rounded-2xl border border-rose-300 bg-rose-50 text-rose-950 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2';
+        banner.innerHTML = `
+          <div>
+            <p class="text-sm sm:text-base font-bold text-rose-800">${escapeHtml(holidayInfo.reason)}</p>
+            <p class="text-xs text-rose-700">তারিখ: ${escapeHtml(formatDateBn(today))} • আজ স্কুল বন্ধ রয়েছে।</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-bold shrink-0 self-start sm:self-center">ছুটির দিন</span>
+        `;
+        return;
+      }
+
+      if (isSchoolDismissedNow(today)) {
+        const earlyRec = appState.earlyDismissalByDate?.[today];
+        const reasonText = earlyRec
+          ? `স্কুল ছুটি হয়েছে (কর্তৃপক্ষ ৪:০০টার আগেই ছুটি ঘোষণা করেছেন • সময়: ${earlyRec.declaredAt})`
+          : 'স্কুল ছুটি হয়েছে (বিকাল ৪:০০টা বেজে গেছে)';
+        banner.className = 'rounded-2xl border border-amber-300 bg-amber-50 text-amber-950 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2';
+        banner.innerHTML = `
+          <div>
+            <p class="text-sm sm:text-base font-bold text-amber-900">${escapeHtml(reasonText)}</p>
+            <p class="text-xs text-amber-800">তারিখ: ${escapeHtml(formatDateBn(today))} • আজকের স্কুল কার্যক্রম সমাপ্ত হয়েছে।</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-bold shrink-0 self-start sm:self-center">স্কুল ছুটি হয়েছে</span>
+        `;
+        return;
+      }
+
+      banner.className = 'rounded-2xl border border-emerald-200 bg-emerald-50/70 text-emerald-950 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2';
+      banner.innerHTML = `
+        <div>
+          <p class="text-sm sm:text-base font-bold text-emerald-900">আজ স্কুল খোলা আছে</p>
+          <p class="text-xs text-emerald-800">তারিখ: ${escapeHtml(formatDateBn(today))} • সাপ্তাহিক ছুটি শুধু শুক্রবার • বিকাল ৪:০০টায় স্বয়ংক্রিয়ভাবে স্কুল ছুটি দেখানো হবে।</p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-bold shrink-0 self-start sm:self-center">স্কুল চালু</span>
+      `;
+    }
+
+    function renderEarlyDismissalAdminUI() {
+      const statusEl = document.getElementById('early-dismissal-status-text');
+      const declareBtn = document.getElementById('btn-declare-early-dismissal');
+      const cancelBtn = document.getElementById('btn-cancel-early-dismissal');
+      const today = getTodayKey();
+      const earlyRec = appState.earlyDismissalByDate?.[today];
+
+      if (earlyRec) {
+        if (statusEl) statusEl.textContent = `৪:০০টার আগে স্কুল ছুটি: সক্রিয় (${earlyRec.declaredAt} সময় ঘোষণা করা হয়েছে)`;
+        if (declareBtn) declareBtn.classList.add('hidden');
+        if (cancelBtn) cancelBtn.classList.remove('hidden');
+      } else {
+        if (statusEl) statusEl.textContent = '৪:০০টার আগে স্কুল ছুটি: বন্ধ (স্বাভাবিক সময়সূচি চালু)';
+        if (declareBtn) declareBtn.classList.remove('hidden');
+        if (cancelBtn) cancelBtn.classList.add('hidden');
+      }
+    }
+
+    function declareEarlySchoolDismissal() {
+      if (!isAdminLoggedIn) { openAdminLoginModal(); return; }
+      const today = getTodayKey();
+      const holidayInfo = isAnyHolidayOnDate(today);
+      if (holidayInfo.isHoliday) {
+        showSystemNotice(`${holidayInfo.reason} — আজ এমনিতেই স্কুল বন্ধ।`);
+        return;
+      }
+
+      const nowTime = formatNowTime();
+      appState.earlyDismissalByDate[today] = { declaredAt: nowTime };
+      persistEarlyDismissalToStorage();
+
+      // Mark already present students/teachers as dismissed/left if not already left
+      appState.students.forEach((s) => {
+        s.attendanceByDate = s.attendanceByDate || {};
+        const cur = s.attendanceByDate[today];
+        if (cur && cur.status === 'in') {
+          cur.status = 'out';
+          cur.outTime = cur.outTime || nowTime;
+          s.attendanceByDate[today] = cur;
+          upsertDateRecordEntry(today, {
+            type: 'student', id: s.id, displayId: `${s.roll} (${s.id})`,
+            name: s.name, subInfo: s.className, status: 'out', inTime: cur.inTime, outTime: cur.outTime
+          });
+        }
+      });
+
+      const dayList = appState.savedRecordsByDate[today] || [];
+      dayList.forEach((r) => {
+        if (r.type === 'teacher' && r.status === 'in') {
+          r.status = 'out';
+          r.outTime = r.outTime || nowTime;
+        }
+      });
+      persistStudentsToStorage();
+      persistDateRecordsToStorage();
+
+      renderAll();
+      showSystemNotice(`৪:০০টার আগেই স্কুল ছুটি ঘোষণা করা হয়েছে (${nowTime})।`);
+    }
+
+    function cancelEarlySchoolDismissal() {
+      if (!isAdminLoggedIn) { openAdminLoginModal(); return; }
+      const today = getTodayKey();
+      delete appState.earlyDismissalByDate[today];
+      persistEarlyDismissalToStorage();
+      renderAll();
+      showSystemNotice('৪:০০টার আগে স্কুল ছুটির ঘোষণা বাতিল করা হয়েছে।');
+    }
+
+    /* ==================== SPECIAL HOLIDAYS (BEYOND FRIDAY) ==================== */
+    function handleAddSpecialHoliday(e) {
+      e.preventDefault();
+      if (!isAdminLoggedIn) { openAdminLoginModal(); return; }
+
+      const dateVal = String(document.getElementById('holiday-date-input')?.value || '').trim();
+      const reasonVal = String(document.getElementById('holiday-reason-input')?.value || '').trim();
+      if (!dateVal || !reasonVal) {
+        showSystemNotice('বন্ধের তারিখ ও কারণ লিখুন।');
+        return;
+      }
+
+      if (isWeeklyFridayHoliday(dateVal)) {
+        showSystemNotice('শুক্রবার এমনিতেই সাপ্তাহিক ছুটি; শুক্রবার ছাড়া অন্য দিনের ছুটি এখানে যুক্ত করুন।');
+        return;
+      }
+
+      const idx = appState.specialHolidays.findIndex((h) => h.date === dateVal);
+      if (idx >= 0) appState.specialHolidays[idx].reason = reasonVal;
+      else appState.specialHolidays.push({ date: dateVal, reason: reasonVal });
+
+      appState.specialHolidays.sort((a, b) => b.date.localeCompare(a.date));
+      persistSpecialHolidaysToStorage();
+
+      // Also add a notice entry if not already created for that holiday date
+      const noticeExists = appState.notices.some((n) => n.date === dateVal && n.title.includes('স্কুল বন্ধ'));
+      if (!noticeExists) {
+        appState.notices.unshift({
+          id: Date.now(),
+          title: `স্কুল বন্ধ ঘোষণা (${formatDateBn(dateVal)})`,
+          date: dateVal,
+          body: `আগামী/নির্বাচিত ${formatDateBn(dateVal)} তারিখে স্কুল বন্ধ থাকবে। কারণ: ${reasonVal}।`
+        });
+      }
+
+      e.target.reset();
+      renderAll();
+      showSystemNotice(`${formatDateBn(dateVal)} তারিখের স্কুল বন্ধের তথ্য সেভ হয়েছে।`);
+    }
+
+    function removeSpecialHoliday(dateVal) {
+      if (!isAdminLoggedIn) { openAdminLoginModal(); return; }
+      appState.specialHolidays = appState.specialHolidays.filter((h) => h.date !== dateVal);
+      persistSpecialHolidaysToStorage();
+      renderAll();
+      showSystemNotice(`${formatDateBn(dateVal)} তারিখের বিশেষ বন্ধ বাতিল করা হয়েছে।`);
+    }
+
+    function renderSpecialHolidaysPanel() {
+      const badge = document.getElementById('special-holidays-count-badge');
+      const tbody = document.getElementById('special-holidays-tbody');
+      if (badge) badge.textContent = `${toBanglaDigits(appState.specialHolidays.length)}টি বিশেষ বন্ধের দিন`;
+      if (!tbody) return;
+
+      tbody.innerHTML = '';
+      if (appState.specialHolidays.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" class="py-4 px-3 text-center text-slate-500">শুক্রবার ছাড়া অন্য কোনো দিনের বিশেষ বন্ধের রেকর্ড নেই।</td></tr>`;
+        return;
+      }
+
+      appState.specialHolidays.forEach((h) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 font-bold text-rose-800">${escapeHtml(formatDateBn(h.date))}</td>
+          <td class="py-2.5 px-3 text-slate-800 font-medium">${escapeHtml(h.reason)}</td>
+          <td class="py-2.5 px-3 text-right">
+            <button type="button" onclick="removeSpecialHoliday('${escapeHtml(h.date)}')"
+                    class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-rose-100 hover:text-rose-700 text-xs font-bold cursor-pointer">
+              মুছুন
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    /* ==================== AVATAR & PHOTO HELPERS ==================== */
     function renderPersonAvatarHtml(person, sizeClass = 'w-11 h-11', badgeText = 'T') {
       const hasPhoto = Boolean(String(person?.photo || '').trim());
       if (hasPhoto) {
@@ -1202,33 +1504,19 @@
     function renderStudentPhotoAboveQrHtml(student) {
       const hasPhoto = Boolean(String(student?.photo || '').trim());
       if (hasPhoto) {
-        return `
-          <img src="${escapeHtml(student.photo)}" alt="${escapeHtml(student.name)}"
-               class="w-20 h-20 rounded-2xl object-cover border-2 border-emerald-700 shadow-sm bg-white" />
-        `;
+        return `<img src="${escapeHtml(student.photo)}" alt="${escapeHtml(student.name)}" class="w-20 h-20 rounded-2xl object-cover border-2 border-emerald-700 shadow-sm bg-white" />`;
       }
       const initial = escapeHtml(String(student?.name || 'S').replace(/^(মো:|মোছা:)\s*/, '').charAt(0) || 'S');
-      return `
-        <div class="w-20 h-20 rounded-2xl border-2 border-dashed border-emerald-600/50 bg-emerald-100 text-emerald-900 font-bold text-2xl flex items-center justify-center shadow-sm">
-          ${initial}
-        </div>
-      `;
+      return `<div class="w-20 h-20 rounded-2xl border-2 border-dashed border-emerald-600/50 bg-emerald-100 text-emerald-900 font-bold text-2xl flex items-center justify-center shadow-sm">${initial}</div>`;
     }
 
     function renderTeacherPhotoAboveQrHtml(teacher) {
       const hasPhoto = Boolean(String(teacher?.photo || '').trim());
       if (hasPhoto) {
-        return `
-          <img src="${escapeHtml(teacher.photo)}" alt="${escapeHtml(teacher.name)}"
-               class="w-20 h-20 rounded-2xl object-cover border-2 border-indigo-700 shadow-sm bg-white" />
-        `;
+        return `<img src="${escapeHtml(teacher.photo)}" alt="${escapeHtml(teacher.name)}" class="w-20 h-20 rounded-2xl object-cover border-2 border-indigo-700 shadow-sm bg-white" />`;
       }
       const initial = escapeHtml(String(teacher?.name || 'T').replace(/^(মো:|মোছা:)\s*/, '').charAt(0) || 'T');
-      return `
-        <div class="w-20 h-20 rounded-2xl border-2 border-dashed border-indigo-600/50 bg-indigo-100 text-indigo-900 font-bold text-2xl flex items-center justify-center shadow-sm">
-          ${initial}
-        </div>
-      `;
+      return `<div class="w-20 h-20 rounded-2xl border-2 border-dashed border-indigo-600/50 bg-indigo-100 text-indigo-900 font-bold text-2xl flex items-center justify-center shadow-sm">${initial}</div>`;
     }
 
     function readResizedImageDataUrl(file, callback) {
@@ -1339,11 +1627,6 @@
       }
     }
 
-    function getTodayKey() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-
     function formatNowTime() {
       return new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit', hour12: true });
     }
@@ -1383,6 +1666,7 @@
         .replace(/"/g, '&quot;');
     }
 
+    /* ==================== STORAGE PERSISTENCE ==================== */
     function persistStudentsToStorage() {
       try { localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(appState.students)); return true; } catch (e) { return false; }
     }
@@ -1431,6 +1715,34 @@
       } catch (e) {}
     }
 
+    function persistSpecialHolidaysToStorage() {
+      try { localStorage.setItem(STORAGE_KEY_SPECIAL_HOLIDAYS, JSON.stringify(appState.specialHolidays)); } catch (e) {}
+    }
+
+    function loadSpecialHolidaysFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_SPECIAL_HOLIDAYS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) appState.specialHolidays = parsed;
+        }
+      } catch (e) {}
+    }
+
+    function persistEarlyDismissalToStorage() {
+      try { localStorage.setItem(STORAGE_KEY_EARLY_DISMISSAL, JSON.stringify(appState.earlyDismissalByDate)); } catch (e) {}
+    }
+
+    function loadEarlyDismissalFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_EARLY_DISMISSAL);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') appState.earlyDismissalByDate = parsed;
+        }
+      } catch (e) {}
+    }
+
     function persistSerialAndMetaToStorage() {
       try {
         localStorage.setItem(STORAGE_KEY_SERIAL_IDS, JSON.stringify({ date: getTodayKey(), ids: appState.attendanceSerialIds }));
@@ -1465,49 +1777,32 @@
       persistDateRecordsToStorage();
     }
 
-    function seedInitialTodayDemoAttendance() {
+    /* No auto-present on Friday or any holiday */
+    function prepareTodayAttendanceList() {
       const today = getTodayKey();
-      const hasAnySavedToday =
-        (Array.isArray(appState.savedRecordsByDate[today]) && appState.savedRecordsByDate[today].length > 0) ||
-        appState.students.some((s) => s.attendanceByDate && s.attendanceByDate[today]);
-
-      if (hasAnySavedToday) {
-        appState.students.forEach((s) => {
-          const stToday = s.attendanceByDate?.[today];
-          if (stToday && ['in', 'out'].includes(stToday.status) && !appState.attendanceSerialIds.includes(s.id)) {
-            appState.attendanceSerialIds.push(s.id);
-          }
-        });
+      if (isAnyHolidayOnDate(today).isHoliday) {
+        appState.attendanceSerialIds = [];
         persistSerialAndMetaToStorage();
         return;
       }
 
-      const seededIds = ['PEHS-101', 'PEHS-102', 'PEHS-103', 'PEHS-104'];
-      appState.attendanceSerialIds = [];
-
-      seededIds.forEach((id, idx) => {
-        const st = appState.students.find((s) => s.id === id);
-        if (st) {
-          const inTime = `সকাল ০৮:${45 + idx * 3} AM`;
-          st.attendanceByDate = st.attendanceByDate || {};
-          st.attendanceByDate[today] = { status: 'in', inTime, outTime: null };
-          appState.attendanceSerialIds.push(id);
-          upsertDateRecordEntry(today, {
-            type: 'student', id: st.id, displayId: `${st.roll} (${st.id})`,
-            name: st.name, subInfo: st.className, status: 'in', inTime, outTime: null
-          });
+      const validIds = [];
+      appState.students.forEach((s) => {
+        const stToday = s.attendanceByDate?.[today];
+        if (stToday && ['in', 'out'].includes(stToday.status)) {
+          validIds.push(s.id);
         }
       });
 
-      const demoTeacher = appState.teachers[0];
-      if (demoTeacher) {
-        upsertDateRecordEntry(today, {
-          type: 'teacher', id: demoTeacher.id, displayId: demoTeacher.id,
-          name: demoTeacher.name, subInfo: demoTeacher.role, status: 'in', inTime: 'সকাল ০৮:৩০ AM', outTime: null
-        });
-      }
+      appState.attendanceSerialIds.forEach((id) => {
+        if (validIds.includes(id)) return;
+        const st = appState.students.find((s) => s.id === id);
+        if (st && st.attendanceByDate?.[today] && ['in', 'out'].includes(st.attendanceByDate[today].status)) {
+          validIds.push(id);
+        }
+      });
 
-      persistStudentsToStorage();
+      appState.attendanceSerialIds = Array.from(new Set(validIds));
       persistSerialAndMetaToStorage();
     }
 
@@ -1541,7 +1836,7 @@
       bar.textContent = text;
       bar.classList.remove('hidden');
       clearTimeout(bar._t);
-      bar._t = setTimeout(() => bar.classList.add('hidden'), 4000);
+      bar._t = setTimeout(() => bar.classList.add('hidden'), 4200);
     }
 
     function syncAdminHeaderUI() {
@@ -1613,12 +1908,7 @@
 
       Object.entries(panels).forEach(([key, el]) => {
         if (!el) return;
-        if (key === 'scan') {
-          el.classList.toggle('hidden', optionKey !== 'scan');
-          el.classList.toggle('grid', optionKey === 'scan');
-        } else {
-          el.classList.toggle('hidden', optionKey !== key);
-        }
+        el.classList.toggle('hidden', optionKey !== key);
       });
 
       const buttons = {
@@ -1677,20 +1967,29 @@
       const liveBox = document.getElementById('qr-modal-live-status');
       if (!student || !liveBox) return;
 
-      const rec = student.attendanceByDate?.[getTodayKey()];
+      const today = getTodayKey();
+      const holidayInfo = isAnyHolidayOnDate(today);
+      if (holidayInfo.isHoliday) {
+        liveBox.className = 'p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-900';
+        liveBox.textContent = holidayInfo.reason;
+        return;
+      }
+
+      const rec = student.attendanceByDate?.[today];
       if (rec?.status === 'out') {
         liveBox.className = 'p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900';
-        liveBox.textContent = `ইতিমধ্যে ছুটি নিয়েছে • ছুটি নেওয়ার সময়: ${rec.outTime || '-'}`;
+        liveBox.textContent = `ছুটি নিয়েছে • ছুটি নেওয়ার সময়: ${rec.outTime || '-'}`;
+      } else if (isSchoolDismissedNow(today)) {
+        liveBox.className = 'p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900';
+        liveBox.textContent = isEarlyDismissalDeclaredToday(today)
+          ? 'স্কুল ছুটি হয়েছে (কর্তৃপক্ষ ৪:০০টার আগেই ছুটি ঘোষণা করেছেন)'
+          : 'স্কুল ছুটি হয়েছে (বিকাল ৪:০০টার পর)';
       } else if (rec?.status === 'in') {
         liveBox.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-900';
-        liveBox.textContent = isSchoolClosedAfterFourPm()
-          ? `আজ Present আছে • এখন বিকাল ৪:০০টার পর — "QR শো / স্ক্যান করুন" চাপলে "স্কুল ছুটি হয়েছে" দেখাবে`
-          : `আজ উপস্থিত আছে • প্রবেশ সময়: ${rec.inTime || '-'}`;
+        liveBox.textContent = `আজ উপস্থিত আছে (${rec.inTime || '-'}) • ৪টার আগে ছুটি নিলে QR দেখালে "ছুটি নিয়েছে" দেখাবে`;
       } else {
         liveBox.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700';
-        liveBox.textContent = isSchoolClosedAfterFourPm()
-          ? 'এখন বিকাল ৪:০০টার পর — QR শো করালে "স্কুল ছুটি হয়েছে" দেখাবে।'
-          : 'QR শো করালে উপস্থিত হিসেবে রেকর্ড হবে।';
+        liveBox.textContent = 'QR শো করালে উপস্থিত হিসেবে রেকর্ড হবে।';
       }
     }
 
@@ -1769,23 +2068,29 @@
       if (!teacher || !liveBox) return;
 
       const today = getTodayKey();
+      const holidayInfo = isAnyHolidayOnDate(today);
+      if (holidayInfo.isHoliday) {
+        liveBox.className = 'p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-900';
+        liveBox.textContent = holidayInfo.reason;
+        return;
+      }
+
       const rec = (appState.savedRecordsByDate[today] || []).find(
         (r) => r.type === 'teacher' && r.id === teacher.id
       );
 
       if (rec?.status === 'out') {
         liveBox.className = 'p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900';
-        liveBox.textContent = `আজ ছুটি নিয়েছেন • ছুটি সময়: ${rec.outTime || '-'}`;
+        liveBox.textContent = `ছুটি নিয়েছেন • ছুটি সময়: ${rec.outTime || '-'}`;
+      } else if (isSchoolDismissedNow(today)) {
+        liveBox.className = 'p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900';
+        liveBox.textContent = 'স্কুল ছুটি হয়েছে';
       } else if (rec?.status === 'in') {
         liveBox.className = 'p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-semibold text-indigo-900';
-        liveBox.textContent = isSchoolClosedAfterFourPm()
-          ? `আজ উপস্থিত আছেন • বিকাল ৪:০০টার পর — "QR শো / স্ক্যান করুন" চাপলে ছুটি রেকর্ড হবে`
-          : `আজ উপস্থিত আছেন • প্রবেশ সময়: ${rec.inTime || '-'}`;
+        liveBox.textContent = `আজ উপস্থিত আছেন • প্রবেশ সময়: ${rec.inTime || '-'}`;
       } else {
         liveBox.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700';
-        liveBox.textContent = isSchoolClosedAfterFourPm()
-          ? 'বিকাল ৪:০০টার পর — QR শো করালে ছুটি হিসেবে রেকর্ড হবে।'
-          : 'QR শো করালে শিক্ষকের উপস্থিতি রেকর্ড হবে।';
+        liveBox.textContent = 'QR শো করালে শিক্ষকের উপস্থিতি রেকর্ড হবে।';
       }
     }
 
@@ -2826,7 +3131,22 @@
 
       const today = getTodayKey();
       const timeStr = formatNowTime();
-      const afterFourPm = isSchoolClosedAfterFourPm();
+
+      const holidayInfo = isAnyHolidayOnDate(today);
+      if (holidayInfo.isHoliday) {
+        updateLastScanCard(`
+          <div class="space-y-1">
+            <span class="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[11px] font-bold">ছুটির দিন</span>
+            <p class="font-bold text-slate-900">${escapeHtml(holidayInfo.reason)}</p>
+            <p class="text-xs text-slate-600">ছুটির দিনে কোনো হাজিরা রেকর্ড করা হয় না।</p>
+          </div>
+        `);
+        showSystemNotice(`${holidayInfo.reason} — হাজিরা বন্ধ।`);
+        return;
+      }
+
+      const dismissedNow = isSchoolDismissedNow(today);
+      const earlyDeclared = isEarlyDismissalDeclaredToday(today);
 
       const student = findStudentByRollOrId(cleanInput);
       if (student) {
@@ -2841,21 +3161,23 @@
         student.attendanceByDate = student.attendanceByDate || {};
         const cur = student.attendanceByDate[today] || { status: 'none', inTime: null, outTime: null };
 
+        // Case A: Already took leave / left earlier -> show "ছুটি নিয়েছে"
         if (cur.status === 'out') {
           const leaveTime = cur.outTime || 'রেকর্ড করা সময় নেই';
           updateLastScanCard(`
             <div class="space-y-1">
-              <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-bold">আগেই ছুটি নিয়েছে</span>
+              <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-bold">ছুটি নিয়েছে</span>
               <p class="font-bold text-slate-900">${escapeHtml(student.name)}</p>
               <p class="text-xs text-slate-600">${escapeHtml(student.className)} • রোল: ${toBanglaDigits(student.roll)}</p>
-              <p class="text-xs font-bold text-amber-800">ছুটি নেওয়ার সময়: ${escapeHtml(leaveTime)}</p>
+              <p class="text-xs font-bold text-amber-800">ছুটি নিয়েছে • ছুটি নেওয়ার সময়: ${escapeHtml(leaveTime)}</p>
             </div>
           `);
-          showSystemNotice(`${student.name} আগেই ছুটি নিয়েছে (সময়: ${leaveTime})।`);
+          showSystemNotice(`${student.name} ছুটি নিয়েছে (সময়: ${leaveTime})।`);
           return;
         }
 
-        if (afterFourPm) {
+        // Case B: School is dismissed (4:00 PM reached OR authority declared early dismissal before 4:00 PM)
+        if (dismissedNow) {
           cur.status = 'out';
           if (!cur.inTime) cur.inTime = 'সকাল ০৯:০০ AM';
           cur.outTime = cur.outTime || timeStr;
@@ -2869,25 +3191,27 @@
             name: student.name, subInfo: student.className, status: 'out', inTime: cur.inTime, outTime: cur.outTime
           });
 
-          pushLimitedSmsNotification(student, `স্কুল ছুটি হয়েছে! ${student.name} (রোল: ${toBanglaDigits(student.roll)})-এর ছুটির সময় রেকর্ড হয়েছে (${cur.outTime})।`);
+          const dismissLabel = earlyDeclared ? 'স্কুল ছুটি হয়েছে (আগাম ছুটি)' : 'স্কুল ছুটি হয়েছে';
+          pushLimitedSmsNotification(student, `${dismissLabel}! ${student.name} (রোল: ${toBanglaDigits(student.roll)}) — ${cur.outTime}।`);
           updateLastScanCard(`
             <div class="space-y-1">
-              <span class="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[11px] font-bold">স্কুল ছুটি হয়েছে</span>
+              <span class="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[11px] font-bold">${dismissLabel}</span>
               <p class="font-bold text-slate-900">${escapeHtml(student.name)}</p>
               <p class="text-xs text-slate-600">${escapeHtml(student.className)} • রোল: ${toBanglaDigits(student.roll)}</p>
-              <p class="text-xs font-bold text-rose-700">স্কুল ছুটি হয়েছে • ছুটি সময়: ${escapeHtml(cur.outTime)}</p>
+              <p class="text-xs font-bold text-rose-700">${dismissLabel} • সময়: ${escapeHtml(cur.outTime)}</p>
             </div>
           `);
-          showSystemNotice(`স্কুল ছুটি হয়েছে! ${student.name} (${escapeHtml(cur.outTime)})।`);
+          showSystemNotice(`${dismissLabel} — ${student.name}।`);
           renderAll();
           return;
         }
 
+        // Case C: Before 4:00 PM & normal school day: First scan -> Present (in)
         if (cur.status === 'none') {
           cur.status = 'in';
           cur.inTime = timeStr;
           if (!appState.attendanceSerialIds.includes(student.id)) appState.attendanceSerialIds.push(student.id);
-          pushLimitedSmsNotification(student, `${student.name} (রোল: ${toBanglaDigits(student.roll)}) QR স্ক্যানে উপস্থিত হয়েছে আজ ${timeStr}।`);
+          pushLimitedSmsNotification(student, `${student.name} (রোল: ${toBanglaDigits(student.roll)}) উপস্থিত হয়েছে আজ ${timeStr}।`);
 
           student.attendanceByDate[today] = cur;
           persistStudentsToStorage();
@@ -2910,6 +3234,7 @@
           return;
         }
 
+        // Case D: Before 4:00 PM & already Present -> Student leaves early -> show "ছুটি নিয়েছে"
         if (cur.status === 'in') {
           cur.status = 'out';
           cur.outTime = timeStr;
@@ -2928,10 +3253,10 @@
               <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-bold">ছুটি নিয়েছে</span>
               <p class="font-bold text-slate-900">${escapeHtml(student.name)}</p>
               <p class="text-xs text-slate-600">${escapeHtml(student.className)} • রোল: ${toBanglaDigits(student.roll)}</p>
-              <p class="text-xs font-semibold text-amber-800">ছুটি নেওয়ার সময়: ${escapeHtml(cur.outTime)}</p>
+              <p class="text-xs font-bold text-amber-800">ছুটি নিয়েছে • সময়: ${escapeHtml(cur.outTime)}</p>
             </div>
           `);
-          showSystemNotice(`${student.name} ছুটি নিয়েছে (সময়: ${cur.outTime})।`);
+          showSystemNotice(`${student.name} — ছুটি নিয়েছে (${cur.outTime})।`);
           renderAll();
           return;
         }
@@ -2954,14 +3279,14 @@
         let outTime = existing?.outTime || null;
 
         if (!existing || existing.status === 'none') {
-          status = afterFourPm ? 'out' : 'in';
+          status = dismissedNow ? 'out' : 'in';
           if (status === 'out') outTime = timeStr;
           else inTime = timeStr;
         } else if (existing.status === 'in') {
           status = 'out';
           outTime = timeStr;
         } else {
-          showSystemNotice(`শিক্ষক ${teacher.name}-এর ছুটির সময়: ${existing.outTime || '-'}।`);
+          showSystemNotice(`শিক্ষক ${teacher.name} — ছুটি নিয়েছেন (${existing.outTime || '-'})।`);
           return;
         }
 
@@ -2970,15 +3295,19 @@
           name: teacher.name, subInfo: teacher.role, status, inTime, outTime
         });
 
+        const tBadge = status === 'out'
+          ? (dismissedNow ? 'স্কুল ছুটি হয়েছে' : 'ছুটি নিয়েছেন')
+          : 'শিক্ষক উপস্থিত';
+
         updateLastScanCard(`
           <div class="space-y-1">
-            <span class="inline-block px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold">${status === 'out' ? 'স্কুল ছুটি হয়েছে' : 'শিক্ষক উপস্থিত'}</span>
+            <span class="inline-block px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold">${tBadge}</span>
             <p class="font-bold text-slate-900">${escapeHtml(teacher.name)}</p>
             <p class="text-xs text-slate-600">${escapeHtml(teacher.role)} • আইডি: ${escapeHtml(teacher.id)}</p>
-            <p class="text-xs font-semibold text-indigo-700">${status === 'out' ? `ছুটি: ${escapeHtml(outTime)}` : `প্রবেশ: ${escapeHtml(inTime)}`}</p>
+            <p class="text-xs font-semibold text-indigo-700">${status === 'out' ? `সময়: ${escapeHtml(outTime)}` : `প্রবেশ: ${escapeHtml(inTime)}`}</p>
           </div>
         `);
-        showSystemNotice(`শিক্ষক ${teacher.name}-এর রেকর্ড সেভ হয়েছে।`);
+        showSystemNotice(`শিক্ষক ${teacher.name} — ${tBadge}।`);
         renderAll();
         return;
       }
@@ -3245,21 +3574,33 @@
         return;
       }
 
-      const serialIdx = appState.attendanceSerialIds.indexOf(st.id);
-      const serialText = serialIdx >= 0 ? `সিরিয়াল #${toBanglaDigits(serialIdx + 1)}` : 'আজ হাজিরা দেয়নি';
-      const rec = st.attendanceByDate?.[getTodayKey()];
-      const status = rec?.status || 'none';
-      const attText =
-        status === 'in' ? `উপস্থিত (${rec.inTime || ''}) • ${serialText}` :
-        status === 'out' ? `ছুটি নিয়েছে (${rec.outTime || ''}) • ${serialText}` :
-        'আজ এখনো হাজিরা দেয়নি';
+      const today = getTodayKey();
+      const holidayInfo = isAnyHolidayOnDate(today);
+      let attText = 'আজ এখনো হাজিরা দেয়নি';
+
+      if (holidayInfo.isHoliday) {
+        attText = holidayInfo.reason;
+      } else {
+        const serialIdx = appState.attendanceSerialIds.indexOf(st.id);
+        const serialText = serialIdx >= 0 ? `সিরিয়াল #${toBanglaDigits(serialIdx + 1)}` : 'আজ হাজিরা দেয়নি';
+        const rec = st.attendanceByDate?.[today];
+        const status = rec?.status || 'none';
+
+        if (status === 'out') {
+          attText = `ছুটি নিয়েছে (${rec.outTime || ''}) • ${serialText}`;
+        } else if (isSchoolDismissedNow(today)) {
+          attText = `স্কুল ছুটি হয়েছে • ${serialText}`;
+        } else if (status === 'in') {
+          attText = `উপস্থিত (${rec.inTime || ''}) • ${serialText}`;
+        }
+      }
 
       resBox.innerHTML = `
         <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 flex flex-col sm:flex-row sm:items-center gap-4 text-xs sm:text-sm">
           ${renderPersonAvatarHtml(st, 'w-14 h-14', 'S')}
           <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div><span class="text-slate-500 text-xs">শিক্ষার্থী</span><p class="font-bold text-slate-900">${escapeHtml(st.name)}</p><p class="text-xs text-slate-600">${escapeHtml(st.className)} • রোল: ${toBanglaDigits(st.roll)}</p></div>
-            <div><span class="text-slate-500 text-xs">আজকের হাজিরা ও সিরিয়াল</span><p class="font-bold text-emerald-800">${escapeHtml(attText)}</p></div>
+            <div><span class="text-slate-500 text-xs">আজকের হাজিরা ও অবস্থা</span><p class="font-bold text-emerald-800">${escapeHtml(attText)}</p></div>
           </div>
         </div>
       `;
@@ -3426,9 +3767,13 @@
     }
 
     function renderStats() {
+      const today = getTodayKey();
+      const holidayInfo = isAnyHolidayOnDate(today);
       const total = appState.students.length;
-      const present = appState.students.filter((s) => ['in', 'out'].includes(getStudentTodayStatus(s))).length;
-      const absent = Math.max(0, total - present);
+      const present = holidayInfo.isHoliday
+        ? 0
+        : appState.students.filter((s) => ['in', 'out'].includes(getStudentTodayStatus(s))).length;
+      const absent = holidayInfo.isHoliday ? 0 : Math.max(0, total - present);
       const due = appState.students.reduce((sum, s) => sum + Number(s.due || 0), 0);
 
       document.getElementById('stat-total-students').textContent = `${toBanglaDigits(total)} জন`;
@@ -3436,7 +3781,7 @@
       document.getElementById('stat-absent-today').textContent = `${toBanglaDigits(absent)} জন`;
       document.getElementById('stat-total-due').textContent = formatMoneyBn(due);
       document.getElementById('admission-badge').textContent = toBanglaDigits(appState.admissionCount);
-      document.getElementById('attended-count-badge').textContent = `মোট হাজিরা: ${toBanglaDigits(appState.attendanceSerialIds.length)} জন`;
+      document.getElementById('attended-count-badge').textContent = `মোট হাজিরা: ${toBanglaDigits(present)} জন`;
     }
 
     function renderAttendanceSerialList() {
@@ -3445,6 +3790,14 @@
       tbody.innerHTML = '';
 
       const today = getTodayKey();
+      const holidayInfo = isAnyHolidayOnDate(today);
+      if (holidayInfo.isHoliday) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 px-3 text-center text-rose-700 font-semibold">${escapeHtml(holidayInfo.reason)}</td></tr>`;
+        return;
+      }
+
+      const dismissedNow = isSchoolDismissedNow(today);
+
       const attendedStudents = appState.attendanceSerialIds
         .map((id) => appState.students.find((s) => s.id === id))
         .filter((s) => s && ['in', 'out'].includes(getStudentTodayStatus(s)));
@@ -3457,10 +3810,16 @@
       attendedStudents.forEach((s, index) => {
         const rec = s.attendanceByDate[today];
         const status = rec.status;
-        const timeText = status === 'out' ? `ছুটি নেওয়ার সময়: ${rec.outTime || ''}` : `প্রবেশ: ${rec.inTime || ''}`;
-        const badge = status === 'out'
-          ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">ছুটি নিয়েছে</span>`
-          : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">উপস্থিত</span>`;
+        let badge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">উপস্থিত</span>`;
+        let timeText = `প্রবেশ: ${rec.inTime || ''}`;
+
+        if (status === 'out') {
+          badge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">ছুটি নিয়েছে</span>`;
+          timeText = `ছুটি নেওয়ার সময়: ${rec.outTime || ''}`;
+        } else if (dismissedNow) {
+          badge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">স্কুল ছুটি হয়েছে</span>`;
+          timeText = `প্রবেশ: ${rec.inTime || '-'} • স্কুল ছুটি হয়েছে`;
+        }
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
@@ -3525,6 +3884,8 @@
     }
 
     function renderAdminWorkspacePanels() {
+      renderEarlyDismissalAdminUI();
+      renderSpecialHolidaysPanel();
       renderAdminQuickStudentButtons();
       renderAdminQuickTeacherButtons();
       renderClassBulkMarksTable();
@@ -3535,6 +3896,7 @@
     }
 
     function renderAll() {
+      renderPortalDayStatusBanner();
       renderStats();
       renderAttendanceSerialList();
       renderStudentDatalist();
@@ -3549,11 +3911,19 @@
       loadStudentsFromStorage();
       loadTeachersFromStorage();
       loadDateRecordsFromStorage();
+      loadSpecialHolidaysFromStorage();
+      loadEarlyDismissalFromStorage();
       loadSerialAndMetaFromStorage();
-      seedInitialTodayDemoAttendance();
+      prepareTodayAttendanceList();
       document.getElementById('admin-record-date').value = getTodayKey();
       renderAll();
       openPortalTab(null, false);
+
+      // Re-evaluate automatically every 30s so 4:00 PM school closure appears without QR
+      setInterval(() => {
+        renderPortalDayStatusBanner();
+        renderAttendanceSerialList();
+      }, 30000);
     });
   </script>
 </body>
