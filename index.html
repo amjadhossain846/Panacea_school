@@ -21,11 +21,16 @@
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- Top Header -->
+  <!-- Top Header with School Logo -->
   <header class="bg-emerald-950 text-white shadow-md sticky top-0 z-30 no-print">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-amber-400 text-slate-950 font-bold flex items-center justify-center text-base shadow shrink-0">
+        <img src="logo.png"
+             alt="Panacea Educare Home Logo"
+             onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');"
+             class="w-12 h-12 rounded-full object-cover bg-white border-2 border-amber-400 shadow shrink-0" />
+        <div id="header-logo-fallback"
+             class="hidden w-12 h-12 rounded-full bg-amber-400 text-slate-950 font-bold flex items-center justify-center text-sm shadow shrink-0">
           PEHS
         </div>
         <div>
@@ -823,7 +828,11 @@
     <!-- ==================== PORTAL SECTION ==================== -->
     <section id="section-portal" class="space-y-6">
       <div class="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-800 to-teal-900 text-white p-5 sm:p-7 shadow-lg">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+          <img src="logo.png"
+               alt="Panacea Educare Home Logo"
+               onerror="this.style.display='none';"
+               class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover bg-white border-2 border-amber-300 shadow-md shrink-0" />
           <div class="space-y-1.5">
             <p class="text-xs sm:text-sm font-bold text-amber-300 tracking-wide">
               বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়
@@ -1108,7 +1117,13 @@
   </main>
 
   <footer class="bg-white border-t border-slate-200 py-4 px-3 sm:px-6 text-center text-xs text-slate-500 no-print">
-    <p class="font-bold text-emerald-800 mb-0.5">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
+    <div class="flex items-center justify-center gap-2 mb-1">
+      <img src="logo.png"
+           alt="Panacea Educare Home Logo"
+           onerror="this.style.display='none';"
+           class="w-6 h-6 rounded-full object-cover border border-emerald-200" />
+      <span class="font-bold text-emerald-800">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</span>
+    </div>
     প্যানাসিয়া এডুকেয়ার হোম স্কুল • শিমুলবাড়ী, জলঢাকা, নীলফামারী • প্রধান শিক্ষক: মো: আমজাদ হোসেন • 01780840847
   </footer>
 
@@ -1249,8 +1264,8 @@
       teachers: JSON.parse(JSON.stringify(initialTeachers)),
       attendanceSerialIds: [],
       savedRecordsByDate: {},
-      specialHolidays: [], // [{ date: 'YYYY-MM-DD', reason: '...' }]
-      earlyDismissalByDate: {}, // { 'YYYY-MM-DD': { declaredAt: '...' } }
+      specialHolidays: [],
+      earlyDismissalByDate: {},
       notices: [
         { id: 1, title: 'হাজিরা কার্ড ব্যবহার নির্দেশিকা', date: '2026-12-02', body: 'সকল শিক্ষার্থীকে নিয়মিত নিজ নিজ আইডি কার্ড সাথে আনতে হবে। সকাল ৮:৪৫-এর মধ্যে স্কুলে উপস্থিত থাকতে হবে।' },
         { id: 2, title: 'অভিভাবক সমাবেশ নোটিশ', date: '2026-12-01', body: 'আগামী শনিবার সকাল ১০টায় স্কুল প্রাঙ্গণে অভিভাবক সভা অনুষ্ঠিত হবে। সকল অভিভাবককে উপস্থিত থাকার জন্য অনুরোধ করা হলো।' },
@@ -1259,7 +1274,6 @@
       admissionCount: 1
     };
 
-    /* ==================== DAY, FRIDAY HOLIDAY, SPECIAL HOLIDAY & 4:00 PM DISMISSAL RULES ==================== */
     function getTodayKey() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1271,7 +1285,7 @@
         return new Date().getDay() === 5;
       }
       const dt = new Date(parts[0], parts[1] - 1, parts[2]);
-      return dt.getDay() === 5; // ONLY Friday (5) is weekly holiday; Saturday (6) is open
+      return dt.getDay() === 5;
     }
 
     function getSpecialHolidayForDate(dateKey = getTodayKey()) {
@@ -1294,7 +1308,7 @@
     }
 
     function isFourPmOrLater() {
-      return new Date().getHours() >= 16; // 4:00 PM (16:00) or later
+      return new Date().getHours() >= 16;
     }
 
     function isSchoolDismissedNow(dateKey = getTodayKey()) {
@@ -1377,7 +1391,6 @@
       appState.earlyDismissalByDate[today] = { declaredAt: nowTime };
       persistEarlyDismissalToStorage();
 
-      // Mark already present students/teachers as dismissed/left if not already left
       appState.students.forEach((s) => {
         s.attendanceByDate = s.attendanceByDate || {};
         const cur = s.attendanceByDate[today];
@@ -1415,7 +1428,6 @@
       showSystemNotice('৪:০০টার আগে স্কুল ছুটির ঘোষণা বাতিল করা হয়েছে।');
     }
 
-    /* ==================== SPECIAL HOLIDAYS (BEYOND FRIDAY) ==================== */
     function handleAddSpecialHoliday(e) {
       e.preventDefault();
       if (!isAdminLoggedIn) { openAdminLoginModal(); return; }
@@ -1439,7 +1451,6 @@
       appState.specialHolidays.sort((a, b) => b.date.localeCompare(a.date));
       persistSpecialHolidaysToStorage();
 
-      // Also add a notice entry if not already created for that holiday date
       const noticeExists = appState.notices.some((n) => n.date === dateVal && n.title.includes('স্কুল বন্ধ'));
       if (!noticeExists) {
         appState.notices.unshift({
@@ -1491,7 +1502,6 @@
       });
     }
 
-    /* ==================== AVATAR & PHOTO HELPERS ==================== */
     function renderPersonAvatarHtml(person, sizeClass = 'w-11 h-11', badgeText = 'T') {
       const hasPhoto = Boolean(String(person?.photo || '').trim());
       if (hasPhoto) {
@@ -1666,7 +1676,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    /* ==================== STORAGE PERSISTENCE ==================== */
     function persistStudentsToStorage() {
       try { localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(appState.students)); return true; } catch (e) { return false; }
     }
@@ -1777,7 +1786,6 @@
       persistDateRecordsToStorage();
     }
 
-    /* No auto-present on Friday or any holiday */
     function prepareTodayAttendanceList() {
       const today = getTodayKey();
       if (isAnyHolidayOnDate(today).isHoliday) {
@@ -1962,7 +1970,6 @@
       if (shouldScroll && targetView) targetView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    /* ==================== QR CODE MODALS (STUDENT & TEACHER) ==================== */
     function refreshQrModalLiveStatus(student) {
       const liveBox = document.getElementById('qr-modal-live-status');
       if (!student || !liveBox) return;
@@ -2164,7 +2171,6 @@
       showSystemNotice('শিক্ষকের QR ছবি ডাউনলোড করা যায়নি।');
     }
 
-    /* ==================== ONE-TABLE CLASS BULK MARKS ENTRY ==================== */
     function computeGradeAndGpaFromPercentage(pct) {
       if (!Number.isFinite(pct)) return { grade: '-', gpa: '-' };
       if (pct >= 80) return { grade: 'A+', gpa: '5.00' };
@@ -2295,7 +2301,6 @@
       showSystemNotice(msg);
     }
 
-    /* ==================== MULTI-SUBJECT RESULT UPLOAD & SHEET ==================== */
     function addResultSubjectRow(prefill = {}) {
       const container = document.getElementById('result-subject-rows-container');
       if (!container) return;
@@ -2927,7 +2932,6 @@
       showSystemNotice(msg);
     }
 
-    /* ==================== TEACHER INFORMATION UPLOAD & QR ==================== */
     function generateNextTeacherId() {
       const nums = appState.teachers
         .map((t) => Number(normalizeDigitsToLatin(String(t.id || '').replace(/^T-/i, ''))))
@@ -3161,7 +3165,6 @@
         student.attendanceByDate = student.attendanceByDate || {};
         const cur = student.attendanceByDate[today] || { status: 'none', inTime: null, outTime: null };
 
-        // Case A: Already took leave / left earlier -> show "ছুটি নিয়েছে"
         if (cur.status === 'out') {
           const leaveTime = cur.outTime || 'রেকর্ড করা সময় নেই';
           updateLastScanCard(`
@@ -3176,7 +3179,6 @@
           return;
         }
 
-        // Case B: School is dismissed (4:00 PM reached OR authority declared early dismissal before 4:00 PM)
         if (dismissedNow) {
           cur.status = 'out';
           if (!cur.inTime) cur.inTime = 'সকাল ০৯:০০ AM';
@@ -3206,7 +3208,6 @@
           return;
         }
 
-        // Case C: Before 4:00 PM & normal school day: First scan -> Present (in)
         if (cur.status === 'none') {
           cur.status = 'in';
           cur.inTime = timeStr;
@@ -3234,7 +3235,6 @@
           return;
         }
 
-        // Case D: Before 4:00 PM & already Present -> Student leaves early -> show "ছুটি নিয়েছে"
         if (cur.status === 'in') {
           cur.status = 'out';
           cur.outTime = timeStr;
@@ -3361,7 +3361,6 @@
       if (box) box.classList.add('hidden');
     }
 
-    /* ==================== SEPARATE STUDENT & TEACHER DATE RECORDS & DOWNLOADS ==================== */
     function getSelectedRecordDate() {
       return document.getElementById('admin-record-date')?.value || getTodayKey();
     }
@@ -3919,7 +3918,6 @@
       renderAll();
       openPortalTab(null, false);
 
-      // Re-evaluate automatically every 30s so 4:00 PM school closure appears without QR
       setInterval(() => {
         renderPortalDayStatusBanner();
         renderAttendanceSerialList();
