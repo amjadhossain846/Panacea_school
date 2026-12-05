@@ -37,10 +37,9 @@
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- Top Header with Slogan Above, School Name, then Head Teacher & Location Below -->
+  <!-- Top Header -->
   <header class="bg-emerald-950 text-white shadow-md sticky top-0 z-30 no-print">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 space-y-2">
-      <!-- Slogan at the very top -->
       <div class="w-full text-center border-b border-emerald-800/70 pb-1.5">
         <p class="text-xs sm:text-sm font-bold text-amber-300 tracking-wide leading-tight">
           বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়
@@ -57,7 +56,7 @@
                class="hidden w-10 h-10 rounded-full bg-amber-400 text-slate-950 font-bold flex items-center justify-center text-xs shadow shrink-0">
             PEHS
           </div>
-          <span class="text-xs text-emerald-200 font-semibold">শিক্ষার্থী হাজিরা ও একাডেমিক পোর্টাল</span>
+          <span class="text-xs text-emerald-200 font-semibold">শিক্ষার্থী ও শিক্ষক হাজিরা পোর্টাল</span>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -172,6 +171,10 @@
                 class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow-sm cursor-pointer">
           শিক্ষার্থী QR / কোড হাজিরা
         </button>
+        <button type="button" id="admin-btn-teacherAtt" onclick="openAdminOption('teacherAtt')"
+                class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
+          শিক্ষক হাজিরা ও ডাউনলোড
+        </button>
         <button type="button" id="admin-btn-result" onclick="openAdminOption('result')"
                 class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
           রেজাল্ট আপলোড
@@ -205,7 +208,6 @@
               </button>
             </div>
 
-            <!-- Early School Dismissal Controls (Before 4:00 PM) -->
             <div class="rounded-xl border border-amber-300 bg-amber-50/70 p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 no-print">
               <div class="space-y-0.5">
                 <p id="early-dismissal-status-text" class="text-xs sm:text-sm font-bold text-amber-950">
@@ -269,12 +271,11 @@
           </div>
         </div>
 
-        <!-- Special / Unexpected School Closure Manager (Beyond Weekly Friday Holiday) -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4 no-print">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
               <h4 class="text-base sm:text-lg font-bold text-slate-800">বিশেষ / আকস্মিক স্কুল বন্ধ ব্যবস্থাপনা (শুক্রবার ছাড়া অন্যান্য দিন)</h4>
-              <p class="text-xs text-slate-500">দুর্যোগ, শোক, সরকারি/বিশেষ ছুটি বা অন্য কোনো কারণে কোনো দিন স্কুল বন্ধ থাকলে তারিখ ও কারণ সেভ করুন — পোর্টালে ও নোটিশে স্বয়ংক্রিয়ভাবে দেখাবে ও হাজিরা বন্ধ থাকবে</p>
+              <p class="text-xs text-slate-500">দুর্যোগ, শোক, সরকারি/বিশেষ ছুটি বা অন্য কোনো কারণে কোনো দিন স্কুল বন্ধ থাকলে তারিখ ও কারণ সেভ করুন</p>
             </div>
             <span id="special-holidays-count-badge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">
               ০টি বিশেষ বন্ধের দিন
@@ -313,6 +314,48 @@
               <tbody id="special-holidays-tbody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
+        </div>
+      </div>
+
+      <!-- OPTION 1B PANEL: TEACHER ATTENDANCE & DOWNLOAD (CSV / PDF) -->
+      <div id="admin-panel-teacherAtt" class="admin-option-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800">শিক্ষক হাজিরা ও রিপোর্ট ডাউনলোড</h3>
+            <p class="text-xs text-slate-500">শিক্ষকদের আজকের উপস্থিতি/ছুটি রেকর্ড করুন এবং তারিখের Teacher হাজিরা CSV বা PDF ডাউনলোড করুন</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <label for="teacher-record-date" class="text-xs font-bold text-slate-700">তারিখ:</label>
+            <input type="date" id="teacher-record-date" onchange="renderTeacherAttendanceAdminPanel()"
+                   class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-white" />
+            <button type="button" onclick="downloadTeacherAttendanceCsv()"
+                    class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
+              Teacher CSV ডাউনলোড
+            </button>
+            <button type="button" onclick="printTeacherAttendanceReport()"
+                    class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
+              Teacher PDF / Print
+            </button>
+          </div>
+        </div>
+
+        <p id="teacher-attendance-summary" class="text-xs sm:text-sm font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl"></p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
+                <th class="py-2.5 px-3">ক্রমিক</th>
+                <th class="py-2.5 px-3">আইডি</th>
+                <th class="py-2.5 px-3">শিক্ষকের নাম</th>
+                <th class="py-2.5 px-3">পদবি / বিষয়</th>
+                <th class="py-2.5 px-3">প্রবেশ / ছুটি সময়</th>
+                <th class="py-2.5 px-3">অবস্থা</th>
+                <th class="py-2.5 px-3 text-right no-print">হাজিরা অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody id="admin-teacher-attendance-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
         </div>
       </div>
 
@@ -641,7 +684,6 @@
 
         <p id="admin-date-record-summary" class="text-xs sm:text-sm font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl"></p>
 
-        <!-- Class-wise separate student attendance sheets container -->
         <div id="class-wise-attendance-sheets-container" class="space-y-5"></div>
       </div>
     </section>
@@ -649,14 +691,12 @@
     <!-- ==================== PORTAL SECTION ==================== -->
     <section id="section-portal" class="space-y-6">
       <div class="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-800 to-teal-900 text-white p-5 sm:p-7 shadow-lg space-y-3">
-        <!-- Slogan at the very top of portal hero -->
         <div class="w-full text-center border-b border-emerald-400/25 pb-2">
           <p class="text-xs sm:text-base font-bold text-amber-300 tracking-wide leading-tight">
             বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়
           </p>
         </div>
 
-        <!-- School Name, then Head Teacher Name & Location right below -->
         <div class="w-full pt-1 text-center space-y-1.5">
           <div class="flex items-center justify-center gap-3">
             <img src="logo.png"
@@ -673,7 +713,7 @@
         </div>
       </div>
 
-      <!-- Live Day / Closure / Holiday Banner (Automatic without QR) -->
+      <!-- Live Day / Closure / Holiday Banner -->
       <div id="portal-day-status-banner"
            class="rounded-2xl border p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
       </div>
@@ -682,6 +722,10 @@
         <button type="button" id="ptab-attendance" onclick="openPortalTab('attendance', true)"
                 class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
           আজকের শিক্ষার্থী হাজিরা
+        </button>
+        <button type="button" id="ptab-teachers" onclick="openPortalTab('teachers', true)"
+                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
+          শিক্ষকবৃন্দ
         </button>
         <button type="button" id="ptab-fees" onclick="openPortalTab('fees', true)"
                 class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
@@ -753,6 +797,15 @@
             <tbody id="attendance-serial-tbody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
+      </div>
+
+      <!-- Portal Teachers Information View -->
+      <div id="ptab-view-teachers" class="portal-subtab hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <h3 class="text-lg font-bold text-slate-800">শিক্ষকবৃন্দের তথ্য</h3>
+          <p class="text-xs text-slate-500">প্যানাসিয়া এডুকেয়ার হোম স্কুলের প্রধান শিক্ষক ও শিক্ষকবৃন্দ</p>
+        </div>
+        <div id="portal-teachers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
       <div id="ptab-view-fees" class="portal-subtab hidden">
@@ -928,7 +981,7 @@
       <h2 class="school-title-bangla text-2xl font-bold text-slate-800">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h2>
       <p class="text-xs font-semibold text-slate-700">প্রধান শিক্ষক: মো: আমজাদ হোসেন • শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
       <p class="text-sm text-slate-600">
-        প্যানাসিয়া এডুকেয়ার হোম স্কুলের ডিজিটাল পোর্টালে শ্রেণিভিত্তিক শিক্ষার্থী হাজিরা, বেতন ও বকেয়া, নোটিশ, রেজাল্ট ও ভর্তি আবেদন দেখা যায়।
+        প্যানাসিয়া এডুকেয়ার হোম স্কুলের ডিজিটাল পোর্টালে শ্রেণিভিত্তিক শিক্ষার্থী হাজিরা, শিক্ষকবৃন্দের তথ্য, বেতন ও বকেয়া, নোটিশ, রেজাল্ট ও ভর্তি আবেদন দেখা যায়।
       </p>
       <button type="button" onclick="switchTopSection('portal')"
               class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold cursor-pointer">
@@ -952,6 +1005,7 @@
   <script>
     const STORAGE_KEY_DATE_RECORDS = 'pehs_attendance_date_records_v1';
     const STORAGE_KEY_STUDENTS = 'pehs_students_roster_v4';
+    const STORAGE_KEY_TEACHERS = 'pehs_teachers_roster_v1';
     const STORAGE_KEY_SERIAL_IDS = 'pehs_attendance_serial_v1';
     const STORAGE_KEY_META = 'pehs_portal_meta_v1';
     const STORAGE_KEY_SPECIAL_HOLIDAYS = 'pehs_special_holidays_v1';
@@ -986,6 +1040,13 @@
 
     let cameraStream = null;
     let cameraScanTimer = null;
+
+    const initialTeachers = [
+      { id: 'T-01', name: 'মো: আমজাদ হোসেন', role: 'প্রধান শিক্ষক (বাংলা ও সাধারণ বিষয়)', phone: '01780840847', photo: '', attendanceByDate: {} },
+      { id: 'T-02', name: 'মোছা: আয়শা সিদ্দিকা', role: 'সহকারী শিক্ষক (ইংরেজি)', phone: '01720-110002', photo: '', attendanceByDate: {} },
+      { id: 'T-03', name: 'মো: আরিফুল ইসলাম', role: 'সহকারী শিক্ষক (গণিত ও বিজ্ঞান)', phone: '01720-110003', photo: '', attendanceByDate: {} },
+      { id: 'T-04', name: 'মোছা: তাসলিমা আক্তার', role: 'সহকারী শিক্ষক (প্রাথমিক শাখা)', phone: '01720-110004', photo: '', attendanceByDate: {} }
+    ];
 
     const initialStudents = [
       {
@@ -1062,6 +1123,7 @@
 
     const appState = {
       students: JSON.parse(JSON.stringify(initialStudents)),
+      teachers: JSON.parse(JSON.stringify(initialTeachers)),
       attendanceSerialIds: [],
       savedRecordsByDate: {},
       specialHolidays: [],
@@ -1296,6 +1358,239 @@
       });
     }
 
+    function persistTeachersToStorage() {
+      try { localStorage.setItem(STORAGE_KEY_TEACHERS, JSON.stringify(appState.teachers)); } catch (e) {}
+    }
+
+    function loadTeachersFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_TEACHERS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            appState.teachers = parsed.map((t) => ({
+              ...t,
+              attendanceByDate: t.attendanceByDate && typeof t.attendanceByDate === 'object' ? t.attendanceByDate : {}
+            }));
+          }
+        }
+      } catch (e) {}
+    }
+
+    function renderPortalTeachersPanel() {
+      const grid = document.getElementById('portal-teachers-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      appState.teachers.forEach((t, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex items-center gap-3.5';
+        card.innerHTML = `
+          ${renderPersonAvatarHtml(t, 'w-12 h-12', 'T')}
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-emerald-700">শিক্ষক #${toBanglaDigits(idx + 1)} (${escapeHtml(t.id)})</p>
+            <h4 class="font-bold text-sm sm:text-base text-slate-900 truncate">${escapeHtml(t.name)}</h4>
+            <p class="text-xs text-slate-600">${escapeHtml(t.role)}</p>
+            <p class="text-xs font-semibold text-slate-700 mt-0.5">মোবাইল: ${escapeHtml(toBanglaDigits(t.phone || '-'))}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function getSelectedTeacherRecordDate() {
+      return document.getElementById('teacher-record-date')?.value || getTodayKey();
+    }
+
+    function markTeacherAttendance(teacherId, targetStatus) {
+      if (!isAdminLoggedIn) { openAdminLoginModal(); return; }
+      const dateKey = getSelectedTeacherRecordDate();
+      const holidayInfo = isAnyHolidayOnDate(dateKey);
+      if (holidayInfo.isHoliday) {
+        showSystemNotice(`${holidayInfo.reason} — ছুটির দিনে শিক্ষক হাজিরা রেকর্ড করা যায় না।`);
+        return;
+      }
+
+      const teacher = appState.teachers.find((t) => t.id === teacherId);
+      if (!teacher) return;
+
+      teacher.attendanceByDate = teacher.attendanceByDate || {};
+      const nowTime = formatNowTime();
+      const cur = teacher.attendanceByDate[dateKey] || { status: 'none', inTime: null, outTime: null };
+
+      if (targetStatus === 'in') {
+        cur.status = 'in';
+        cur.inTime = cur.inTime || nowTime;
+      } else if (targetStatus === 'out') {
+        cur.status = 'out';
+        cur.inTime = cur.inTime || nowTime;
+        cur.outTime = nowTime;
+      }
+
+      teacher.attendanceByDate[dateKey] = cur;
+      persistTeachersToStorage();
+      renderTeacherAttendanceAdminPanel();
+      showSystemNotice(`${teacher.name}-এর ${targetStatus === 'in' ? 'উপস্থিতি' : 'ছুটি'} সেভ হয়েছে।`);
+    }
+
+    function renderTeacherAttendanceAdminPanel() {
+      const dateKey = getSelectedTeacherRecordDate();
+      const tbody = document.getElementById('admin-teacher-attendance-tbody');
+      const summary = document.getElementById('teacher-attendance-summary');
+      const holidayInfo = isAnyHolidayOnDate(dateKey);
+
+      const presentCount = holidayInfo.isHoliday
+        ? 0
+        : appState.teachers.filter((t) => ['in', 'out'].includes(t.attendanceByDate?.[dateKey]?.status)).length;
+
+      if (summary) {
+        summary.textContent = holidayInfo.isHoliday
+          ? `তারিখ: ${formatDateBn(dateKey)} • ${holidayInfo.reason}`
+          : `তারিখ: ${formatDateBn(dateKey)} • উপস্থিত শিক্ষক: ${toBanglaDigits(presentCount)} / ${toBanglaDigits(appState.teachers.length)} জন`;
+      }
+
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      appState.teachers.forEach((t, idx) => {
+        const rec = t.attendanceByDate?.[dateKey] || { status: 'none', inTime: null, outTime: null };
+        let badge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">হাজিরা হয়নি</span>`;
+        let timeText = '-';
+
+        if (holidayInfo.isHoliday) {
+          badge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">ছুটি</span>`;
+        } else if (rec.status === 'out') {
+          badge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">ছুটি নিয়েছেন</span>`;
+          timeText = `প্রবেশ: ${rec.inTime || '-'} • ছুটি: ${rec.outTime || '-'}`;
+        } else if (rec.status === 'in') {
+          badge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">উপস্থিত</span>`;
+          timeText = `প্রবেশ: ${rec.inTime || '-'}`;
+        }
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 font-bold text-slate-700"><span class="straight-number">${toBanglaDigits(idx + 1)}</span></td>
+          <td class="py-2.5 px-3 font-semibold text-emerald-800">${escapeHtml(t.id)}</td>
+          <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(t.name)}</td>
+          <td class="py-2.5 px-3 text-slate-600">${escapeHtml(t.role)}</td>
+          <td class="py-2.5 px-3 text-slate-600">${escapeHtml(timeText)}</td>
+          <td class="py-2.5 px-3">${badge}</td>
+          <td class="py-2.5 px-3 text-right no-print space-x-1.5">
+            <button type="button" onclick="markTeacherAttendance('${escapeHtml(t.id)}', 'in')"
+                    class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+              উপস্থিত
+            </button>
+            <button type="button" onclick="markTeacherAttendance('${escapeHtml(t.id)}', 'out')"
+                    class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">
+              ছুটি
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function downloadTeacherAttendanceCsv() {
+      const dateKey = getSelectedTeacherRecordDate();
+      const headers = ['Serial', 'Date', 'Teacher_ID', 'Teacher_Name', 'Role_Subject', 'Phone', 'In_Time', 'Leave_Time', 'Status'];
+      const lines = [headers.join(',')];
+
+      appState.teachers.forEach((t, idx) => {
+        const rec = t.attendanceByDate?.[dateKey] || { status: 'none', inTime: '', outTime: '' };
+        const stLabel = rec.status === 'out' ? 'Left' : (rec.status === 'in' ? 'Present' : 'Absent');
+        lines.push([
+          idx + 1,
+          dateKey,
+          `"${String(t.id).replace(/"/g, '""')}"`,
+          `"${String(t.name).replace(/"/g, '""')}"`,
+          `"${String(t.role).replace(/"/g, '""')}"`,
+          `"${String(t.phone || '').replace(/"/g, '""')}"`,
+          `"${String(rec.inTime || '').replace(/"/g, '""')}"`,
+          `"${String(rec.outTime || '').replace(/"/g, '""')}"`,
+          stLabel
+        ].join(','));
+      });
+
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Teacher-Attendance-${dateKey}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showSystemNotice(`${formatDateBn(dateKey)} তারিখের Teacher হাজিরা CSV ডাউনলোড হয়েছে।`);
+    }
+
+    function printTeacherAttendanceReport() {
+      const dateKey = getSelectedTeacherRecordDate();
+      const trHtml = appState.teachers.map((t, idx) => {
+        const rec = t.attendanceByDate?.[dateKey] || { status: 'none', inTime: '-', outTime: '-' };
+        const stLabel = rec.status === 'out' ? 'ছুটি নিয়েছেন' : (rec.status === 'in' ? 'উপস্থিত' : 'অনুপস্থিত');
+        return `
+          <tr>
+            <td>${toBanglaDigits(idx + 1)}</td>
+            <td>${escapeHtml(t.id)}</td>
+            <td>${escapeHtml(t.name)}</td>
+            <td>${escapeHtml(t.role)}</td>
+            <td>${escapeHtml(rec.inTime || '-')}</td>
+            <td>${escapeHtml(rec.outTime || '-')}</td>
+            <td>${stLabel}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const docHtml = `<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <title>Teacher Attendance - ${escapeHtml(dateKey)}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face { font-family: 'SutonnyMJ'; src: local('SutonnyMJ'), local('SutonnyMJ Regular'); }
+    body { font-family: 'SutonnyMJ', 'Hind Siliguri', sans-serif; margin: 24px; color: #0f172a; }
+    .slogan { font-size: 13px; color: #b45309; font-weight: 700; margin: 0; }
+    h1 { margin: 2px 0 0; font-size: 26px; color: #064e3b; }
+    .meta { margin: 4px 0 14px; font-size: 13px; color: #334155; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; }
+    th { background: #f1f5f9; }
+    .btn { margin-top: 16px; padding: 8px 16px; background: #047857; color: #fff; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    @media print { .btn { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="slogan">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</div>
+  <h1>প্যানাসিয়া এডুকেয়ার হোম স্কুল — শিক্ষক হাজিরা শিট</h1>
+  <p class="meta">প্রধান শিক্ষক: মো: আমজাদ হোসেন • শিমুলবাড়ী, জলঢাকা, নীলফামারী • তারিখ: ${escapeHtml(formatDateBn(dateKey))}</p>
+  <table>
+    <thead>
+      <tr>
+        <th>ক্রমিক</th>
+        <th>আইডি</th>
+        <th>শিক্ষকের নাম</th>
+        <th>পদবি / বিষয়</th>
+        <th>প্রবেশ সময়</th>
+        <th>ছুটি সময়</th>
+        <th>অবস্থা</th>
+      </tr>
+    </thead>
+    <tbody>${trHtml}</tbody>
+  </table>
+  <button class="btn" onclick="window.print()">Save as PDF / Print</button>
+</body>
+</html>`;
+
+      const win = window.open('', '_blank');
+      if (win && win.document) {
+        win.document.open();
+        win.document.write(docHtml);
+        win.document.close();
+        setTimeout(() => { try { win.print(); } catch (e) {} }, 250);
+      }
+    }
+
     function renderPersonAvatarHtml(person, sizeClass = 'w-11 h-11', badgeText = 'S') {
       const hasPhoto = Boolean(String(person?.photo || '').trim());
       if (hasPhoto) {
@@ -1527,7 +1822,7 @@
         if (rawMeta) {
           const meta = JSON.parse(rawMeta);
           if (typeof meta.admissionCount === 'number' && meta.admissionCount >= 1) appState.admissionCount = meta.admissionCount;
-          if (['scan', 'result', 'student', 'studentList', 'records'].includes(meta.activeAdminOption)) activeAdminOption = meta.activeAdminOption;
+          if (['scan', 'teacherAtt', 'result', 'student', 'studentList', 'records'].includes(meta.activeAdminOption)) activeAdminOption = meta.activeAdminOption;
         }
       } catch (e) {}
     }
@@ -1650,6 +1945,7 @@
 
       const panels = {
         scan: document.getElementById('admin-panel-scan'),
+        teacherAtt: document.getElementById('admin-panel-teacherAtt'),
         result: document.getElementById('admin-panel-result'),
         student: document.getElementById('admin-panel-student'),
         studentList: document.getElementById('admin-panel-student-list'),
@@ -1663,6 +1959,7 @@
 
       const buttons = {
         scan: document.getElementById('admin-btn-scan'),
+        teacherAtt: document.getElementById('admin-btn-teacherAtt'),
         result: document.getElementById('admin-btn-result'),
         student: document.getElementById('admin-btn-student'),
         studentList: document.getElementById('admin-btn-student-list'),
@@ -1690,6 +1987,8 @@
       if (sec === 'admin') {
         const dateInp = document.getElementById('admin-record-date');
         if (dateInp && !dateInp.value) dateInp.value = getTodayKey();
+        const tDateInp = document.getElementById('teacher-record-date');
+        if (tDateInp && !tDateInp.value) tDateInp.value = getTodayKey();
         openAdminOption(activeAdminOption || 'scan');
       }
     }
@@ -1706,6 +2005,7 @@
           ? 'portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800 cursor-pointer'
           : 'portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer';
       });
+      if (tabName === 'teachers') renderPortalTeachersPanel();
       if (tabName === 'notices') renderNotices();
       if (tabName === 'fees') renderStudentDatalist();
       if (shouldScroll && targetView) targetView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -3381,6 +3681,7 @@
     function renderAdminWorkspacePanels() {
       renderEarlyDismissalAdminUI();
       renderSpecialHolidaysPanel();
+      renderTeacherAttendanceAdminPanel();
       renderAdminQuickStudentButtons();
       renderClassBulkMarksTable();
       renderAdminResultsPreviewTable();
@@ -3392,6 +3693,7 @@
       renderPortalDayStatusBanner();
       renderStats();
       renderAttendanceSerialList();
+      renderPortalTeachersPanel();
       renderStudentDatalist();
       renderNotices();
       if (isAdminLoggedIn) renderAdminWorkspacePanels();
@@ -3401,12 +3703,14 @@
       populateAllClassSelects();
       resetResultSubjectRows();
       loadStudentsFromStorage();
+      loadTeachersFromStorage();
       loadDateRecordsFromStorage();
       loadSpecialHolidaysFromStorage();
       loadEarlyDismissalFromStorage();
       loadSerialAndMetaFromStorage();
       prepareTodayAttendanceList();
       document.getElementById('admin-record-date').value = getTodayKey();
+      document.getElementById('teacher-record-date').value = getTodayKey();
       renderAll();
       openPortalTab(null, false);
 
