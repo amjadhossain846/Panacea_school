@@ -51,14 +51,6 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <span id="cloud-status-badge"
-              class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/30 text-emerald-100 border border-emerald-300/50">
-          ক্লাউড: লাইভ সিঙ্ক চালু
-        </span>
-        <button type="button" onclick="openCloudConfigModal()"
-                class="px-2.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-xs font-bold cursor-pointer">
-          ক্লাউড সেটিংস
-        </button>
         <button type="button" onclick="switchTopSection('portal')"
                 class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">
           পোর্টাল
@@ -109,43 +101,6 @@
                 class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer">
           লগইন করুন
         </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Cloud Config Modal -->
-  <div id="cloud-config-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-        <h3 class="text-base font-bold text-slate-800">ক্লাউড ডাটাবেস সেটিংস</h3>
-        <button type="button" onclick="closeCloudConfigModal()" class="text-slate-400 hover:text-slate-700 font-bold text-sm cursor-pointer">✕</button>
-      </div>
-      <form onsubmit="handleSaveCloudConfig(event)" class="space-y-3">
-        <div>
-          <label for="cloud-db-url" class="block text-xs font-semibold text-slate-700 mb-1">Database URL</label>
-          <input type="url" id="cloud-db-url" required
-                 class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm" />
-        </div>
-        <div>
-          <label for="cloud-room-key" class="block text-xs font-semibold text-slate-700 mb-1">Room / Node Key</label>
-          <input type="text" id="cloud-room-key" required
-                 class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm" />
-        </div>
-        <div>
-          <label for="cloud-auth-secret" class="block text-xs font-semibold text-slate-700 mb-1">Auth / Secret (ঐচ্ছিক)</label>
-          <input type="text" id="cloud-auth-secret"
-                 class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm" />
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <button type="button" onclick="clearCloudConfig()"
-                  class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold cursor-pointer">
-            লোকাল মোড
-          </button>
-          <button type="submit"
-                  class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
-            সেভ ও সিঙ্ক করুন
-          </button>
-        </div>
       </form>
     </div>
   </div>
@@ -328,7 +283,6 @@
               </div>
             </div>
             <div class="text-[11px] text-slate-600 bg-emerald-50/80 border border-emerald-200 p-3 rounded-xl space-y-1">
-              <p>• <strong>ক্লাউড সিঙ্ক:</strong> panacea--school ডাটাবেস যুক্ত আছে; সব ফোনে একই ডেটা সিঙ্ক হবে।</p>
               <p>• <strong>শুক্রবার:</strong> সাপ্তাহিক ছুটি (শুধু শুক্রবার ছুটি থাকবে)।</p>
               <p>• <strong>বিকাল ৪:০০টার পর:</strong> QR ছাড়াই পোর্টালে <strong>স্কুল ছুটি হয়েছে</strong> দেখাবে।</p>
             </div>
@@ -785,23 +739,17 @@
           </p>
         </div>
 
-        <!-- Portal Left Logo + School Name with Logo in Front Below -->
+        <!-- Portal Single Logo + School Name -->
         <div class="w-full pt-1 flex items-center gap-3 sm:gap-5">
           <img src="logo.png"
-               alt="Panacea Educare Home Left Logo"
+               alt="Panacea Educare Home Logo"
                onerror="this.style.display='none';"
                class="w-12 h-12 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-amber-300 shadow-md shrink-0" />
 
-          <div class="flex-1 text-center space-y-1.5">
-            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5">
-              <img src="logo.png"
-                   alt="Panacea Educare Home Logo"
-                   onerror="this.style.display='none';"
-                   class="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover bg-white border-2 border-amber-300 shadow-md shrink-0" />
-              <h2 class="school-title-bangla text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
-                প্যানাসিয়া এডুকেয়ার হোম স্কুল
-              </h2>
-            </div>
+          <div class="flex-1 text-center space-y-1">
+            <h2 class="school-title-bangla text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
+              প্যানাসিয়া এডুকেয়ার হোম স্কুল
+            </h2>
             <p class="text-xs sm:text-sm font-semibold text-emerald-100">
               শিমুলবাড়ী, জলঢাকা, নীলফামারী
             </p>
@@ -1104,13 +1052,6 @@
     const STORAGE_KEY_META = 'pehs_portal_meta_clean_v1';
     const STORAGE_KEY_SPECIAL_HOLIDAYS = 'pehs_special_holidays_clean_v1';
     const STORAGE_KEY_EARLY_DISMISSAL = 'pehs_early_dismissal_clean_v1';
-    const STORAGE_KEY_CLOUD_CONFIG = 'pehs_firebase_cloud_config_v1';
-
-    const DEFAULT_CLOUD_CONFIG = {
-      dbUrl: 'https://panacea--school-default-rtdb.firebaseio.com',
-      roomKey: 'pehs_school_live',
-      secret: ''
-    };
 
     const PUNCH_COOLDOWN_MS = 2500;
     const MAX_SMS_CARDS = 2;
@@ -1143,12 +1084,6 @@
     let cameraStream = null;
     let cameraScanTimer = null;
 
-    let cloudConfig = { ...DEFAULT_CLOUD_CONFIG };
-    let cloudPollTimer = null;
-    let cloudPushDebounceTimer = null;
-    let lastCloudFingerprint = '';
-    let isApplyingCloudSnapshot = false;
-
     const appState = {
       students: [],
       teachers: [],
@@ -1157,247 +1092,8 @@
       specialHolidays: [],
       earlyDismissalByDate: {},
       notices: [],
-      admissionCount: 0,
-      updatedAt: 0
+      admissionCount: 0
     };
-
-    function loadCloudConfig() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_CLOUD_CONFIG);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          const candidateUrl = String(parsed.dbUrl || '').trim().replace(/\/+$/, '');
-          cloudConfig = {
-            dbUrl: candidateUrl || DEFAULT_CLOUD_CONFIG.dbUrl,
-            roomKey: String(parsed.roomKey || DEFAULT_CLOUD_CONFIG.roomKey || 'pehs_school_live').trim().replace(/^\/+|\/+$/g, '') || 'pehs_school_live',
-            secret: String(parsed.secret || DEFAULT_CLOUD_CONFIG.secret || '').trim()
-          };
-          return;
-        }
-      } catch (e) {}
-      cloudConfig = {
-        dbUrl: String(DEFAULT_CLOUD_CONFIG.dbUrl || '').trim().replace(/\/+$/, ''),
-        roomKey: String(DEFAULT_CLOUD_CONFIG.roomKey || 'pehs_school_live').trim().replace(/^\/+|\/+$/g, '') || 'pehs_school_live',
-        secret: String(DEFAULT_CLOUD_CONFIG.secret || '').trim()
-      };
-    }
-
-    function saveCloudConfig(cfg) {
-      cloudConfig = {
-        dbUrl: String(cfg.dbUrl || '').trim().replace(/\/+$/, ''),
-        roomKey: String(cfg.roomKey || 'pehs_school_live').trim().replace(/^\/+|\/+$/g, '') || 'pehs_school_live',
-        secret: String(cfg.secret || '').trim()
-      };
-      try {
-        localStorage.setItem(STORAGE_KEY_CLOUD_CONFIG, JSON.stringify(cloudConfig));
-      } catch (e) {}
-    }
-
-    function isCloudConfigured() {
-      return Boolean(cloudConfig.dbUrl && /^https?:\/\//i.test(cloudConfig.dbUrl));
-    }
-
-    function getCloudEndpointUrl() {
-      if (!isCloudConfigured()) return '';
-      const base = `${cloudConfig.dbUrl}/${encodeURIComponent(cloudConfig.roomKey)}.json`;
-      return cloudConfig.secret ? `${base}?auth=${encodeURIComponent(cloudConfig.secret)}` : base;
-    }
-
-    function updateCloudStatusBadge(modeText = null) {
-      const badge = document.getElementById('cloud-status-badge');
-      if (!badge) return;
-
-      if (modeText) {
-        badge.textContent = modeText;
-        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/30 text-sky-100 border border-sky-300/50';
-        return;
-      }
-
-      if (isCloudConfigured()) {
-        badge.textContent = 'ক্লাউড: লাইভ সিঙ্ক চালু';
-        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/30 text-emerald-100 border border-emerald-300/50';
-      } else {
-        badge.textContent = 'ক্লাউড: লোকাল মোড';
-        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40';
-      }
-    }
-
-    function openCloudConfigModal() {
-      document.getElementById('cloud-db-url').value = cloudConfig.dbUrl || '';
-      document.getElementById('cloud-room-key').value = cloudConfig.roomKey || 'pehs_school_live';
-      document.getElementById('cloud-auth-secret').value = cloudConfig.secret || '';
-      document.getElementById('cloud-config-modal').classList.remove('hidden');
-    }
-
-    function closeCloudConfigModal() {
-      document.getElementById('cloud-config-modal').classList.add('hidden');
-    }
-
-    async function handleSaveCloudConfig(e) {
-      e.preventDefault();
-      saveCloudConfig({
-        dbUrl: document.getElementById('cloud-db-url').value,
-        roomKey: document.getElementById('cloud-room-key').value,
-        secret: document.getElementById('cloud-auth-secret').value
-      });
-      closeCloudConfigModal();
-      updateCloudStatusBadge();
-      startCloudPolling();
-
-      if (isCloudConfigured()) {
-        await syncFromCloudNow(true);
-      } else {
-        showSystemNotice('লোকাল মোডে রাখা হয়েছে।');
-      }
-    }
-
-    async function clearCloudConfig() {
-      saveCloudConfig({ dbUrl: '', roomKey: 'pehs_school_live', secret: '' });
-      stopCloudPolling();
-      updateCloudStatusBadge();
-      closeCloudConfigModal();
-      showSystemNotice('ক্লাউড সিঙ্ক বন্ধ করা হয়েছে; এখন লোকাল স্টোরেজে কাজ করবে।');
-    }
-
-    function buildCloudPayload() {
-      return {
-        updatedAt: Number(appState.updatedAt || Date.now()),
-        students: appState.students || [],
-        teachers: appState.teachers || [],
-        attendanceSerialIds: appState.attendanceSerialIds || [],
-        savedRecordsByDate: appState.savedRecordsByDate || {},
-        specialHolidays: appState.specialHolidays || [],
-        earlyDismissalByDate: appState.earlyDismissalByDate || {},
-        notices: appState.notices || [],
-        admissionCount: Number(appState.admissionCount || 0)
-      };
-    }
-
-    function writeAllLocalStorageFromState() {
-      try {
-        localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(appState.students || []));
-        localStorage.setItem(STORAGE_KEY_TEACHERS, JSON.stringify(appState.teachers || []));
-        localStorage.setItem(STORAGE_KEY_NOTICES, JSON.stringify(appState.notices || []));
-        localStorage.setItem(STORAGE_KEY_DATE_RECORDS, JSON.stringify(appState.savedRecordsByDate || {}));
-        localStorage.setItem(STORAGE_KEY_SPECIAL_HOLIDAYS, JSON.stringify(appState.specialHolidays || []));
-        localStorage.setItem(STORAGE_KEY_EARLY_DISMISSAL, JSON.stringify(appState.earlyDismissalByDate || {}));
-        localStorage.setItem(STORAGE_KEY_SERIAL_IDS, JSON.stringify({ date: getTodayKey(), ids: appState.attendanceSerialIds || [] }));
-        localStorage.setItem(STORAGE_KEY_META, JSON.stringify({ admissionCount: appState.admissionCount || 0, activeAdminOption }));
-      } catch (e) {}
-    }
-
-    function applyCloudDataToApp(remoteData) {
-      if (!remoteData || typeof remoteData !== 'object') return false;
-      const serialized = JSON.stringify(remoteData);
-      if (serialized === lastCloudFingerprint) return false;
-
-      const remoteTs = Number(remoteData.updatedAt || 0);
-      const localTs = Number(appState.updatedAt || 0);
-      if (localTs > 0 && remoteTs > 0 && remoteTs < localTs) return false;
-
-      isApplyingCloudSnapshot = true;
-      appState.updatedAt = remoteTs || Date.now();
-      appState.students = Array.isArray(remoteData.students)
-        ? remoteData.students.map((s) => ({
-            ...s,
-            photo: s.photo || '',
-            subjects: Array.isArray(s.subjects) ? s.subjects : [],
-            attendanceByDate: s.attendanceByDate && typeof s.attendanceByDate === 'object' ? s.attendanceByDate : {}
-          }))
-        : [];
-      appState.teachers = Array.isArray(remoteData.teachers)
-        ? remoteData.teachers.map((t) => ({
-            ...t,
-            attendanceByDate: t.attendanceByDate && typeof t.attendanceByDate === 'object' ? t.attendanceByDate : {}
-          }))
-        : [];
-      appState.attendanceSerialIds = Array.isArray(remoteData.attendanceSerialIds) ? remoteData.attendanceSerialIds : [];
-      appState.savedRecordsByDate = remoteData.savedRecordsByDate && typeof remoteData.savedRecordsByDate === 'object' ? remoteData.savedRecordsByDate : {};
-      appState.specialHolidays = Array.isArray(remoteData.specialHolidays) ? remoteData.specialHolidays : [];
-      appState.earlyDismissalByDate = remoteData.earlyDismissalByDate && typeof remoteData.earlyDismissalByDate === 'object' ? remoteData.earlyDismissalByDate : {};
-      appState.notices = Array.isArray(remoteData.notices) ? remoteData.notices : [];
-      appState.admissionCount = Number(remoteData.admissionCount || 0);
-
-      lastCloudFingerprint = serialized;
-      writeAllLocalStorageFromState();
-      prepareTodayAttendanceList();
-      renderAll();
-      isApplyingCloudSnapshot = false;
-      return true;
-    }
-
-    async function pushStateToCloudNow() {
-      if (!isCloudConfigured() || isApplyingCloudSnapshot) return;
-      appState.updatedAt = Date.now();
-      const payload = buildCloudPayload();
-      lastCloudFingerprint = JSON.stringify(payload);
-
-      try {
-        updateCloudStatusBadge('ক্লাউড: সেভ হচ্ছে...');
-        const res = await fetch(getCloudEndpointUrl(), {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: lastCloudFingerprint
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        updateCloudStatusBadge('ক্লাউড: লাইভ সিঙ্ক চালু');
-      } catch (err) {
-        updateCloudStatusBadge('ক্লাউড: সংযোগ ত্রুটি');
-      }
-    }
-
-    function scheduleCloudPush() {
-      if (!isCloudConfigured() || isApplyingCloudSnapshot) return;
-      appState.updatedAt = Date.now();
-      clearTimeout(cloudPushDebounceTimer);
-      cloudPushDebounceTimer = setTimeout(() => {
-        pushStateToCloudNow();
-      }, 250);
-    }
-
-    async function syncFromCloudNow(seedIfEmpty = false) {
-      if (!isCloudConfigured()) {
-        showSystemNotice('ক্লাউড ডাটাবেস URL সেট করা নেই।');
-        return;
-      }
-
-      try {
-        updateCloudStatusBadge('ক্লাউড: সিঙ্ক হচ্ছে...');
-        const res = await fetch(getCloudEndpointUrl(), { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const remoteData = await res.json();
-
-        if (!remoteData && seedIfEmpty) {
-          await pushStateToCloudNow();
-          showSystemNotice('ক্লাউড ডাটাবেসে বর্তমান ডেটা পাঠানো হয়েছে।');
-          return;
-        }
-
-        const changed = applyCloudDataToApp(remoteData);
-        updateCloudStatusBadge('ক্লাউড: লাইভ সিঙ্ক চালু');
-        if (changed) {
-          showSystemNotice('ক্লাউড থেকে সব ফোনের লাইভ ডেটা আপডেট হয়েছে।');
-        }
-      } catch (err) {
-        updateCloudStatusBadge('ক্লাউড: সংযোগ ত্রুটি');
-        showSystemNotice('ক্লাউড থেকে ডেটা আনা যায়নি; Firebase Realtime Database Rules চেক করুন।');
-      }
-    }
-
-    function startCloudPolling() {
-      stopCloudPolling();
-      if (!isCloudConfigured()) return;
-      cloudPollTimer = setInterval(() => {
-        syncFromCloudNow(false);
-      }, 4000);
-    }
-
-    function stopCloudPolling() {
-      if (cloudPollTimer) {
-        clearInterval(cloudPollTimer);
-        cloudPollTimer = null;
-      }
-    }
 
     function clearAllSystemData() {
       if (!isAdminLoggedIn) { openAdminLoginModal(); return; }
@@ -1409,7 +1105,6 @@
       appState.earlyDismissalByDate = {};
       appState.notices = [];
       appState.admissionCount = 0;
-      appState.updatedAt = Date.now();
 
       [
         STORAGE_KEY_DATE_RECORDS,
@@ -1424,7 +1119,6 @@
         try { localStorage.removeItem(k); } catch (e) {}
       });
 
-      scheduleCloudPush();
       renderAll();
       showSystemNotice('সব ডেটা ক্লিয়ার করা হয়েছে। এখন নতুন ডেটা এন্ট্রি দিন।');
     }
@@ -1563,7 +1257,6 @@
 
       persistStudentsToStorage();
       persistDateRecordsToStorage();
-      scheduleCloudPush();
 
       renderAll();
       showSystemNotice(`৪:০০টার আগেই স্কুল ছুটি ঘোষণা করা হয়েছে (${nowTime})।`);
@@ -1574,7 +1267,6 @@
       const today = getTodayKey();
       delete appState.earlyDismissalByDate[today];
       persistEarlyDismissalToStorage();
-      scheduleCloudPush();
       renderAll();
       showSystemNotice('৪:০০টার আগে স্কুল ছুটির ঘোষণা বাতিল করা হয়েছে।');
     }
@@ -1613,7 +1305,6 @@
         persistNoticesToStorage();
       }
 
-      scheduleCloudPush();
       e.target.reset();
       renderAll();
       showSystemNotice(`${formatDateBn(dateVal)} তারিখের স্কুল বন্ধের তথ্য সেভ হয়েছে।`);
@@ -1623,7 +1314,6 @@
       if (!isAdminLoggedIn) { openAdminLoginModal(); return; }
       appState.specialHolidays = appState.specialHolidays.filter((h) => h.date !== dateVal);
       persistSpecialHolidaysToStorage();
-      scheduleCloudPush();
       renderAll();
       showSystemNotice(`${formatDateBn(dateVal)} তারিখের বিশেষ বন্ধ বাতিল করা হয়েছে।`);
     }
@@ -1658,7 +1348,6 @@
 
     function persistTeachersToStorage() {
       try { localStorage.setItem(STORAGE_KEY_TEACHERS, JSON.stringify(appState.teachers)); } catch (e) {}
-      scheduleCloudPush();
     }
 
     function loadTeachersFromStorage() {
@@ -2209,7 +1898,6 @@
 
     function persistStudentsToStorage() {
       try { localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(appState.students)); return true; } catch (e) { return false; }
-      finally { scheduleCloudPush(); }
     }
 
     function loadStudentsFromStorage() {
@@ -2228,7 +1916,6 @@
 
     function persistNoticesToStorage() {
       try { localStorage.setItem(STORAGE_KEY_NOTICES, JSON.stringify(appState.notices)); } catch (e) {}
-      scheduleCloudPush();
     }
 
     function loadNoticesFromStorage() {
@@ -2243,7 +1930,6 @@
 
     function persistDateRecordsToStorage() {
       try { localStorage.setItem(STORAGE_KEY_DATE_RECORDS, JSON.stringify(appState.savedRecordsByDate)); } catch (e) {}
-      scheduleCloudPush();
     }
 
     function loadDateRecordsFromStorage() {
@@ -2258,7 +1944,6 @@
 
     function persistSpecialHolidaysToStorage() {
       try { localStorage.setItem(STORAGE_KEY_SPECIAL_HOLIDAYS, JSON.stringify(appState.specialHolidays)); } catch (e) {}
-      scheduleCloudPush();
     }
 
     function loadSpecialHolidaysFromStorage() {
@@ -2273,7 +1958,6 @@
 
     function persistEarlyDismissalToStorage() {
       try { localStorage.setItem(STORAGE_KEY_EARLY_DISMISSAL, JSON.stringify(appState.earlyDismissalByDate)); } catch (e) {}
-      scheduleCloudPush();
     }
 
     function loadEarlyDismissalFromStorage() {
@@ -2291,7 +1975,6 @@
         localStorage.setItem(STORAGE_KEY_SERIAL_IDS, JSON.stringify({ date: getTodayKey(), ids: appState.attendanceSerialIds }));
         localStorage.setItem(STORAGE_KEY_META, JSON.stringify({ admissionCount: appState.admissionCount, activeAdminOption }));
       } catch (e) {}
-      scheduleCloudPush();
     }
 
     function loadSerialAndMetaFromStorage() {
@@ -4239,7 +3922,7 @@
       if (isAdminLoggedIn) renderAdminWorkspacePanels();
     }
 
-    document.addEventListener('DOMContentLoaded', async () => {
+    document.addEventListener('DOMContentLoaded', () => {
       populateAllClassSelects();
       resetResultSubjectRows();
       loadStudentsFromStorage();
@@ -4249,18 +3932,11 @@
       loadSpecialHolidaysFromStorage();
       loadEarlyDismissalFromStorage();
       loadSerialAndMetaFromStorage();
-      loadCloudConfig();
-      updateCloudStatusBadge();
       prepareTodayAttendanceList();
       document.getElementById('admin-record-date').value = getTodayKey();
       document.getElementById('teacher-record-date').value = getTodayKey();
       renderAll();
       openPortalTab(null, false);
-
-      if (isCloudConfigured()) {
-        await syncFromCloudNow(true);
-        startCloudPolling();
-      }
 
       setInterval(() => {
         renderPortalDayStatusBanner();
