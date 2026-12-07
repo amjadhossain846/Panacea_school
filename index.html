@@ -5,157 +5,93 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>প্যানাসিয়া এডুকেয়ার হোম স্কুল — পোর্টাল ও অ্যাডমিন</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     @font-face {
       font-family: 'SutonnyMJ';
       src: local('SutonnyMJ'), local('SutonnyMJ Regular');
-      font-weight: normal;
-      font-style: normal;
     }
     body {
-      font-family: 'SutonnyMJ', 'Hind Siliguri', sans-serif;
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
     }
     .school-title-bangla {
       font-family: 'SutonnyMJ', 'Hind Siliguri', sans-serif;
-      letter-spacing: 0.01em;
     }
     .straight-number {
-      font-family: 'Hind Siliguri', sans-serif !important;
-      font-style: normal !important;
       font-variant-numeric: tabular-nums;
-      line-height: 1 !important;
     }
     @media print {
       .no-print {
         display: none !important;
       }
+      body {
+        background-color: #ffffff !important;
+      }
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col">
 
-  <!-- Top Header -->
+  <!-- Top Navigation Bar -->
   <header class="bg-emerald-950 text-white shadow-md sticky top-0 z-30 no-print">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 space-y-2">
-      <div class="w-full text-center border-b border-emerald-800/70 pb-1.5">
-        <p class="text-xs sm:text-sm font-bold text-amber-300 tracking-wide leading-tight">
-          বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়
-        </p>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <img src="logo.png"
-               alt="Panacea Educare Home Logo"
-               onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');"
-               class="w-10 h-10 rounded-full object-cover bg-white border-2 border-amber-400 shadow shrink-0" />
-          <div id="header-logo-fallback"
-               class="hidden w-10 h-10 rounded-full bg-amber-400 text-slate-950 font-bold flex items-center justify-center text-xs shadow shrink-0">
-            PEHS
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="switchTopSection('portal')"
-                  class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold cursor-pointer">
-            মূল পোর্টাল
-          </button>
-          <span id="admin-status-pill" class="hidden px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-bold">
-            অ্যাডমিন সক্রিয়
-          </span>
-          <button type="button" id="btn-admin-login-top" onclick="openAdminLoginModal()"
-                  class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold cursor-pointer">
-            Admin Login
-          </button>
-          <button type="button" id="btn-admin-logout-top" onclick="logoutAdmin()"
-                  class="hidden px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
-            Logout
-          </button>
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <img src="logo.png"
+             alt="Panacea Educare Home Logo"
+             onerror="this.style.display='none';"
+             class="w-9 h-9 rounded-full object-cover bg-white border border-amber-300 shrink-0" />
+        <div>
+          <p class="text-[11px] font-bold text-amber-300 leading-none">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
+          <h1 class="school-title-bangla text-lg sm:text-xl font-bold leading-tight">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h1>
         </div>
       </div>
 
-      <!-- School Name, then Head Teacher Name & Location right below -->
-      <div class="w-full border-t border-emerald-800/80 pt-2 text-center space-y-1">
-        <h1 class="school-title-bangla w-full text-2xl sm:text-4xl md:text-5xl font-bold leading-tight text-white">
-          প্যানাসিয়া এডুকেয়ার হোম স্কুল
-        </h1>
-        <p class="text-xs sm:text-sm font-semibold text-emerald-100">
-          প্রধান শিক্ষক: মো: আমজাদ হোসেন (01780840847) • শিমুলবাড়ী, জলঢাকা, নীলফামারী
-        </p>
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="cloud-status-badge"
+              class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/30 text-emerald-100 border border-emerald-300/50">
+          ক্লাউড: লাইভ সিঙ্ক চালু
+        </span>
+        <button type="button" onclick="openCloudConfigModal()"
+                class="px-2.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-xs font-bold cursor-pointer">
+          ক্লাউড সেটিংস
+        </button>
+        <button type="button" onclick="switchTopSection('portal')"
+                class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">
+          পোর্টাল
+        </button>
+        <button type="button" id="btn-admin-login-top" onclick="openAdminLoginModal()"
+                class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold cursor-pointer">
+          Admin Login
+        </button>
+        <span id="admin-status-pill"
+              class="hidden px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">
+          অ্যাডমিন সক্রিয়
+        </span>
+        <button type="button" id="btn-admin-logout-top" onclick="logoutAdmin()"
+                class="hidden px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
+          Logout
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- System Notice Toast -->
+  <!-- System Status Notice -->
   <div id="system-status-bar"
-       class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-2xl border border-slate-700 no-print">
+       class="hidden fixed bottom-4 right-4 z-50 max-w-sm bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-2xl border border-emerald-400/40">
   </div>
 
   <!-- SMS Toast Container -->
-  <div id="sms-toast-container" class="fixed bottom-4 right-4 z-40 no-print"></div>
-
-  <!-- Cloud Sync Config Modal -->
-  <div id="cloud-config-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md p-5 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-        <div>
-          <h3 class="text-base font-bold text-slate-900">সব ফোনে একসাথে ডেটা সিঙ্ক (Firebase)</h3>
-          <p class="text-xs text-slate-500">Firebase Realtime Database URL দিলে সব ডিভাইসে একই তথ্য দেখাবে</p>
-        </div>
-        <button type="button" onclick="closeCloudConfigModal()" class="text-slate-400 hover:text-slate-700 font-bold text-sm cursor-pointer">✕</button>
-      </div>
-
-      <form onsubmit="handleSaveCloudConfig(event)" class="space-y-3">
-        <div>
-          <label for="cloud-db-url" class="block text-xs font-semibold text-slate-700 mb-1">Firebase Database URL *</label>
-          <input type="url" id="cloud-db-url"
-                 placeholder="https://panacea--school-default-rtdb.firebaseio.com"
-                 class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm" />
-        </div>
-        <div>
-          <label for="cloud-room-key" class="block text-xs font-semibold text-slate-700 mb-1">স্কুল ডেটা পাথ / রুম নাম</label>
-          <input type="text" id="cloud-room-key" value="pehs_school_live"
-                 placeholder="pehs_school_live"
-                 class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm" />
-        </div>
-        <div>
-          <label for="cloud-auth-secret" class="block text-xs font-semibold text-slate-700 mb-1">Database Secret / Auth Key (ঐচ্ছিক)</label>
-          <input type="password" id="cloud-auth-secret"
-                 placeholder="প্রয়োজন হলে auth টোকেন দিন"
-                 class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm" />
-        </div>
-
-        <div class="rounded-xl bg-sky-50 border border-sky-200 p-3 text-[11px] text-sky-900 space-y-1">
-          <p>• আপনার <strong>panacea--school</strong> ডাটাবেস URL ইতিমধ্যে কোডে যুক্ত আছে।</p>
-          <p>• URL সেভ করলে প্রতি ৪ সেকেন্ডে ক্লাউড থেকে নতুন ডেটা সিঙ্ক হবে এবং পরিবর্তন সাথে সাথে পুশ হবে।</p>
-        </div>
-
-        <div class="flex flex-wrap gap-2 pt-1">
-          <button type="submit"
-                  class="flex-1 py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
-            সেভ ও সিঙ্ক চালু করুন
-          </button>
-          <button type="button" onclick="syncFromCloudNow()"
-                  class="py-2 px-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold cursor-pointer">
-            এখনই সিঙ্ক করুন
-          </button>
-          <button type="button" onclick="clearCloudConfig()"
-                  class="py-2 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold cursor-pointer">
-            বন্ধ করুন
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
+  <div id="sms-toast-container" class="fixed bottom-4 left-4 z-40 pointer-events-none no-print"></div>
 
   <!-- Admin Login Modal -->
-  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-sm p-5 space-y-4">
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-sm w-full p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-        <h3 class="text-base font-bold text-slate-900">অ্যাডমিন লগইন</h3>
+        <h3 class="text-base font-bold text-slate-800">অ্যাডমিন লগইন</h3>
         <button type="button" onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-slate-700 font-bold text-sm cursor-pointer">✕</button>
       </div>
       <form onsubmit="handleAdminLoginSubmit(event)" class="space-y-3">
@@ -166,7 +102,7 @@
         </div>
         <div>
           <label for="admin-password" class="block text-xs font-semibold text-slate-700 mb-1">পাসওয়ার্ড</label>
-          <input type="password" id="admin-password" required placeholder="1234"
+          <input type="password" id="admin-password" required placeholder="••••"
                  class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
         </div>
         <button type="submit"
@@ -177,26 +113,59 @@
     </div>
   </div>
 
-  <!-- Student QR Code Modal -->
-  <div id="student-qr-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-sm p-5 space-y-4">
+  <!-- Cloud Config Modal -->
+  <div id="cloud-config-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <h3 class="text-base font-bold text-slate-800">ক্লাউড ডাটাবেস সেটিংস</h3>
+        <button type="button" onclick="closeCloudConfigModal()" class="text-slate-400 hover:text-slate-700 font-bold text-sm cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="handleSaveCloudConfig(event)" class="space-y-3">
         <div>
-          <h3 id="qr-modal-student-name" class="text-base font-bold text-slate-900">শিক্ষার্থীর নাম</h3>
-          <p id="qr-modal-student-meta" class="text-xs text-slate-500">রোল • শ্রেণি • আইডি</p>
+          <label for="cloud-db-url" class="block text-xs font-semibold text-slate-700 mb-1">Database URL</label>
+          <input type="url" id="cloud-db-url" required
+                 class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm" />
         </div>
+        <div>
+          <label for="cloud-room-key" class="block text-xs font-semibold text-slate-700 mb-1">Room / Node Key</label>
+          <input type="text" id="cloud-room-key" required
+                 class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm" />
+        </div>
+        <div>
+          <label for="cloud-auth-secret" class="block text-xs font-semibold text-slate-700 mb-1">Auth / Secret (ঐচ্ছিক)</label>
+          <input type="text" id="cloud-auth-secret"
+                 class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm" />
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button type="button" onclick="clearCloudConfig()"
+                  class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold cursor-pointer">
+            লোকাল মোড
+          </button>
+          <button type="submit"
+                  class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
+            সেভ ও সিঙ্ক করুন
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Student QR Modal -->
+  <div id="student-qr-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <h3 class="text-base font-bold text-slate-800">শিক্ষার্থীর QR কোড</h3>
         <button type="button" onclick="closeStudentQrModal()" class="text-slate-400 hover:text-slate-700 font-bold text-sm cursor-pointer">✕</button>
       </div>
 
-      <div id="qr-modal-capture-box" class="rounded-2xl border-2 border-emerald-700/25 bg-emerald-50/40 p-4 flex flex-col items-center space-y-2.5">
-        <div class="text-center space-y-0.5">
-          <p class="text-xs font-semibold text-emerald-700">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
-          <p class="school-title-bangla text-sm font-bold text-emerald-950">প্যানাসিয়া এডুকেয়ার হোম স্কুল</p>
-          <p class="text-[11px] font-semibold text-slate-700">প্রধান শিক্ষক: মো: আমজাদ হোসেন • শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
+      <div id="qr-modal-capture-box" class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 flex flex-col items-center text-center space-y-2.5">
+        <div id="qr-student-photo-above"></div>
+        <div>
+          <h4 id="qr-modal-student-name" class="text-base font-bold text-slate-900"></h4>
+          <p id="qr-modal-student-meta" class="text-xs text-slate-600"></p>
         </div>
-        <div id="qr-student-photo-above" class="flex flex-col items-center justify-center"></div>
-        <div id="qr-code-render-area" class="p-2.5 bg-white rounded-xl border border-slate-200 shadow-sm flex items-center justify-center"></div>
-        <p id="qr-modal-code-label" class="text-xs font-bold text-emerald-950"></p>
+        <div id="qr-code-render-area" class="p-2.5 bg-white rounded-xl border border-slate-200 shadow-xs"></div>
+        <p id="qr-modal-code-label" class="text-xs font-bold text-emerald-900"></p>
       </div>
 
       <div id="qr-modal-live-status" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700"></div>
@@ -204,35 +173,31 @@
       <div class="grid grid-cols-2 gap-2">
         <button type="button" onclick="triggerCurrentStudentQrAttendance()"
                 class="py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
-          QR শো / স্ক্যান করুন
+          হাজিরা স্ক্যান করুন
         </button>
         <button type="button" onclick="downloadCurrentStudentQrPng()"
                 class="py-2 px-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer">
-          ছবি সহ QR ডাউনলোড
+          QR ছবি ডাউনলোড
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Teacher QR Code Modal -->
-  <div id="teacher-qr-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-sm p-5 space-y-4">
+  <!-- Teacher QR Modal -->
+  <div id="teacher-qr-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-sm w-full p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-        <div>
-          <h3 id="tqr-modal-name" class="text-base font-bold text-slate-900">শিক্ষকের নাম</h3>
-          <p id="tqr-modal-meta" class="text-xs text-slate-500">আইডি • পদবি / বিষয়</p>
-        </div>
+        <h3 class="text-base font-bold text-slate-800">শিক্ষকের QR কোড</h3>
         <button type="button" onclick="closeTeacherQrModal()" class="text-slate-400 hover:text-slate-700 font-bold text-sm cursor-pointer">✕</button>
       </div>
 
-      <div id="tqr-modal-capture-box" class="rounded-2xl border-2 border-emerald-700/25 bg-emerald-50/40 p-4 flex flex-col items-center space-y-2.5">
-        <div class="text-center space-y-0.5">
-          <p class="text-xs font-semibold text-emerald-700">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
-          <p class="school-title-bangla text-sm font-bold text-emerald-950">প্যানাসিয়া এডুকেয়ার হোম স্কুল</p>
-          <p class="text-[11px] font-semibold text-slate-700">শিক্ষক পরিচয় ও হাজিরা QR • শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
+      <div id="tqr-modal-capture-box" class="rounded-xl border border-blue-200 bg-blue-50/40 p-4 flex flex-col items-center text-center space-y-2.5">
+        <div>
+          <h4 id="tqr-modal-name" class="text-base font-bold text-slate-900"></h4>
+          <p id="tqr-modal-meta" class="text-xs text-slate-600"></p>
         </div>
-        <div id="tqr-code-render-area" class="p-2.5 bg-white rounded-xl border border-slate-200 shadow-sm flex items-center justify-center"></div>
-        <p id="tqr-modal-code-label" class="text-xs font-bold text-emerald-950"></p>
+        <div id="tqr-code-render-area" class="p-2.5 bg-white rounded-xl border border-slate-200 shadow-xs"></div>
+        <p id="tqr-modal-code-label" class="text-xs font-bold text-blue-900"></p>
       </div>
 
       <div id="tqr-modal-live-status" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700"></div>
@@ -240,11 +205,11 @@
       <div class="grid grid-cols-2 gap-2">
         <button type="button" onclick="triggerCurrentTeacherQrAttendance()"
                 class="py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
-          QR শো / হাজিরা দিন
+          হাজিরা স্ক্যান করুন
         </button>
         <button type="button" onclick="downloadCurrentTeacherQrPng()"
                 class="py-2 px-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer">
-          Teacher QR ডাউনলোড
+          QR ছবি ডাউনলোড
         </button>
       </div>
     </div>
@@ -253,76 +218,74 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
 
-    <!-- ==================== ADMIN WORKSPACE SECTION ==================== -->
-    <section id="section-admin-workspace" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm flex flex-wrap items-center justify-between gap-2 no-print">
-        <div class="flex flex-wrap gap-2">
-          <button type="button" id="admin-btn-scan" onclick="openAdminOption('scan')"
-                  class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow-sm cursor-pointer">
-            শিক্ষার্থী ও শিক্ষক QR / কোড হাজিরা
-          </button>
-          <button type="button" id="admin-btn-teacherAtt" onclick="openAdminOption('teacherAtt')"
-                  class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
-            শিক্ষক হাজিরা, QR ও ডাউনলোড
-          </button>
-          <button type="button" id="admin-btn-result" onclick="openAdminOption('result')"
-                  class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
-            রেজাল্ট আপলোড
-          </button>
-          <button type="button" id="admin-btn-student" onclick="openAdminOption('student')"
-                  class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
-            শিক্ষার্থী তথ্য আপলোড
-          </button>
-          <button type="button" id="admin-btn-student-list" onclick="openAdminOption('studentList')"
-                  class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
-            শিক্ষার্থী তালিকা
-          </button>
-          <button type="button" id="admin-btn-records" onclick="openAdminOption('records')"
-                  class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
-            শ্রেণিভিত্তিক হাজিরা শিট ও ডাউনলোড
-          </button>
+    <!-- ==================== ADMIN WORKSPACE ==================== -->
+    <section id="section-admin-workspace" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 no-print">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">অ্যাডমিন কন্ট্রোল প্যানেল</h2>
+          <p class="text-xs text-slate-500">হাজিরা স্ক্যান, শিক্ষক হাজিরা, রেজাল্ট, শিক্ষার্থী তথ্য ও রিপোর্ট পরিচালনা করুন</p>
         </div>
 
-        <button type="button" onclick="clearAllSystemData()"
-                class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
-          সব ডেটা ক্লিয়ার করুন
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="early-dismissal-status-text"
+                class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">
+            ৪:০০টার আগে স্কুল ছুটি: বন্ধ (স্বাভাবিক সময়সূচি চালু)
+          </span>
+          <button type="button" id="btn-declare-early-dismissal" onclick="declareEarlySchoolDismissal()"
+                  class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">
+            ৪:০০টার আগে স্কুল ছুটি ঘোষণা
+          </button>
+          <button type="button" id="btn-cancel-early-dismissal" onclick="cancelEarlySchoolDismissal()"
+                  class="hidden px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+            আগাম ছুটি বাতিল করুন
+          </button>
+          <button type="button" onclick="clearAllSystemData()"
+                  class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold cursor-pointer">
+            সব ডেটা রিসেট
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap gap-2 no-print">
+        <button type="button" id="admin-btn-scan" onclick="openAdminOption('scan')"
+                class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow-sm cursor-pointer">
+          QR / রোল হাজিরা স্ক্যান
+        </button>
+        <button type="button" id="admin-btn-teacherAtt" onclick="openAdminOption('teacherAtt')"
+                class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
+          শিক্ষক এন্ট্রি ও হাজিরা
+        </button>
+        <button type="button" id="admin-btn-result" onclick="openAdminOption('result')"
+                class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
+          রেজাল্ট আপলোড
+        </button>
+        <button type="button" id="admin-btn-student" onclick="openAdminOption('student')"
+                class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
+          শিক্ষার্থী এন্ট্রি ও ছবি
+        </button>
+        <button type="button" id="admin-btn-student-list" onclick="openAdminOption('studentList')"
+                class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
+          শিক্ষার্থী তালিকা ও QR
+        </button>
+        <button type="button" id="admin-btn-records" onclick="openAdminOption('records')"
+                class="admin-opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
+          শ্রেণিভিত্তিক হাজিরা শিট
         </button>
       </div>
 
-      <!-- OPTION 1 PANEL: STUDENT & TEACHER SCAN ATTENDANCE + EARLY DISMISSAL + SPECIAL HOLIDAY MANAGER -->
-      <div id="admin-panel-scan" class="admin-option-panel space-y-5">
+      <!-- OPTION 1A PANEL: SCAN & HOLIDAY MANAGEMENT -->
+      <div id="admin-panel-scan" class="admin-option-panel space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 class="text-lg font-bold text-slate-800">শিক্ষার্থী ও শিক্ষক স্ক্যান হাজিরা</h3>
-                <p class="text-xs text-slate-500">শিক্ষার্থীর রোল/আইডি অথবা শিক্ষকের আইডি (যেমন: T-01) স্ক্যান বা লিখে হাজিরা দিন</p>
+                <h3 class="text-base sm:text-lg font-bold text-slate-800">শিক্ষার্থী ও শিক্ষক হাজিরা স্ক্যান</h3>
+                <p class="text-xs text-slate-500">রোল/আইডি লিখুন, ক্যামেরা স্ক্যান করুন অথবা কুইক বাটনে চাপুন</p>
               </div>
-              <button type="button" id="btn-toggle-camera" onclick="toggleCameraScanner()"
-                      class="px-3.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer no-print">
-                ক্যামেরা স্ক্যান চালু/বন্ধ
+              <button type="button" onclick="toggleCameraScanner()"
+                      class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer no-print">
+                ক্যামেরা স্ক্যানার
               </button>
-            </div>
-
-            <div class="rounded-xl border border-amber-300 bg-amber-50/70 p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 no-print">
-              <div class="space-y-0.5">
-                <p id="early-dismissal-status-text" class="text-xs sm:text-sm font-bold text-amber-950">
-                  ৪:০০টার আগে স্কুল ছুটি: বন্ধ (স্বাভাবিক সময়সূচি চালু)
-                </p>
-                <p class="text-[11px] text-amber-800">
-                  কোনো দিন ৪:০০টার আগেই স্কুল ছুটি হলে নিচের বাটনে চাপলে সবাইকে "স্কুল ছুটি হয়েছে" দেখাবে।
-                </p>
-              </div>
-              <div class="flex flex-wrap gap-2 shrink-0">
-                <button type="button" id="btn-declare-early-dismissal" onclick="declareEarlySchoolDismissal()"
-                        class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm cursor-pointer">
-                  ৪:০০টার আগেই স্কুল ছুটি ঘোষণা করুন
-                </button>
-                <button type="button" id="btn-cancel-early-dismissal" onclick="cancelEarlySchoolDismissal()"
-                        class="hidden px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
-                  ছুটি বাতিল করুন
-                </button>
-              </div>
             </div>
 
             <form onsubmit="handleAdminScanSubmit(event)" class="flex flex-col sm:flex-row gap-2.5 no-print">
@@ -822,19 +785,27 @@
           </p>
         </div>
 
-        <div class="w-full pt-1 text-center space-y-1.5">
-          <div class="flex items-center justify-center gap-3">
-            <img src="logo.png"
-                 alt="Panacea Educare Home Logo"
-                 onerror="this.style.display='none';"
-                 class="w-11 h-11 sm:w-14 sm:h-14 rounded-full object-cover bg-white border-2 border-amber-300 shadow-md shrink-0" />
-            <h2 class="school-title-bangla text-2xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight">
-              প্যানাসিয়া এডুকেয়ার হোম স্কুল
-            </h2>
+        <!-- Portal Left Logo + School Name with Logo in Front Below -->
+        <div class="w-full pt-1 flex items-center gap-3 sm:gap-5">
+          <img src="logo.png"
+               alt="Panacea Educare Home Left Logo"
+               onerror="this.style.display='none';"
+               class="w-12 h-12 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-amber-300 shadow-md shrink-0" />
+
+          <div class="flex-1 text-center space-y-1.5">
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5">
+              <img src="logo.png"
+                   alt="Panacea Educare Home Logo"
+                   onerror="this.style.display='none';"
+                   class="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover bg-white border-2 border-amber-300 shadow-md shrink-0" />
+              <h2 class="school-title-bangla text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
+                প্যানাসিয়া এডুকেয়ার হোম স্কুল
+              </h2>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-emerald-100">
+              শিমুলবাড়ী, জলঢাকা, নীলফামারী
+            </p>
           </div>
-          <p class="text-xs sm:text-sm font-semibold text-emerald-100">
-            প্রধান শিক্ষক: মো: আমজাদ হোসেন (01780840847) • শিমুলবাড়ী, জলঢাকা, নীলফামারী
-          </p>
         </div>
       </div>
 
@@ -1104,7 +1075,7 @@
     <section id="section-demo" class="hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
       <p class="text-xs font-bold text-amber-700">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
       <h2 class="school-title-bangla text-2xl font-bold text-slate-800">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h2>
-      <p class="text-xs font-semibold text-slate-700">প্রধান শিক্ষক: মো: আমজাদ হোসেন • শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
+      <p class="text-xs font-semibold text-slate-700">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
       <button type="button" onclick="switchTopSection('portal')"
               class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold cursor-pointer">
         মূল পোর্টালে ফিরুন
@@ -1121,7 +1092,7 @@
       <span class="font-bold text-emerald-800">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</span>
     </div>
     <p class="school-title-bangla font-bold text-sm text-slate-800">প্যানাসিয়া এডুকেয়ার হোম স্কুল</p>
-    <p class="text-slate-600">প্রধান শিক্ষক: মো: আমজাদ হোসেন (01780840847) • শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
+    <p class="text-slate-600">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
   </footer>
 
   <script>
@@ -1135,7 +1106,6 @@
     const STORAGE_KEY_EARLY_DISMISSAL = 'pehs_early_dismissal_clean_v1';
     const STORAGE_KEY_CLOUD_CONFIG = 'pehs_firebase_cloud_config_v1';
 
-    // আপনার Panacea-school Firebase Realtime Database URL স্থায়ীভাবে যুক্ত করা হয়েছে
     const DEFAULT_CLOUD_CONFIG = {
       dbUrl: 'https://panacea--school-default-rtdb.firebaseio.com',
       roomKey: 'pehs_school_live',
@@ -2058,7 +2028,7 @@
 <body>
   <div class="slogan">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</div>
   <h1>প্যানাসিয়া এডুকেয়ার হোম স্কুল — শিক্ষক হাজিরা শিট</h1>
-  <p class="meta">প্রধান শিক্ষক: মো: আমজাদ হোসেন • শিমুলবাড়ী, জলঢাকা, নীলফামারী • তারিখ: ${escapeHtml(formatDateBn(dateKey))}</p>
+  <p class="meta">শিমুলবাড়ী, জলঢাকা, নীলফামারী • তারিখ: ${escapeHtml(formatDateBn(dateKey))}</p>
   <table>
     <thead>
       <tr>
@@ -3149,7 +3119,7 @@
             <div class="bg-emerald-900 text-white p-4 sm:p-5 text-center space-y-1">
               <p class="text-xs font-semibold text-amber-300">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
               <h4 class="school-title-bangla text-xl sm:text-3xl font-bold">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h4>
-              <p class="text-xs text-emerald-100 font-semibold">প্রধান শিক্ষক: মো: আমজাদ হোসেন • শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
+              <p class="text-xs text-emerald-100 font-semibold">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
               <div class="pt-1">
                 <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-bold">
                   ACADEMIC RESULT SHEET • ${escapeHtml(student.examName || 'বার্ষিক পরীক্ষা ২০২৬')}
@@ -3272,7 +3242,7 @@
     <div class="head">
       <div class="slogan">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</div>
       <h1>প্যানাসিয়া এডুকেয়ার হোম স্কুল</h1>
-      <p>প্রধান শিক্ষক: মো: আমজাদ হোসেন • শিমুলবাড়ী, জলঢাকা, নীলফামারী • ${escapeHtml(student.examName || 'বার্ষিক পরীক্ষা ২০২৬')}</p>
+      <p>শিমুলবাড়ী, জলঢাকা, নীলফামারী • ${escapeHtml(student.examName || 'বার্ষিক পরীক্ষা ২০২৬')}</p>
     </div>
     <div class="meta">
       <div>শিক্ষার্থীর নাম: <strong>${escapeHtml(student.name)}</strong></div>
@@ -3283,7 +3253,7 @@
     ${tableHtml}
     <div class="sig">
       <span>শ্রেণি শিক্ষকের স্বাক্ষর</span>
-      <span>প্রধান শিক্ষকের স্বাক্ষর (মো: আমজাদ হোসেন)</span>
+      <span>প্রধান শিক্ষকের স্বাক্ষর</span>
     </div>
   </div>
   <button class="btn" onclick="window.print()">Save as PDF / Print Result Sheet</button>
@@ -3917,7 +3887,7 @@
 <body>
   <div class="slogan">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</div>
   <h1>প্যানাসিয়া এডুকেয়ার হোম স্কুল — ${escapeHtml(className)} হাজিরা শিট</h1>
-  <p class="meta">প্রধান শিক্ষক: মো: আমজাদ হোসেন • শিমুলবাড়ী, জলঢাকা, নীলফামারী • তারিখ: ${escapeHtml(formatDateBn(dateKey))}</p>
+  <p class="meta">শিমুলবাড়ী, জলঢাকা, নীলফামারী • তারিখ: ${escapeHtml(formatDateBn(dateKey))}</p>
   <table>
     <thead>
       <tr>
@@ -4077,7 +4047,7 @@
   <div class="header">
     <p class="slogan">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
     <h1 class="school-name">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h1>
-    <p class="school-meta">প্রধান শিক্ষক: মো: আমজাদ হোসেন (01780840847) • শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
+    <p class="school-meta">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
   </div>
   <div class="date-badge">তারিখ: ${escapeHtml(formatDateBn(notice.date))}</div>
   <h2 class="notice-title">${escapeHtml(notice.title)}</h2>
