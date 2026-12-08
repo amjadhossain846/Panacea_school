@@ -30,6 +30,25 @@
       font-variant-numeric: tabular-nums;
     }
 
+    #camera-scanner-box.camera-full-mode {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+    }
+
+    #camera-scanner-box.camera-full-mode #camera-video {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      object-fit: cover;
+    }
+
     @media print {
       .no-print {
         display: none !important;
@@ -308,7 +327,7 @@
           <div class="lg:col-span-2 space-y-4">
             <div>
               <h3 class="text-lg sm:text-xl font-bold text-slate-800">QR / রোল / শিক্ষক আইডি স্ক্যান হাজিরা</h3>
-              <p class="text-xs text-slate-500">স্ক্যান সাউন্ড চালু আছে • ১টি হাজিরার পর ক্যামেরা চালু থাকবে; Present হওয়ার ১০ মিনিট পর পুনরায় স্ক্যান করলে "ছুটি নিয়েছে" দেখাবে</p>
+              <p class="text-xs text-slate-500">স্ক্যান সাউন্ড চালু আছে • ক্যামেরা লুকিয়ে যাবে না • ১ম ছুটি নেওয়ার সময় স্থির থাকবে (পরের স্ক্যানে বদলাবে না)</p>
             </div>
 
             <form onsubmit="handleAdminScanSubmit(event)" class="flex flex-col sm:flex-row gap-2.5">
@@ -325,12 +344,21 @@
               </button>
             </form>
 
-            <div id="camera-scanner-box" class="hidden rounded-xl border border-blue-200 bg-slate-950 p-3 space-y-2">
-              <div class="flex items-center justify-between text-white text-xs">
-                <span id="camera-scanner-status-label">ক্যামেরা QR/Barcode স্ক্যানার চালু (ধারাবাহিক মোড)...</span>
-                <button type="button" onclick="stopCameraScanner()" class="px-2.5 py-1 rounded bg-rose-600 font-bold cursor-pointer">বন্ধ করুন</button>
+            <div id="camera-scanner-box" class="hidden rounded-xl border border-blue-200 bg-slate-950 p-3 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-white text-xs">
+                <span id="camera-scanner-status-label">ক্যামেরা QR/Barcode স্ক্যানার চালু (ফুল ভিউ)...</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="btn-toggle-camera-fullscreen" onclick="toggleCameraFullScreenMode()"
+                          class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-700 font-bold cursor-pointer">
+                    ফুল-স্ক্রিন
+                  </button>
+                  <button type="button" onclick="stopCameraScanner()"
+                          class="px-2.5 py-1 rounded bg-rose-600 hover:bg-rose-700 font-bold cursor-pointer">
+                    বন্ধ করুন
+                  </button>
+                </div>
               </div>
-              <video id="camera-video" autoplay playsinline muted class="w-full max-h-64 rounded-lg object-cover bg-black"></video>
+              <video id="camera-video" autoplay playsinline muted class="w-full min-h-[280px] sm:min-h-[360px] max-h-[75vh] rounded-lg object-cover bg-black"></video>
             </div>
 
             <div class="space-y-1.5">
@@ -783,28 +811,24 @@
 
     <!-- ==================== PORTAL SECTION ==================== -->
     <section id="section-portal" class="space-y-6">
-      <div class="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-800 to-teal-900 text-white p-5 sm:p-7 shadow-lg space-y-3">
-        <div class="w-full text-center border-b border-emerald-400/25 pb-2 space-y-0.5">
-          <p class="text-xs sm:text-base font-bold text-amber-300 tracking-wide leading-tight">
-            বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়
-          </p>
-          <p class="text-xs sm:text-sm font-semibold text-emerald-100 leading-tight">
-            শিমুলবাড়ী, জলঢাকা, নীলফামারী
-          </p>
-        </div>
+      <div class="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-800 to-teal-900 text-white p-5 sm:p-7 shadow-lg space-y-2.5 text-center">
+        <p class="text-xs sm:text-base font-bold text-amber-300 tracking-wide leading-tight">
+          বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়
+        </p>
 
-        <div class="w-full pt-1 flex items-center justify-center gap-2 sm:gap-3">
+        <div class="pt-0.5 flex items-center justify-center gap-2 sm:gap-3">
           <img src="logo.png"
                alt="Panacea Educare Home Logo"
                onerror="this.style.display='none';"
                class="w-11 h-11 sm:w-14 sm:h-14 rounded-full object-cover bg-white border-2 border-amber-300 shadow-md shrink-0" />
-
-          <div class="text-left">
-            <h2 class="school-title-bangla text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
-              প্যানাসিয়া এডুকেয়ার হোম স্কুল
-            </h2>
-          </div>
+          <h2 class="school-title-bangla text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight text-left">
+            প্যানাসিয়া এডুকেয়ার হোম স্কুল
+          </h2>
         </div>
+
+        <p class="text-xs sm:text-sm font-semibold text-emerald-100 leading-tight">
+          শিমুলবাড়ী, জলঢাকা, নীলফামারী
+        </p>
       </div>
 
       <div id="portal-day-status-banner"
@@ -861,10 +885,10 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 class="text-lg font-bold text-slate-800">আজকের শিক্ষার্থী হাজিরা শিট</h3>
-            <p class="text-xs text-slate-500">শ্রেণি অনুযায়ী আলাদা আলাদা হাজিরা শিট দেখুন</p>
+            <p class="text-xs text-slate-500">প্রথমে ৫ জনের তালিকা দেখাচ্ছে; সব শিক্ষার্থী দেখতে See More চাপুন</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <select id="portal-attendance-class-select" onchange="renderAttendanceSerialList()"
+            <select id="portal-attendance-class-select" onchange="showAllPortalAttendance = false; renderAttendanceSerialList();"
                     class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold">
               <option value="ALL">সকল শ্রেণি</option>
             </select>
@@ -888,6 +912,13 @@
             </thead>
             <tbody id="attendance-serial-tbody" class="divide-y divide-slate-100"></tbody>
           </table>
+        </div>
+
+        <div id="portal-attendance-see-more-wrap" class="hidden pt-1 flex items-center justify-center">
+          <button type="button" id="btn-portal-attendance-see-more" onclick="togglePortalAttendanceSeeMore()"
+                  class="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
+            See More
+          </button>
         </div>
       </div>
 
@@ -1068,8 +1099,8 @@
 
     <section id="section-demo" class="hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
       <p class="text-xs font-bold text-amber-700">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
-      <p class="text-xs font-semibold text-slate-700">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
       <h2 class="school-title-bangla text-2xl font-bold text-slate-800">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h2>
+      <p class="text-xs font-semibold text-slate-700">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
       <button type="button" onclick="switchTopSection('portal')"
               class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold cursor-pointer">
         মূল পোর্টালে ফিরুন
@@ -1085,8 +1116,8 @@
            class="w-6 h-6 rounded-full object-cover border border-emerald-200" />
       <span class="font-bold text-emerald-800">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</span>
     </div>
-    <p class="text-slate-600 font-semibold">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
     <p class="school-title-bangla font-bold text-sm text-slate-800">প্যানাসিয়া এডুকেয়ার হোম স্কুল</p>
+    <p class="text-slate-600 font-semibold">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
   </footer>
 
   <script>
@@ -1139,6 +1170,8 @@
     let cameraScanTimer = null;
     let lastCameraScanCode = '';
     let lastCameraScanMs = 0;
+    let isCameraFullScreenMode = false;
+    let showAllPortalAttendance = false;
     let rtdb = null;
     let isApplyingRemoteSync = false;
 
@@ -1480,6 +1513,7 @@
       if (card) card.innerHTML = html;
     }
 
+    // একবার ছুটি নেওয়ার সময় (outTime) সেট হলে পরের স্ক্যানে আর বদলাবে না
     function processUnifiedScan(rawCode) {
       const today = getTodayIsoDate();
       const dayStatus = getDayStatus(today);
@@ -1516,6 +1550,16 @@
             </div>
           `);
           showSystemNotice(`শিক্ষক ${teacher.name} (${teacher.id}) উপস্থিত হয়েছেন।`);
+        } else if (curT.status === 'out' && curT.outTime) {
+          playScanBeepSound('success');
+          updateLastScanCard(`
+            <div class="space-y-1">
+              <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">ছুটি ইতিমধ্যে রেকর্ড করা আছে</span>
+              <p class="font-bold text-slate-900">${escapeHtml(teacher.name)} (${escapeHtml(teacher.id)})</p>
+              <p class="text-xs text-slate-600">প্রবেশ: ${escapeHtml(curT.inTime || '—')} • ছুটি: ${escapeHtml(curT.outTime)}</p>
+            </div>
+          `);
+          showSystemNotice(`${teacher.name}-এর ছুটি নেওয়ার সময় (${curT.outTime}) ইতিমধ্যে সেভ আছে।`);
         } else {
           curT.status = 'out';
           curT.inTime = curT.inTime || timeStr;
@@ -1571,6 +1615,16 @@
         `);
         showSmsToast(student.phone, `${student.name} (${student.className}) আজ ${timeStr} সময়ে স্কুলে উপস্থিত হয়েছে।`);
         showSystemNotice(`${student.name} — Present (${timeStr})`);
+      } else if (log.status === 'left' && log.outTime) {
+        playScanBeepSound('success');
+        updateLastScanCard(`
+          <div class="space-y-1">
+            <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">ছুটি ইতিমধ্যে রেকর্ড করা আছে</span>
+            <p class="font-bold text-slate-900">${escapeHtml(student.name)} (রোল: ${toBanglaDigits(student.roll)})</p>
+            <p class="text-xs text-slate-600">প্রবেশ: ${escapeHtml(log.inTime)} • ছুটি: ${escapeHtml(log.outTime)}</p>
+          </div>
+        `);
+        showSystemNotice(`${student.name}-এর ছুটি নেওয়ার সময় (${log.outTime}) অপরিবর্তিত রয়েছে।`);
       } else {
         const elapsed = nowMs - Number(log.firstScanMs || 0);
         if (log.status === 'present' && elapsed < TEN_MINUTES_MS) {
@@ -1895,9 +1949,6 @@
           <span class="text-xs font-bold uppercase tracking-wide opacity-80">আজকের তারিখ: ${formatIsoToBanglaDate(getTodayIsoDate())}</span>
           <p class="text-sm sm:text-base font-bold mt-0.5">${escapeHtml(st.label)}</p>
         </div>
-        <div class="text-xs font-semibold">
-          শিমুলবাড়ী, জলঢাকা, নীলফামারী
-        </div>
       `;
     }
 
@@ -1931,9 +1982,17 @@
       if (elAdmBadge) elAdmBadge.textContent = toBanglaDigits(appState.admissions.length);
     }
 
+    function togglePortalAttendanceSeeMore() {
+      showAllPortalAttendance = !showAllPortalAttendance;
+      renderAttendanceSerialList();
+    }
+
+    // আজকের শিক্ষার্থী হাজিরা শিটে প্রথমে ৫ জন দেখাবে; See More চাপলে বাকি সব দেখাবে
     function renderAttendanceSerialList() {
       const tbody = document.getElementById('attendance-serial-tbody');
       const badge = document.getElementById('attended-count-badge');
+      const seeMoreWrap = document.getElementById('portal-attendance-see-more-wrap');
+      const seeMoreBtn = document.getElementById('btn-portal-attendance-see-more');
       const classFilter = document.getElementById('portal-attendance-class-select')?.value || 'ALL';
       const today = getTodayIsoDate();
       if (!tbody) return;
@@ -1954,10 +2013,13 @@
 
       if (list.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-500">এই শ্রেণিতে কোনো শিক্ষার্থী নেই।</td></tr>`;
+        if (seeMoreWrap) seeMoreWrap.classList.add('hidden');
         return;
       }
 
-      tbody.innerHTML = list.map((s, idx) => {
+      const visibleList = showAllPortalAttendance ? list : list.slice(0, 5);
+
+      tbody.innerHTML = visibleList.map((s, idx) => {
         const eff = getEffectiveStudentStatus(s, today);
         return `
           <tr>
@@ -1972,9 +2034,19 @@
           </tr>
         `;
       }).join('');
+
+      if (seeMoreWrap && seeMoreBtn) {
+        if (list.length > 5) {
+          seeMoreWrap.classList.remove('hidden');
+          seeMoreBtn.textContent = showAllPortalAttendance
+            ? 'See Less'
+            : `See More (${toBanglaDigits(list.length - 5)})`;
+        } else {
+          seeMoreWrap.classList.add('hidden');
+        }
+      }
     }
 
-    // পোর্টাল/গার্ডিয়ান অংশে শিক্ষকের উপস্থিত/অনুপস্থিত স্ট্যাটাস সম্পূর্ণ গোপন রাখা হয়েছে
     function renderPortalTeachers() {
       const grid = document.getElementById('portal-teachers-grid');
       if (!grid) return;
@@ -2040,7 +2112,40 @@
       }
     }
 
-    // ১টি হাজিরার পর ক্যামেরা বন্ধ বা লুকিয়ে যাবে না; "বন্ধ করুন" চাপলে তবেই বন্ধ হবে
+    function syncCameraFullScreenUi() {
+      const box = document.getElementById('camera-scanner-box');
+      const btn = document.getElementById('btn-toggle-camera-fullscreen');
+      if (box) {
+        box.classList.toggle('camera-full-mode', isCameraFullScreenMode);
+      }
+      if (btn) {
+        btn.textContent = isCameraFullScreenMode ? 'ছোট করুন' : 'ফুল-স্ক্রিন';
+      }
+    }
+
+    async function toggleCameraFullScreenMode() {
+      const box = document.getElementById('camera-scanner-box');
+      if (!box || box.classList.contains('hidden')) return;
+
+      try {
+        if (!document.fullscreenElement && box.requestFullscreen) {
+          await box.requestFullscreen();
+          isCameraFullScreenMode = true;
+          syncCameraFullScreenUi();
+          return;
+        }
+        if (document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+          isCameraFullScreenMode = false;
+          syncCameraFullScreenUi();
+          return;
+        }
+      } catch (e) {}
+
+      isCameraFullScreenMode = !isCameraFullScreenMode;
+      syncCameraFullScreenUi();
+    }
+
     async function toggleCameraScanner() {
       const box = document.getElementById('camera-scanner-box');
       if (!box) return;
@@ -2056,7 +2161,11 @@
 
       try {
         cameraStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: 'environment' } }
+          video: {
+            facingMode: { ideal: 'environment' },
+            width: { ideal: 1280 },
+            height: { ideal: 720 }
+          }
         });
         const video = document.getElementById('camera-video');
         if (video) {
@@ -2065,6 +2174,8 @@
         }
         lastCameraScanCode = '';
         lastCameraScanMs = 0;
+        isCameraFullScreenMode = false;
+        syncCameraFullScreenUi();
         box.classList.remove('hidden');
 
         if ('BarcodeDetector' in window) {
@@ -2106,12 +2217,17 @@
         cameraStream.getTracks().forEach((tr) => tr.stop());
         cameraStream = null;
       }
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+      isCameraFullScreenMode = false;
+      syncCameraFullScreenUi();
       lastCameraScanCode = '';
       lastCameraScanMs = 0;
       const video = document.getElementById('camera-video');
       if (video) video.srcObject = null;
       const statusEl = document.getElementById('camera-scanner-status-label');
-      if (statusEl) statusEl.textContent = 'ক্যামেরা QR/Barcode স্ক্যানার চালু (ধারাবাহিক মোড)...';
+      if (statusEl) statusEl.textContent = 'ক্যামেরা QR/Barcode স্ক্যানার চালু (ফুল ভিউ)...';
       document.getElementById('camera-scanner-box')?.classList.add('hidden');
     }
 
@@ -2260,6 +2376,10 @@
         };
       } else if (mode === 'out') {
         const cur = teacher.attendanceByDate[dateIso] || {};
+        if (cur.status === 'out' && cur.outTime) {
+          showSystemNotice(`${teacher.name}-এর ছুটি নেওয়ার সময় (${cur.outTime}) ইতিমধ্যে নির্ধারিত আছে।`);
+          return;
+        }
         teacher.attendanceByDate[dateIso] = {
           status: 'out',
           inTime: cur.inTime || nowStr,
