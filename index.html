@@ -18,6 +18,8 @@
 
     body {
       font-family: 'Hind Siliguri', sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
       background-color: #f8fafc;
       color: #0f172a;
     }
@@ -34,18 +36,23 @@
       position: fixed;
       inset: 0;
       z-index: 60;
+      max-width: 100% !important;
+      width: 100% !important;
       border-radius: 0;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
       padding: 16px;
     }
 
     #camera-scanner-box.camera-full-mode #camera-video {
-      flex: 1;
-      width: 100%;
-      height: 100%;
+      width: min(82vw, 72vh);
+      height: min(82vw, 72vh);
+      max-width: none;
       max-height: none;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
     }
 
@@ -88,8 +95,8 @@
       body.printing-teacher-report th,
       body.printing-teacher-report td {
         border: 1px solid #cbd5e1 !important;
-        padding: 6px 8px !important;
-        font-size: 12px !important;
+        padding: 7px 9px !important;
+        font-size: 13px !important;
       }
     }
   </style>
@@ -98,17 +105,17 @@
 
   <!-- TOP NAVIGATION -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print shadow-xs">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2">
       <button type="button" onclick="switchTopSection('portal')" class="flex items-center gap-2.5 text-left cursor-pointer">
         <img src="logo.png"
              alt="Panacea Educare Home Logo"
              onerror="this.style.display='none';"
-             class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-emerald-200 shrink-0" />
+             class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border border-emerald-200 shrink-0" />
         <div class="min-w-0">
-          <span class="block text-[10px] sm:text-xs font-bold text-amber-700 leading-tight">
+          <span class="block text-xs sm:text-sm font-bold text-amber-700 leading-tight">
             বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়
           </span>
-          <span class="school-title-bangla block text-base sm:text-xl font-bold text-emerald-950 leading-tight truncate">
+          <span class="school-title-bangla block text-lg sm:text-2xl font-bold text-emerald-950 leading-tight truncate">
             প্যানাসিয়া এডুকেয়ার হোম স্কুল
           </span>
         </div>
@@ -116,15 +123,15 @@
 
       <div class="flex items-center gap-2 shrink-0">
         <span id="admin-status-pill"
-              class="hidden px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+              class="hidden px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-bold">
           Admin Active
         </span>
         <button type="button" id="btn-admin-login-top" onclick="openAdminLoginModal()"
-                class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
+                class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm sm:text-base font-bold cursor-pointer">
           Admin Login
         </button>
         <button type="button" id="btn-admin-logout-top" onclick="logoutAdmin()"
-                class="hidden px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
+                class="hidden px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm sm:text-base font-bold cursor-pointer">
           Logout
         </button>
       </div>
@@ -133,7 +140,7 @@
 
   <!-- SYSTEM STATUS TOAST BAR -->
   <div id="system-status-bar"
-       class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl max-w-[92vw] text-center">
+       class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm sm:text-base font-semibold shadow-xl max-w-[92vw] text-center">
   </div>
 
   <!-- SMS TOAST CONTAINER -->
@@ -144,7 +151,7 @@
        class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-sm w-full p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-        <h3 class="text-base sm:text-lg font-bold text-slate-900">অ্যাডমিন লগইন</h3>
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900">অ্যাডমিন লগইন</h3>
         <button type="button" onclick="closeAdminLoginModal()"
                 class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer">
           ✕
@@ -152,21 +159,21 @@
       </div>
       <form onsubmit="handleAdminLoginSubmit(event)" class="space-y-3">
         <div>
-          <label for="admin-username" class="block text-xs font-semibold text-slate-700 mb-1">ইউজারনেম</label>
+          <label for="admin-username" class="block text-sm font-semibold text-slate-700 mb-1">ইউজারনেম</label>
           <input type="text" id="admin-username" required placeholder="admin"
-                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm sm:text-base" />
         </div>
         <div>
-          <label for="admin-password" class="block text-xs font-semibold text-slate-700 mb-1">পাসওয়ার্ড</label>
+          <label for="admin-password" class="block text-sm font-semibold text-slate-700 mb-1">পাসওয়ার্ড</label>
           <input type="password" id="admin-password" required placeholder="••••"
-                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm sm:text-base" />
         </div>
         <button type="submit"
-                class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer">
+                class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm sm:text-base cursor-pointer">
           লগইন করুন
         </button>
       </form>
-      <p class="text-[11px] text-slate-500 text-center">ডেমো তথ্য: ইউজার <strong>admin</strong> • পাসওয়ার্ড <strong>1234</strong></p>
+      <p class="text-xs sm:text-sm text-slate-500 text-center">ডেমো তথ্য: ইউজার <strong>admin</strong> • পাসওয়ার্ড <strong>1234</strong></p>
     </div>
   </div>
 
@@ -175,7 +182,7 @@
        class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-        <h3 class="text-base sm:text-lg font-bold text-slate-900">শিক্ষার্থী QR কার্ড</h3>
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900">শিক্ষার্থী QR কার্ড</h3>
         <button type="button" onclick="closeStudentQrModal()"
                 class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer">
           ✕
@@ -184,9 +191,9 @@
 
       <div id="qr-modal-capture-box" class="rounded-2xl border-2 border-emerald-700/25 bg-emerald-50/40 p-4 text-center space-y-3">
         <div>
-          <p class="text-[11px] font-bold text-amber-700">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
-          <h4 class="school-title-bangla text-xl font-bold text-emerald-950">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h4>
-          <p class="text-[11px] text-slate-600 font-semibold">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
+          <p class="text-xs font-bold text-amber-700">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
+          <h4 class="school-title-bangla text-2xl font-bold text-emerald-950">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h4>
+          <p class="text-xs sm:text-sm text-slate-600 font-semibold">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
         </div>
 
         <div class="flex justify-center">
@@ -194,18 +201,18 @@
         </div>
 
         <div>
-          <p id="qr-modal-student-name" class="text-base font-bold text-slate-900"></p>
-          <p id="qr-modal-student-meta" class="text-xs text-slate-600"></p>
+          <p id="qr-modal-student-name" class="text-base sm:text-lg font-bold text-slate-900"></p>
+          <p id="qr-modal-student-meta" class="text-xs sm:text-sm text-slate-600"></p>
         </div>
 
         <div class="flex justify-center">
           <div id="qr-code-render-area" class="p-3 bg-white rounded-xl border border-slate-200 inline-flex items-center justify-center"></div>
         </div>
 
-        <p id="qr-modal-code-label" class="text-xs font-bold text-emerald-900"></p>
+        <p id="qr-modal-code-label" class="text-xs sm:text-sm font-bold text-emerald-900"></p>
       </div>
 
-      <div id="qr-modal-live-status" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700"></div>
+      <div id="qr-modal-live-status" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700"></div>
 
       <div class="grid grid-cols-2 gap-2.5">
         <button type="button" onclick="triggerCurrentStudentQrAttendance()"
@@ -225,7 +232,7 @@
        class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-        <h3 class="text-base sm:text-lg font-bold text-slate-900">শিক্ষক QR কার্ড</h3>
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900">শিক্ষক QR কার্ড</h3>
         <button type="button" onclick="closeTeacherQrModal()"
                 class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer">
           ✕
@@ -234,9 +241,9 @@
 
       <div id="tqr-modal-capture-box" class="rounded-2xl border-2 border-emerald-700/25 bg-emerald-50/40 p-4 text-center space-y-3">
         <div>
-          <p class="text-[11px] font-bold text-amber-700">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
-          <h4 class="school-title-bangla text-xl font-bold text-emerald-950">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h4>
-          <p class="text-[11px] text-slate-600 font-semibold">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
+          <p class="text-xs font-bold text-amber-700">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
+          <h4 class="school-title-bangla text-2xl font-bold text-emerald-950">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h4>
+          <p class="text-xs sm:text-sm text-slate-600 font-semibold">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
         </div>
 
         <div class="flex justify-center">
@@ -244,18 +251,18 @@
         </div>
 
         <div>
-          <p id="tqr-modal-name" class="text-base font-bold text-slate-900"></p>
-          <p id="tqr-modal-meta" class="text-xs text-slate-600"></p>
+          <p id="tqr-modal-name" class="text-base sm:text-lg font-bold text-slate-900"></p>
+          <p id="tqr-modal-meta" class="text-xs sm:text-sm text-slate-600"></p>
         </div>
 
         <div class="flex justify-center">
           <div id="tqr-code-render-area" class="p-3 bg-white rounded-xl border border-slate-200 inline-flex items-center justify-center"></div>
         </div>
 
-        <p id="tqr-modal-code-label" class="text-xs font-bold text-emerald-900"></p>
+        <p id="tqr-modal-code-label" class="text-xs sm:text-sm font-bold text-emerald-900"></p>
       </div>
 
-      <div id="tqr-modal-live-status" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700"></div>
+      <div id="tqr-modal-live-status" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700"></div>
 
       <div class="grid grid-cols-2 gap-2.5">
         <button type="button" onclick="triggerCurrentTeacherQrAttendance()"
@@ -278,16 +285,16 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4 no-print">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
-            <h2 class="text-lg sm:text-2xl font-bold text-slate-900">অ্যাডমিন ম্যানেজমেন্ট প্যানেল</h2>
-            <p class="text-xs text-slate-500">স্ক্যান হাজিরা, শিক্ষক হাজিরা, রেজাল্ট, শিক্ষার্থী নিবন্ধন ও শ্রেণিভিত্তিক হাজিরা শিট</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">অ্যাডমিন ম্যানেজমেন্ট প্যানেল</h2>
+            <p class="text-xs sm:text-sm text-slate-500">স্ক্যান হাজিরা, শিক্ষক হাজিরা, রেজাল্ট, শিক্ষার্থী নিবন্ধন ও শ্রেণিভিত্তিক হাজিরা শিট</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="switchTopSection('portal')"
-                    class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer">
+                    class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer">
               পোর্টাল দেখুন
             </button>
             <button type="button" onclick="clearAllSystemData()"
-                    class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs sm:text-sm font-bold cursor-pointer">
+                    class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs sm:text-sm font-bold cursor-pointer">
               সব ডেটা ক্লিয়ার
             </button>
           </div>
@@ -326,28 +333,29 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <div class="lg:col-span-2 space-y-4">
             <div>
-              <h3 class="text-lg sm:text-xl font-bold text-slate-800">QR / রোল / শিক্ষক আইডি স্ক্যান হাজিরা</h3>
-              <p class="text-xs text-slate-500">স্ক্যান সাউন্ড চালু আছে • ক্যামেরা লুকিয়ে যাবে না • ১ম ছুটি নেওয়ার সময় স্থির থাকবে (পরের স্ক্যানে বদলাবে না)</p>
+              <h3 class="text-lg sm:text-2xl font-bold text-slate-800">QR / রোল / শিক্ষক আইডি স্ক্যান হাজিরা</h3>
+              <p class="text-xs sm:text-sm text-slate-500">স্ক্যান সাউন্ড চালু আছে • ক্যামেরা লুকিয়ে যাবে না • ১ম ছুটি নেওয়ার সময় স্থির থাকবে (পরের স্ক্যানে বদলাবে না)</p>
             </div>
 
             <form onsubmit="handleAdminScanSubmit(event)" class="flex flex-col sm:flex-row gap-2.5">
               <input type="text" id="admin-scan-input" required
                      placeholder="শিক্ষার্থীর রোল/আইডি (যেমন: 1 বা PEHS-1) অথবা শিক্ষকের আইডি (যেমন: T-01)..."
-                     class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+                     class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-600" />
               <button type="submit"
-                      class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer">
+                      class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm sm:text-base cursor-pointer">
                 স্ক্যান / রেকর্ড
               </button>
               <button type="button" onclick="toggleCameraScanner()"
-                      class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm cursor-pointer">
+                      class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm sm:text-base cursor-pointer">
                 ক্যামেরা স্ক্যান
               </button>
             </form>
 
-            <div id="camera-scanner-box" class="hidden rounded-xl border border-blue-200 bg-slate-950 p-3 space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-white text-xs">
-                <span id="camera-scanner-status-label">ক্যামেরা QR/Barcode স্ক্যানার চালু (ফুল ভিউ)...</span>
-                <div class="flex items-center gap-2">
+            <!-- ক্যামেরার প্রস্থ কিছুটা কমিয়ে দৈর্ঘ্য প্রস্থের সমান (aspect-square) রাখা হয়েছে -->
+            <div id="camera-scanner-box" class="hidden max-w-[260px] sm:max-w-[300px] mx-auto rounded-2xl border border-blue-200 bg-slate-950 p-3 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-white text-xs sm:text-sm">
+                <span id="camera-scanner-status-label">ক্যামেরা QR স্ক্যানার চালু...</span>
+                <div class="flex items-center gap-1.5">
                   <button type="button" id="btn-toggle-camera-fullscreen" onclick="toggleCameraFullScreenMode()"
                           class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-700 font-bold cursor-pointer">
                     ফুল-স্ক্রিন
@@ -358,23 +366,23 @@
                   </button>
                 </div>
               </div>
-              <video id="camera-video" autoplay playsinline muted class="w-full min-h-[280px] sm:min-h-[360px] max-h-[75vh] rounded-lg object-cover bg-black"></video>
+              <video id="camera-video" autoplay playsinline muted class="w-full aspect-square rounded-xl object-cover bg-black"></video>
             </div>
 
             <div class="space-y-1.5">
-              <p class="text-xs font-bold text-slate-600">দ্রুত শিক্ষার্থী স্ক্যান (রোল):</p>
+              <p class="text-xs sm:text-sm font-bold text-slate-600">দ্রুত শিক্ষার্থী স্ক্যান (রোল):</p>
               <div id="admin-quick-student-buttons" class="flex flex-wrap gap-2"></div>
             </div>
 
             <div class="space-y-1.5">
-              <p class="text-xs font-bold text-slate-600">দ্রুত শিক্ষক স্ক্যান (আইডি):</p>
+              <p class="text-xs sm:text-sm font-bold text-slate-600">দ্রুত শিক্ষক স্ক্যান (আইডি):</p>
               <div id="admin-quick-teacher-buttons" class="flex flex-wrap gap-2"></div>
             </div>
           </div>
 
           <div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-2">
-            <p class="text-xs font-bold text-emerald-900">সর্বশেষ স্ক্যান স্ট্যাটাস</p>
-            <div id="last-scan-card" class="p-3 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-600">
+            <p class="text-xs sm:text-sm font-bold text-emerald-900">সর্বশেষ স্ক্যান স্ট্যাটাস</p>
+            <div id="last-scan-card" class="p-3 rounded-xl bg-white border border-slate-200 text-sm sm:text-base text-slate-600">
               এখনো কোনো স্ক্যান করা হয়নি।
             </div>
           </div>
@@ -382,8 +390,8 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
           <div class="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 space-y-3">
-            <h4 class="text-base font-bold text-amber-950">আজকের স্কুল ছুটি নিয়ন্ত্রণ</h4>
-            <p id="early-dismissal-status-text" class="text-xs font-semibold text-amber-900"></p>
+            <h4 class="text-base sm:text-lg font-bold text-amber-950">আজকের স্কুল ছুটি নিয়ন্ত্রণ</h4>
+            <p id="early-dismissal-status-text" class="text-xs sm:text-sm font-semibold text-amber-900"></p>
             <div class="flex flex-wrap gap-2">
               <button type="button" id="btn-declare-early-dismissal" onclick="declareEarlySchoolDismissal()"
                       class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
@@ -398,8 +406,8 @@
 
           <div class="rounded-2xl border border-rose-200 bg-rose-50/40 p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <h4 class="text-base font-bold text-rose-950">বিশেষ স্কুল বন্ধের দিন যুক্ত করুন</h4>
-              <span id="special-holidays-count-badge" class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold"></span>
+              <h4 class="text-base sm:text-lg font-bold text-rose-950">বিশেষ স্কুল বন্ধের দিন যুক্ত করুন</h4>
+              <span id="special-holidays-count-badge" class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs sm:text-sm font-bold"></span>
             </div>
             <form onsubmit="handleAddSpecialHoliday(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <input type="date" id="holiday-date-input" required
@@ -412,7 +420,7 @@
               </button>
             </form>
             <div class="overflow-x-auto bg-white rounded-xl border border-slate-200">
-              <table class="w-full text-left border-collapse text-xs">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
                   <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
                     <th class="py-2 px-3">তারিখ</th>
@@ -434,35 +442,35 @@
             <h3 class="text-base sm:text-lg font-bold text-slate-900">নতুন শিক্ষক যুক্ত করুন</h3>
             <form onsubmit="handleAdminAddTeacher(event)" class="space-y-3">
               <div>
-                <label for="teacher-up-name" class="block text-xs font-semibold text-slate-700 mb-1">শিক্ষকের নাম *</label>
+                <label for="teacher-up-name" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">শিক্ষকের নাম *</label>
                 <input type="text" id="teacher-up-name" required placeholder="শিক্ষকের পূর্ণ নাম"
-                       class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                       class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
               </div>
               <div>
-                <label for="teacher-up-role" class="block text-xs font-semibold text-slate-700 mb-1">পদবি / বিষয় *</label>
+                <label for="teacher-up-role" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">পদবি / বিষয় *</label>
                 <input type="text" id="teacher-up-role" required placeholder="যেমন: সহকারী শিক্ষক (গণিত)"
-                       class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                       class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
               </div>
               <div>
-                <label for="teacher-up-phone" class="block text-xs font-semibold text-slate-700 mb-1">মোবাইল নম্বর</label>
+                <label for="teacher-up-phone" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">মোবাইল নম্বর</label>
                 <input type="tel" id="teacher-up-phone" placeholder="017XXXXXXXX"
-                       class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                       class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
               </div>
               <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2">
-                <label for="teacher-up-photo" class="block text-xs font-semibold text-slate-700">শিক্ষকের ছবি</label>
+                <label for="teacher-up-photo" class="block text-xs sm:text-sm font-semibold text-slate-700">শিক্ষকের ছবি</label>
                 <div class="flex items-center gap-3">
                   <img id="teacher-up-photo-preview" src="" alt="শিক্ষকের ছবি প্রিভিউ"
                        class="hidden w-12 h-12 rounded-xl object-cover border border-emerald-200 shrink-0" />
                   <div id="teacher-up-photo-placeholder"
-                       class="w-12 h-12 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-slate-400 flex items-center justify-center text-[10px] font-bold shrink-0">
+                       class="w-12 h-12 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-slate-400 flex items-center justify-center text-xs font-bold shrink-0">
                     ছবি
                   </div>
                   <input type="file" id="teacher-up-photo" accept="image/*" onchange="handleTeacherPhotoInputChange(event)"
-                         class="w-full text-xs text-slate-700 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-700 file:text-white cursor-pointer" />
+                         class="w-full text-xs sm:text-sm text-slate-700 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-700 file:text-white cursor-pointer" />
                 </div>
               </div>
               <button type="submit"
-                      class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm cursor-pointer">
+                      class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer">
                 শিক্ষক সেভ করুন
               </button>
             </form>
@@ -477,18 +485,18 @@
 
             <div id="teacher-attendance-header-controls" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-3">
               <div>
-                <h3 class="text-lg font-bold text-slate-800">শিক্ষক হাজিরা ও QR তালিকা</h3>
-                <p id="teacher-attendance-summary" class="text-xs font-semibold text-emerald-800"></p>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-800">শিক্ষক হাজিরা ও QR তালিকা</h3>
+                <p id="teacher-attendance-summary" class="text-xs sm:text-sm font-semibold text-emerald-800"></p>
               </div>
               <div class="flex flex-wrap items-center gap-2 no-print">
                 <input type="date" id="teacher-record-date" onchange="renderTeacherAttendanceAdminPanel()"
                        class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-white" />
                 <button type="button" onclick="downloadTeacherAttendanceCsv()"
-                        class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+                        class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
                   CSV
                 </button>
                 <button type="button" onclick="printTeacherAttendanceReport()"
-                        class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
+                        class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
                   PDF / Print
                 </button>
               </div>
@@ -499,7 +507,7 @@
             </div>
 
             <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <table class="w-full text-left border-collapse text-sm sm:text-base">
                 <thead>
                   <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
                     <th class="py-2.5 px-3">ক্রমিক</th>
@@ -522,41 +530,41 @@
       <!-- OPTION 3 PANEL -->
       <div id="admin-panel-result" class="admin-option-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-6">
         <div class="border-b border-slate-100 pb-3">
-          <h3 class="text-lg sm:text-xl font-bold text-slate-800">রেজাল্ট আপলোড (শ্রেণিভিত্তিক একসাথে বা একক শিক্ষার্থী)</h3>
-          <p class="text-xs text-slate-500">নম্বর লিখলে গ্রেড ও GPA স্বয়ংক্রিয়ভাবে হিসাব হবে; প্রয়োজনে গ্রেড ও GPA হাতেও পরিবর্তন করা যাবে</p>
+          <h3 class="text-lg sm:text-2xl font-bold text-slate-800">রেজাল্ট আপলোড (শ্রেণিভিত্তিক একসাথে বা একক শিক্ষার্থী)</h3>
+          <p class="text-xs sm:text-sm text-slate-500">নম্বর লিখলে গ্রেড ও GPA স্বয়ংক্রিয়ভাবে হিসাব হবে; প্রয়োজনে গ্রেড ও GPA হাতেও পরিবর্তন করা যাবে</p>
         </div>
 
         <div class="rounded-2xl border border-emerald-200 bg-emerald-50/30 p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="text-base font-bold text-emerald-950">শ্রেণিভিত্তিক বিষয় নম্বর এন্ট্রি</h4>
-            <span id="bulk-class-student-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold"></span>
+            <h4 class="text-base sm:text-lg font-bold text-emerald-950">শ্রেণিভিত্তিক বিষয় নম্বর এন্ট্রি</h4>
+            <span id="bulk-class-student-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs sm:text-sm font-bold"></span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div>
-              <label for="bulk-res-class" class="block text-xs font-semibold text-slate-700 mb-1">শ্রেণি</label>
+              <label for="bulk-res-class" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">শ্রেণি</label>
               <select id="bulk-res-class" onchange="renderClassBulkMarksTable()"
-                      class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm class-select-all"></select>
+                      class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm class-select-all"></select>
             </div>
             <div>
-              <label for="bulk-res-subject" class="block text-xs font-semibold text-slate-700 mb-1">বিষয়ের নাম</label>
+              <label for="bulk-res-subject" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">বিষয়ের নাম</label>
               <input type="text" id="bulk-res-subject" placeholder="যেমন: বাংলা"
-                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
             </div>
             <div>
-              <label for="bulk-res-fullmarks" class="block text-xs font-semibold text-slate-700 mb-1">পূর্ণ নম্বর</label>
+              <label for="bulk-res-fullmarks" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">পূর্ণ নম্বর</label>
               <input type="text" id="bulk-res-fullmarks" value="100" oninput="recalculateAllBulkRows()"
-                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
             </div>
             <div>
-              <label for="bulk-res-exam" class="block text-xs font-semibold text-slate-700 mb-1">পরীক্ষার নাম</label>
+              <label for="bulk-res-exam" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">পরীক্ষার নাম</label>
               <input type="text" id="bulk-res-exam" value="বার্ষিক পরীক্ষা ২০২৬"
-                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
             </div>
           </div>
 
           <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <table class="w-full text-left border-collapse text-sm sm:text-base">
               <thead>
                 <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
                   <th class="py-2.5 px-3">রোল</th>
@@ -571,46 +579,46 @@
           </div>
 
           <button type="button" onclick="saveClassBulkMarks()"
-                  class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
+                  class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold cursor-pointer">
             শ্রেণির নম্বর সেভ করুন
           </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <form onsubmit="handleAdminUploadResult(event)" class="lg:col-span-2 rounded-2xl border border-slate-200 bg-slate-50/60 p-4 space-y-3">
-            <h4 class="text-base font-bold text-slate-800">একক শিক্ষার্থীর একাধিক বিষয়ের রেজাল্ট</h4>
+            <h4 class="text-base sm:text-lg font-bold text-slate-800">একক শিক্ষার্থীর একাধিক বিষয়ের রেজাল্ট</h4>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label for="res-up-name" class="block text-xs font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম *</label>
+                <label for="res-up-name" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম *</label>
                 <input type="text" id="res-up-name" list="admin-student-name-datalist" required
                        onchange="autofillResultFormByName(this.value)" placeholder="নাম লিখুন বা সিলেক্ট করুন"
-                       class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                       class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
                 <datalist id="admin-student-name-datalist"></datalist>
               </div>
               <div>
-                <label for="res-up-class" class="block text-xs font-semibold text-slate-700 mb-1">শ্রেণি *</label>
-                <select id="res-up-class" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm class-select-all"></select>
+                <label for="res-up-class" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">শ্রেণি *</label>
+                <select id="res-up-class" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm class-select-all"></select>
               </div>
               <div>
-                <label for="res-up-roll" class="block text-xs font-semibold text-slate-700 mb-1">রোল নম্বর *</label>
+                <label for="res-up-roll" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">রোল নম্বর *</label>
                 <input type="text" id="res-up-roll" list="admin-student-roll-datalist" required
                        onchange="autofillResultFormByRoll(this.value)" placeholder="যেমন: 1"
-                       class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                       class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
                 <datalist id="admin-student-roll-datalist"></datalist>
               </div>
             </div>
 
             <div>
-              <label for="res-up-exam" class="block text-xs font-semibold text-slate-700 mb-1">পরীক্ষার নাম</label>
+              <label for="res-up-exam" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">পরীক্ষার নাম</label>
               <input type="text" id="res-up-exam" value="বার্ষিক পরীক্ষা ২০২৬"
-                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
             </div>
 
             <div class="space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-700">বিষয়সমূহ</span>
+                <span class="text-xs sm:text-sm font-bold text-slate-700">বিষয়সমূহ</span>
                 <button type="button" onclick="addResultSubjectRow()"
-                        class="px-3 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold cursor-pointer">
+                        class="px-3 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs sm:text-sm font-bold cursor-pointer">
                   + বিষয় যুক্ত করুন
                 </button>
               </div>
@@ -618,33 +626,33 @@
             </div>
 
             <button type="submit"
-                    class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm cursor-pointer">
+                    class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer">
               রেজাল্ট সেভ করুন
             </button>
           </form>
 
           <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 space-y-3">
-            <h4 class="text-base font-bold text-slate-800">CSV দিয়ে রেজাল্ট আপলোড</h4>
+            <h4 class="text-base sm:text-lg font-bold text-slate-800">CSV দিয়ে রেজাল্ট আপলোড</h4>
             <input type="file" id="admin-result-csv-file" accept=".csv,text/csv"
-                   class="w-full text-xs text-slate-700 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-700 file:text-white cursor-pointer" />
+                   class="w-full text-xs sm:text-sm text-slate-700 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-700 file:text-white cursor-pointer" />
             <div class="flex flex-wrap gap-2">
               <button type="button" onclick="handleAdminResultCsvUpload()"
-                      class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer">
+                      class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
                 CSV আপলোড
               </button>
               <button type="button" onclick="downloadResultCsvTemplate()"
-                      class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold cursor-pointer">
+                      class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer">
                 নমুনা CSV
               </button>
             </div>
-            <div id="result-upload-feedback" class="p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-600">
+            <div id="result-upload-feedback" class="p-3 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-600">
               এখনো কোনো রেজাল্ট আপলোড করা হয়নি।
             </div>
           </div>
         </div>
 
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <table class="w-full text-left border-collapse text-sm sm:text-base">
             <thead>
               <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
                 <th class="py-2.5 px-3">রোল</th>
@@ -664,75 +672,75 @@
       <div id="admin-panel-student" class="admin-option-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
-            <h3 class="text-lg sm:text-xl font-bold text-slate-800">শিক্ষার্থী যুক্ত বা আপডেট করুন</h3>
-            <p class="text-xs text-slate-500">প্লে থেকে ১০ম শ্রেণি পর্যন্ত শিক্ষার্থীর তথ্য ও ছবি সংরক্ষণ করুন</p>
+            <h3 class="text-lg sm:text-2xl font-bold text-slate-800">শিক্ষার্থী যুক্ত বা আপডেট করুন</h3>
+            <p class="text-xs sm:text-sm text-slate-500">প্লে থেকে ১০ম শ্রেণি পর্যন্ত শিক্ষার্থীর তথ্য ও ছবি সংরক্ষণ করুন</p>
           </div>
-          <span id="admin-registered-student-count" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold"></span>
+          <span id="admin-registered-student-count" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-bold"></span>
         </div>
 
         <form onsubmit="handleAdminAddStudent(event)" class="max-w-3xl space-y-3 bg-slate-50/70 p-4 rounded-2xl border border-slate-200">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="upload-stu-name" class="block text-xs font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম *</label>
+              <label for="upload-stu-name" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম *</label>
               <input type="text" id="upload-stu-name" required placeholder="শিক্ষার্থীর পূর্ণ নাম"
-                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
             </div>
             <div>
-              <label for="upload-stu-class" class="block text-xs font-semibold text-slate-700 mb-1">শ্রেণি *</label>
-              <select id="upload-stu-class" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm class-select-all"></select>
+              <label for="upload-stu-class" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">শ্রেণি *</label>
+              <select id="upload-stu-class" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm class-select-all"></select>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="upload-stu-roll" class="block text-xs font-semibold text-slate-700 mb-1">রোল নম্বর (খালি রাখলে অটো)</label>
+              <label for="upload-stu-roll" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">রোল নম্বর (খালি রাখলে অটো)</label>
               <input type="text" id="upload-stu-roll" placeholder="যেমন: 1"
-                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
             </div>
             <div>
-              <label for="upload-stu-id" class="block text-xs font-semibold text-slate-700 mb-1">আইডি কোড (খালি রাখলে অটো)</label>
+              <label for="upload-stu-id" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">আইডি কোড (খালি রাখলে অটো)</label>
               <input type="text" id="upload-stu-id" placeholder="যেমন: PEHS-1"
-                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="upload-stu-guardian" class="block text-xs font-semibold text-slate-700 mb-1">অভিভাবকের নাম *</label>
+              <label for="upload-stu-guardian" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">অভিভাবকের নাম *</label>
               <input type="text" id="upload-stu-guardian" required placeholder="অভিভাবকের নাম"
-                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
             </div>
             <div>
-              <label for="upload-stu-phone" class="block text-xs font-semibold text-slate-700 mb-1">মোবাইল নম্বর *</label>
+              <label for="upload-stu-phone" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">মোবাইল নম্বর *</label>
               <input type="tel" id="upload-stu-phone" required placeholder="017XXXXXXXX"
-                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
             </div>
           </div>
 
           <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2">
-            <label for="upload-stu-photo" class="block text-xs font-semibold text-slate-700">শিক্ষার্থীর ছবি আপলোড (JPG / PNG / WebP)</label>
+            <label for="upload-stu-photo" class="block text-xs sm:text-sm font-semibold text-slate-700">শিক্ষার্থীর ছবি আপলোড (JPG / PNG / WebP)</label>
             <div class="flex items-center gap-3">
               <img id="upload-stu-photo-preview" src="" alt="ছবি প্রিভিউ"
                    class="hidden w-14 h-14 rounded-xl object-cover border border-emerald-200 shrink-0" />
               <div id="upload-stu-photo-placeholder"
-                   class="w-14 h-14 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-slate-400 flex items-center justify-center text-[11px] font-bold shrink-0">
+                   class="w-14 h-14 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-slate-400 flex items-center justify-center text-xs font-bold shrink-0">
                 ছবি
               </div>
               <div class="flex-1 min-w-0">
                 <input type="file" id="upload-stu-photo" accept="image/*" onchange="handleStudentPhotoInputChange(event)"
-                       class="w-full text-xs text-slate-700 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 cursor-pointer" />
-                <p class="text-[11px] text-slate-500 mt-1">ছবি সিলেক্ট করলে এখানে প্রিভিউ দেখাবে</p>
+                       class="w-full text-xs sm:text-sm text-slate-700 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 cursor-pointer" />
+                <p class="text-xs text-slate-500 mt-1">ছবি সিলেক্ট করলে এখানে প্রিভিউ দেখাবে</p>
               </div>
             </div>
           </div>
 
           <button type="submit"
-                  class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm cursor-pointer">
+                  class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer">
             শিক্ষার্থীর তথ্য ও ছবি সেভ করুন
           </button>
         </form>
 
-        <div id="student-upload-feedback" class="p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-600">
+        <div id="student-upload-feedback" class="p-3 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-600">
           সর্বশেষ আপলোড: এখনো কোনো শিক্ষার্থী আপলোড করা হয়নি।
         </div>
       </div>
@@ -741,8 +749,8 @@
       <div id="admin-panel-student-list" class="admin-option-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
-            <h3 class="text-lg sm:text-xl font-bold text-slate-800">শিক্ষার্থী তালিকা (অ্যাডমিন)</h3>
-            <p class="text-xs text-slate-500">Present হওয়ার ১০ মিনিট পর স্ক্যান করলে "ছুটি নিয়েছে" দেখাবে; বিকাল ৪টার পর বা আগাম ছুটিতে "স্কুল ছুটি হয়েছে" দেখাবে</p>
+            <h3 class="text-lg sm:text-2xl font-bold text-slate-800">শিক্ষার্থী তালিকা (অ্যাডমিন)</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Present হওয়ার ১০ মিনিট পর স্ক্যান করলে "ছুটি নিয়েছে" দেখাবে; বিকাল ৪টার পর বা আগাম ছুটিতে "স্কুল ছুটি হয়েছে" দেখাবে</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <select id="admin-student-list-class" onchange="renderAdminStudentListPanel()"
@@ -751,16 +759,16 @@
             </select>
             <input type="text" id="admin-student-list-search" oninput="renderAdminStudentListPanel()"
                    placeholder="নাম, রোল বা আইডি খুঁজুন..."
-                   class="w-48 sm:w-60 px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+                   class="w-48 sm:w-60 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
           </div>
         </div>
 
         <p id="admin-student-list-summary"
-           class="px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-semibold text-emerald-900">
+           class="px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm sm:text-base font-semibold text-emerald-900">
         </p>
 
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <table class="w-full text-left border-collapse text-sm sm:text-base">
             <thead>
               <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
                 <th class="py-2.5 px-3">ক্রমিক</th>
@@ -782,15 +790,15 @@
       <div id="admin-panel-records" class="admin-option-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
-            <h3 class="text-lg sm:text-xl font-bold text-slate-800">প্রতিটি শ্রেণির আলাদা হাজিরা শিট</h3>
-            <p class="text-xs text-slate-500">নির্বাচিত তারিখের জন্য প্রতিটি শ্রেণির শিক্ষার্থীর হাজিরা আলাদা আলাদা শিটে দেখুন ও ডাউনলোড করুন</p>
+            <h3 class="text-lg sm:text-2xl font-bold text-slate-800">প্রতিটি শ্রেণির আলাদা হাজিরা শিট</h3>
+            <p class="text-xs sm:text-sm text-slate-500">নির্বাচিত তারিখের জন্য প্রতিটি শ্রেণির শিক্ষার্থীর হাজিরা আলাদা আলাদা শিটে দেখুন ও ডাউনলোড করুন</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 no-print">
-            <label for="admin-record-date" class="text-xs font-bold text-slate-700">তারিখ:</label>
+            <label for="admin-record-date" class="text-xs sm:text-sm font-bold text-slate-700">তারিখ:</label>
             <input type="date" id="admin-record-date" onchange="renderAdminDateRecords()"
                    class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-white" />
-            <label for="admin-record-class-filter" class="text-xs font-bold text-slate-700">শ্রেণি:</label>
+            <label for="admin-record-class-filter" class="text-xs sm:text-sm font-bold text-slate-700">শ্রেণি:</label>
             <select id="admin-record-class-filter" onchange="renderAdminDateRecords()"
                     class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-white">
               <option value="ALL">সব শ্রেণির আলাদা শিট</option>
@@ -799,11 +807,11 @@
         </div>
 
         <div class="space-y-1.5 no-print">
-          <p class="text-xs font-semibold text-slate-600">সেভ থাকা তারিখসমূহ:</p>
+          <p class="text-xs sm:text-sm font-semibold text-slate-600">সেভ থাকা তারিখসমূহ:</p>
           <div id="saved-dates-chips" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <p id="admin-date-record-summary" class="text-xs sm:text-sm font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl"></p>
+        <p id="admin-date-record-summary" class="text-sm sm:text-base font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl"></p>
 
         <div id="class-wise-attendance-sheets-container" class="space-y-5"></div>
       </div>
@@ -812,21 +820,21 @@
     <!-- ==================== PORTAL SECTION ==================== -->
     <section id="section-portal" class="space-y-6">
       <div class="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-800 to-teal-900 text-white p-5 sm:p-7 shadow-lg space-y-2.5 text-center">
-        <p class="text-xs sm:text-base font-bold text-amber-300 tracking-wide leading-tight">
+        <p class="text-sm sm:text-lg font-bold text-amber-300 tracking-wide leading-tight">
           বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়
         </p>
 
-        <div class="pt-0.5 flex items-center justify-center gap-2 sm:gap-3">
+        <div class="pt-0.5 flex items-center justify-center gap-2.5 sm:gap-3.5">
           <img src="logo.png"
                alt="Panacea Educare Home Logo"
                onerror="this.style.display='none';"
-               class="w-11 h-11 sm:w-14 sm:h-14 rounded-full object-cover bg-white border-2 border-amber-300 shadow-md shrink-0" />
-          <h2 class="school-title-bangla text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight text-left">
+               class="w-12 h-12 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-amber-300 shadow-md shrink-0" />
+          <h2 class="school-title-bangla text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight text-left">
             প্যানাসিয়া এডুকেয়ার হোম স্কুল
           </h2>
         </div>
 
-        <p class="text-xs sm:text-sm font-semibold text-emerald-100 leading-tight">
+        <p class="text-sm sm:text-base font-semibold text-emerald-100 leading-tight">
           শিমুলবাড়ী, জলঢাকা, নীলফামারী
         </p>
       </div>
@@ -837,69 +845,69 @@
 
       <div id="portal-tabs-bar" class="bg-white p-2 rounded-xl border border-slate-200 shadow-sm flex flex-wrap gap-2 no-print">
         <button type="button" id="ptab-attendance" onclick="openPortalTab('attendance', true)"
-                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
+                class="portal-tab-btn px-4 py-2.5 rounded-lg text-sm sm:text-base font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
           আজকের শিক্ষার্থী হাজিরা
         </button>
         <button type="button" id="ptab-teachers" onclick="openPortalTab('teachers', true)"
-                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
+                class="portal-tab-btn px-4 py-2.5 rounded-lg text-sm sm:text-base font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
           শিক্ষকবৃন্দ
         </button>
         <button type="button" id="ptab-fees" onclick="openPortalTab('fees', true)"
-                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
+                class="portal-tab-btn px-4 py-2.5 rounded-lg text-sm sm:text-base font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
           বেতন ও বকেয়া
         </button>
         <button type="button" id="ptab-notices" onclick="openPortalTab('notices', true)"
-                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
+                class="portal-tab-btn px-4 py-2.5 rounded-lg text-sm sm:text-base font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
           নোটিশ
         </button>
         <button type="button" id="ptab-results" onclick="openPortalTab('results', true)"
-                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
+                class="portal-tab-btn px-4 py-2.5 rounded-lg text-sm sm:text-base font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
           রেজাল্ট
         </button>
         <button type="button" id="ptab-admission" onclick="openPortalTab('admission', true)"
-                class="portal-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
-          ভর্তি আবেদন <span id="admission-badge" class="straight-number ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500 text-white">০</span>
+                class="portal-tab-btn px-4 py-2.5 rounded-lg text-sm sm:text-base font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
+          ভর্তি আবেদন <span id="admission-badge" class="straight-number ml-1 px-2 py-0.5 text-xs rounded-full bg-amber-500 text-white">০</span>
         </button>
       </div>
 
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-          <p class="text-xs text-slate-500">মোট শিক্ষার্থী</p>
-          <p id="stat-total-students" class="text-2xl sm:text-3xl font-bold text-slate-800 mt-1">০ জন</p>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium">মোট শিক্ষার্থী</p>
+          <p id="stat-total-students" class="text-2xl sm:text-4xl font-bold text-slate-800 mt-1">০ জন</p>
         </div>
         <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-          <p class="text-xs text-slate-500">আজ উপস্থিত শিক্ষার্থী</p>
-          <p id="stat-present-today" class="text-2xl sm:text-3xl font-bold text-emerald-700 mt-1">০ জন</p>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium">আজ উপস্থিত শিক্ষার্থী</p>
+          <p id="stat-present-today" class="text-2xl sm:text-4xl font-bold text-emerald-700 mt-1">০ জন</p>
         </div>
         <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-          <p class="text-xs text-slate-500">আজ অনুপস্থিত শিক্ষার্থী</p>
-          <p id="stat-absent-today" class="text-2xl sm:text-3xl font-bold text-rose-600 mt-1">০ জন</p>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium">আজ অনুপস্থিত শিক্ষার্থী</p>
+          <p id="stat-absent-today" class="text-2xl sm:text-4xl font-bold text-rose-600 mt-1">০ জন</p>
         </div>
         <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-          <p class="text-xs text-slate-500">মোট বকেয়া</p>
-          <p id="stat-total-due" class="text-2xl sm:text-3xl font-bold text-amber-600 mt-1">৳০</p>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium">মোট বকেয়া</p>
+          <p id="stat-total-due" class="text-2xl sm:text-4xl font-bold text-amber-600 mt-1">৳০</p>
         </div>
       </div>
 
       <div id="ptab-view-attendance" class="portal-subtab hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 class="text-lg font-bold text-slate-800">আজকের শিক্ষার্থী হাজিরা শিট</h3>
-            <p class="text-xs text-slate-500">প্রথমে ৫ জনের তালিকা দেখাচ্ছে; সব শিক্ষার্থী দেখতে See More চাপুন</p>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800">আজকের শিক্ষার্থী হাজিরা শিট</h3>
+            <p class="text-xs sm:text-sm text-slate-500">প্রথমে ৫ জনের তালিকা দেখাচ্ছে; সব শিক্ষার্থী দেখতে See More চাপুন</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <select id="portal-attendance-class-select" onchange="showAllPortalAttendance = false; renderAttendanceSerialList();"
                     class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold">
               <option value="ALL">সকল শ্রেণি</option>
             </select>
-            <span id="attended-count-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+            <span id="attended-count-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-bold">
               মোট হাজিরা: ০ জন
             </span>
           </div>
         </div>
 
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <table class="w-full text-left border-collapse text-sm sm:text-base">
             <thead>
               <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
                 <th class="py-3 px-3">সিরিয়াল</th>
@@ -916,7 +924,7 @@
 
         <div id="portal-attendance-see-more-wrap" class="hidden pt-1 flex items-center justify-center">
           <button type="button" id="btn-portal-attendance-see-more" onclick="togglePortalAttendanceSeeMore()"
-                  class="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
+                  class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold cursor-pointer">
             See More
           </button>
         </div>
@@ -924,39 +932,39 @@
 
       <div id="ptab-view-teachers" class="portal-subtab hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
         <div class="border-b border-slate-100 pb-3">
-          <h3 class="text-lg font-bold text-slate-800">শিক্ষকবৃন্দের তথ্য</h3>
-          <p class="text-xs text-slate-500">অ্যাডমিন প্যানেল থেকে শিক্ষকের তথ্য যুক্ত করলে এখানে দেখাবে</p>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-800">শিক্ষকবৃন্দের তথ্য</h3>
+          <p class="text-xs sm:text-sm text-slate-500">অ্যাডমিন প্যানেল থেকে শিক্ষকের তথ্য যুক্ত করলে এখানে দেখাবে</p>
         </div>
         <div id="portal-teachers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
       <div id="ptab-view-fees" class="portal-subtab hidden">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 max-w-2xl">
-          <h3 class="text-lg font-bold text-slate-800">বেতন ও বকেয়া জমা ফর্ম</h3>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-800">বেতন ও বকেয়া জমা ফর্ম</h3>
           <form onsubmit="submitDedicatedFeePayment(event)" class="space-y-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম *</label>
+              <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম *</label>
               <input type="text" id="fee-student-name" list="student-name-datalist" required
                      placeholder="শিক্ষার্থীর নাম" onchange="autofillStudentByName(this.value)"
-                     class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base" />
               <datalist id="student-name-datalist"></datalist>
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">রোল / আইডি *</label>
+                <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">রোল / আইডি *</label>
                 <input type="text" id="fee-roll-id" required placeholder="রোল বা আইডি"
                        onchange="autofillStudentByRollOrId(this.value)"
-                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">শ্রেণি *</label>
-                <select id="fee-class" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm class-select-all"></select>
+                <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">শ্রেণি *</label>
+                <select id="fee-class" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base class-select-all"></select>
               </div>
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">পেমেন্ট সিস্টেম *</label>
-                <select id="fee-payment-method" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">পেমেন্ট সিস্টেম *</label>
+                <select id="fee-payment-method" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base">
                   <option value="নগদ (Cash)">নগদ (Cash)</option>
                   <option value="বিকাশ (bKash)">বিকাশ (bKash)</option>
                   <option value="নগদ ওয়ালেট (Nagad)">নগদ ওয়ালেট (Nagad)</option>
@@ -965,18 +973,18 @@
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">টাকার পরিমাণ *</label>
+                <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">টাকার পরিমাণ *</label>
                 <input type="text" id="fee-amount" required placeholder="যেমন: 600 বা ৬০০"
-                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base" />
               </div>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">TrxID / রেফারেন্স</label>
+              <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">TrxID / রেফারেন্স</label>
               <input type="text" id="fee-trx-id" placeholder="যেমন: TRX847291"
-                     class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base" />
             </div>
             <button type="submit"
-                    class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer">
+                    class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm sm:text-base cursor-pointer">
               বেতন জমা নিশ্চিত করুন
             </button>
           </form>
@@ -985,69 +993,69 @@
 
       <div id="ptab-view-notices" class="portal-subtab hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
         <div class="border-b border-slate-100 pb-3">
-          <h3 class="text-lg font-bold text-slate-800">নোটিশ (তারিখ ও বিবরণ)</h3>
-          <p class="text-xs text-slate-500">তারিখ ও শিরোনামের পর প্রতিটি নোটিশের শেষে Notice PDF Download বাটন রয়েছে</p>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-800">নোটিশ (তারিখ ও বিবরণ)</h3>
+          <p class="text-xs sm:text-sm text-slate-500">তারিখ ও শিরোনামের পর প্রতিটি নোটিশের শেষে Notice PDF Download বাটন রয়েছে</p>
         </div>
 
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end no-print">
           <div>
-            <label for="notice-from-date" class="block text-xs font-semibold text-slate-700 mb-1">শুরুর তারিখ</label>
+            <label for="notice-from-date" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">শুরুর তারিখ</label>
             <input type="date" id="notice-from-date" onchange="renderNotices()"
-                   class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                   class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
           </div>
           <div>
-            <label for="notice-to-date" class="block text-xs font-semibold text-slate-700 mb-1">শেষ তারিখ</label>
+            <label for="notice-to-date" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">শেষ তারিখ</label>
             <input type="date" id="notice-to-date" onchange="renderNotices()"
-                   class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                   class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
           </div>
           <div>
-            <label for="notice-search-desc" class="block text-xs font-semibold text-slate-700 mb-1">বিবরণ / শিরোনাম খুঁজুন</label>
+            <label for="notice-search-desc" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">বিবরণ / শিরোনাম খুঁজুন</label>
             <input type="text" id="notice-search-desc" oninput="renderNotices()" placeholder="নোটিশ খুঁজুন..."
-                   class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                   class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
           </div>
           <div>
             <button type="button" onclick="resetNoticeFilters()"
-                    class="w-full px-3.5 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer">
+                    class="w-full px-3.5 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-bold cursor-pointer">
               সব তারিখ দেখুন
             </button>
           </div>
         </div>
 
-        <p id="notice-date-range-summary" class="text-xs text-slate-500">সকল তারিখের নোটিশ</p>
+        <p id="notice-date-range-summary" class="text-xs sm:text-sm text-slate-500">সকল তারিখের নোটিশ</p>
         <div id="notice-list" class="space-y-3.5"></div>
       </div>
 
       <div id="ptab-view-results" class="portal-subtab hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
         <div>
-          <h3 class="text-lg font-bold text-slate-800">রেজাল্ট শিট (নম্বরপত্র)</h3>
-          <p class="text-xs text-slate-500">শিক্ষার্থীর নাম, শ্রেণি ও রোল/আইডি দিয়ে নম্বরপত্র দেখুন এবং সরাসরি PDF বা ছবি হিসেবে ডাউনলোড করুন</p>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-800">রেজাল্ট শিট (নম্বরপত্র)</h3>
+          <p class="text-xs sm:text-sm text-slate-500">শিক্ষার্থীর নাম, শ্রেণি ও রোল/আইডি দিয়ে নম্বরপত্র দেখুন এবং সরাসরি PDF বা ছবি হিসেবে ডাউনলোড করুন</p>
         </div>
 
         <form onsubmit="handleResultSearch(event)" class="bg-slate-50 border border-slate-200 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end no-print">
           <div>
-            <label for="result-student-name" class="block text-xs font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম *</label>
+            <label for="result-student-name" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম *</label>
             <input type="text" id="result-student-name" required placeholder="শিক্ষার্থীর নাম"
-                   class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                   class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
           </div>
           <div>
-            <label for="result-student-class" class="block text-xs font-semibold text-slate-700 mb-1">শ্রেণি *</label>
-            <select id="result-student-class" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm class-select-all"></select>
+            <label for="result-student-class" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">শ্রেণি *</label>
+            <select id="result-student-class" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm class-select-all"></select>
           </div>
           <div>
-            <label for="result-student-id" class="block text-xs font-semibold text-slate-700 mb-1">রোল বা আইডি *</label>
+            <label for="result-student-id" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">রোল বা আইডি *</label>
             <input type="text" id="result-student-id" required placeholder="রোল বা আইডি"
-                   class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                   class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
           </div>
           <div>
             <button type="submit"
-                    class="w-full px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
+                    class="w-full px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold cursor-pointer">
               রেজাল্ট শিট দেখুন
             </button>
           </div>
         </form>
 
         <div id="student-result-output">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-600">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm sm:text-base text-slate-600">
             শিক্ষার্থীর নাম, শ্রেণি ও রোল/আইডি দিয়ে <strong>"রেজাল্ট শিট দেখুন"</strong> চাপলে নম্বরপত্রটি দেখাবে এবং PDF বা ছবি ডাউনলোড করতে পারবেন।
           </div>
         </div>
@@ -1055,18 +1063,18 @@
 
       <div id="ptab-view-admission" class="portal-subtab hidden">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 max-w-2xl">
-          <h3 class="text-lg font-bold text-slate-800">ভর্তি আবেদন ফর্ম</h3>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-800">ভর্তি আবেদন ফর্ম</h3>
           <form onsubmit="submitAdmission(event)" class="space-y-3">
             <input type="text" id="adm-name" required placeholder="শিক্ষার্থীর নাম"
-                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base" />
             <div class="grid grid-cols-2 gap-3">
-              <select id="adm-class" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm class-select-all"></select>
+              <select id="adm-class" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base class-select-all"></select>
               <input type="tel" id="adm-phone" required placeholder="017XXXXXXXX"
-                     class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base" />
             </div>
             <input type="text" id="adm-guardian" required placeholder="অভিভাবকের নাম"
-                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm cursor-pointer">
+                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm sm:text-base cursor-pointer">
               ভর্তি আবেদন জমা দিন
             </button>
           </form>
@@ -1075,22 +1083,22 @@
 
       <div id="section-guardian-lookup-after-admission" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
         <div>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-800">অভিভাবক তথ্য অনুসন্ধান</h2>
-          <p class="text-xs text-slate-500">সন্তানের রোল বা আইডি দিয়ে আজকের উপস্থিতি/ছুটি ও বকেয়া দেখুন</p>
+          <h2 class="text-lg sm:text-2xl font-bold text-slate-800">অভিভাবক তথ্য অনুসন্ধান</h2>
+          <p class="text-xs sm:text-sm text-slate-500">সন্তানের রোল বা আইডি দিয়ে আজকের উপস্থিতি/ছুটি ও বকেয়া দেখুন</p>
         </div>
 
         <form onsubmit="handleGuardianLookup(event)" class="flex flex-col sm:flex-row gap-2.5">
           <input type="text" id="guardian-lookup-input" required
                  placeholder="রোল বা আইডি লিখুন..."
-                 class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                 class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-600" />
           <button type="submit"
-                  class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm cursor-pointer">
+                  class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm sm:text-base cursor-pointer">
             তথ্য দেখুন
           </button>
         </form>
 
         <div id="guardian-student-result">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-600">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm sm:text-base text-slate-600">
             রোল বা আইডি লিখে <strong>"তথ্য দেখুন"</strong> চাপলে শিক্ষার্থীর তথ্য এখানে দেখাবে।
           </div>
         </div>
@@ -1098,9 +1106,9 @@
     </section>
 
     <section id="section-demo" class="hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-      <p class="text-xs font-bold text-amber-700">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
-      <h2 class="school-title-bangla text-2xl font-bold text-slate-800">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h2>
-      <p class="text-xs font-semibold text-slate-700">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
+      <p class="text-xs sm:text-sm font-bold text-amber-700">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
+      <h2 class="school-title-bangla text-2xl sm:text-3xl font-bold text-slate-800">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h2>
+      <p class="text-sm font-semibold text-slate-700">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
       <button type="button" onclick="switchTopSection('portal')"
               class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold cursor-pointer">
         মূল পোর্টালে ফিরুন
@@ -1108,15 +1116,15 @@
     </section>
   </main>
 
-  <footer class="bg-white border-t border-slate-200 py-4 px-3 sm:px-6 text-center text-xs text-slate-500 no-print space-y-1">
+  <footer class="bg-white border-t border-slate-200 py-4 px-3 sm:px-6 text-center text-xs sm:text-sm text-slate-500 no-print space-y-1">
     <div class="flex items-center justify-center gap-2">
       <img src="logo.png"
            alt="Panacea Educare Home Logo"
            onerror="this.style.display='none';"
-           class="w-6 h-6 rounded-full object-cover border border-emerald-200" />
+           class="w-7 h-7 rounded-full object-cover border border-emerald-200" />
       <span class="font-bold text-emerald-800">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</span>
     </div>
-    <p class="school-title-bangla font-bold text-sm text-slate-800">প্যানাসিয়া এডুকেয়ার হোম স্কুল</p>
+    <p class="school-title-bangla font-bold text-base sm:text-lg text-slate-800">প্যানাসিয়া এডুকেয়ার হোম স্কুল</p>
     <p class="text-slate-600 font-semibold">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
   </footer>
 
@@ -1421,7 +1429,7 @@
       const box = document.getElementById('sms-toast-container');
       if (!box) return;
       const el = document.createElement('div');
-      el.className = 'mb-2 max-w-xs rounded-xl bg-emerald-950 text-white p-3 shadow-lg border border-emerald-500/40 text-xs';
+      el.className = 'mb-2 max-w-xs rounded-xl bg-emerald-950 text-white p-3 shadow-lg border border-emerald-500/40 text-xs sm:text-sm';
       el.innerHTML = `<p class="font-bold text-amber-300">অভিভাবক বার্তা (${escapeHtml(phone || 'N/A')})</p><p class="mt-0.5 leading-snug">${escapeHtml(text)}</p>`;
       box.appendChild(el);
       setTimeout(() => el.remove(), 4200);
@@ -1513,7 +1521,6 @@
       if (card) card.innerHTML = html;
     }
 
-    // একবার ছুটি নেওয়ার সময় (outTime) সেট হলে পরের স্ক্যানে আর বদলাবে না
     function processUnifiedScan(rawCode) {
       const today = getTodayIsoDate();
       const dayStatus = getDayStatus(today);
@@ -1522,7 +1529,7 @@
 
       if (dayStatus.isClosed) {
         playScanBeepSound('error');
-        updateLastScanCard(`<p class="font-bold text-rose-700">${escapeHtml(dayStatus.label)}</p><p class="text-xs text-slate-600 mt-1">বন্ধের দিনে হাজিরা নেওয়া যাবে না।</p>`);
+        updateLastScanCard(`<p class="font-bold text-rose-700">${escapeHtml(dayStatus.label)}</p><p class="text-xs sm:text-sm text-slate-600 mt-1">বন্ধের দিনে হাজিরা নেওয়া যাবে না।</p>`);
         showSystemNotice(dayStatus.label);
         return;
       }
@@ -1543,10 +1550,10 @@
           playScanBeepSound('success');
           updateLastScanCard(`
             <div class="space-y-1">
-              <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold">শিক্ষক উপস্থিত</span>
+              <span class="inline-block px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">শিক্ষক উপস্থিত</span>
               <p class="font-bold text-slate-900">${escapeHtml(teacher.name)} (${escapeHtml(teacher.id)})</p>
-              <p class="text-xs text-slate-600">${escapeHtml(teacher.role)}</p>
-              <p class="text-xs font-semibold text-emerald-700">প্রবেশ সময়: ${escapeHtml(timeStr)}</p>
+              <p class="text-xs sm:text-sm text-slate-600">${escapeHtml(teacher.role)}</p>
+              <p class="text-xs sm:text-sm font-semibold text-emerald-700">প্রবেশ সময়: ${escapeHtml(timeStr)}</p>
             </div>
           `);
           showSystemNotice(`শিক্ষক ${teacher.name} (${teacher.id}) উপস্থিত হয়েছেন।`);
@@ -1554,9 +1561,9 @@
           playScanBeepSound('success');
           updateLastScanCard(`
             <div class="space-y-1">
-              <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">ছুটি ইতিমধ্যে রেকর্ড করা আছে</span>
+              <span class="inline-block px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">ছুটি ইতিমধ্যে রেকর্ড করা আছে</span>
               <p class="font-bold text-slate-900">${escapeHtml(teacher.name)} (${escapeHtml(teacher.id)})</p>
-              <p class="text-xs text-slate-600">প্রবেশ: ${escapeHtml(curT.inTime || '—')} • ছুটি: ${escapeHtml(curT.outTime)}</p>
+              <p class="text-xs sm:text-sm text-slate-600">প্রবেশ: ${escapeHtml(curT.inTime || '—')} • ছুটি: ${escapeHtml(curT.outTime)}</p>
             </div>
           `);
           showSystemNotice(`${teacher.name}-এর ছুটি নেওয়ার সময় (${curT.outTime}) ইতিমধ্যে সেভ আছে।`);
@@ -1569,9 +1576,9 @@
           playScanBeepSound('success');
           updateLastScanCard(`
             <div class="space-y-1">
-              <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">শিক্ষক ছুটি নিয়েছেন</span>
+              <span class="inline-block px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">শিক্ষক ছুটি নিয়েছেন</span>
               <p class="font-bold text-slate-900">${escapeHtml(teacher.name)} (${escapeHtml(teacher.id)})</p>
-              <p class="text-xs text-slate-600">প্রবেশ: ${escapeHtml(curT.inTime)} • ছুটি: ${escapeHtml(timeStr)}</p>
+              <p class="text-xs sm:text-sm text-slate-600">প্রবেশ: ${escapeHtml(curT.inTime)} • ছুটি: ${escapeHtml(timeStr)}</p>
             </div>
           `);
           showSystemNotice(`শিক্ষক ${teacher.name} ছুটি নিয়েছেন (${timeStr})।`);
@@ -1583,7 +1590,7 @@
       const student = findStudentByQuery(rawCode);
       if (!student) {
         playScanBeepSound('error');
-        updateLastScanCard(`<p class="font-bold text-rose-700">শিক্ষার্থী বা শিক্ষক খুঁজে পাওয়া যায়নি!</p><p class="text-xs text-slate-600 mt-1">ইনপুট: ${escapeHtml(rawCode)}</p>`);
+        updateLastScanCard(`<p class="font-bold text-rose-700">শিক্ষার্থী বা শিক্ষক খুঁজে পাওয়া যায়নি!</p><p class="text-xs sm:text-sm text-slate-600 mt-1">ইনপুট: ${escapeHtml(rawCode)}</p>`);
         showSystemNotice('কোনো শিক্ষার্থী বা শিক্ষক খুঁজে পাওয়া যায়নি।');
         return;
       }
@@ -1607,10 +1614,10 @@
         playScanBeepSound('success');
         updateLastScanCard(`
           <div class="space-y-1">
-            <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold">Present (উপস্থিত)</span>
+            <span class="inline-block px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">Present (উপস্থিত)</span>
             <p class="font-bold text-slate-900">${escapeHtml(student.name)} (রোল: ${toBanglaDigits(student.roll)})</p>
-            <p class="text-xs text-slate-600">শ্রেণি: ${escapeHtml(student.className)}</p>
-            <p class="text-xs font-semibold text-emerald-700">প্রবেশ সময়: ${escapeHtml(timeStr)}</p>
+            <p class="text-xs sm:text-sm text-slate-600">শ্রেণি: ${escapeHtml(student.className)}</p>
+            <p class="text-xs sm:text-sm font-semibold text-emerald-700">প্রবেশ সময়: ${escapeHtml(timeStr)}</p>
           </div>
         `);
         showSmsToast(student.phone, `${student.name} (${student.className}) আজ ${timeStr} সময়ে স্কুলে উপস্থিত হয়েছে।`);
@@ -1619,9 +1626,9 @@
         playScanBeepSound('success');
         updateLastScanCard(`
           <div class="space-y-1">
-            <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">ছুটি ইতিমধ্যে রেকর্ড করা আছে</span>
+            <span class="inline-block px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">ছুটি ইতিমধ্যে রেকর্ড করা আছে</span>
             <p class="font-bold text-slate-900">${escapeHtml(student.name)} (রোল: ${toBanglaDigits(student.roll)})</p>
-            <p class="text-xs text-slate-600">প্রবেশ: ${escapeHtml(log.inTime)} • ছুটি: ${escapeHtml(log.outTime)}</p>
+            <p class="text-xs sm:text-sm text-slate-600">প্রবেশ: ${escapeHtml(log.inTime)} • ছুটি: ${escapeHtml(log.outTime)}</p>
           </div>
         `);
         showSystemNotice(`${student.name}-এর ছুটি নেওয়ার সময় (${log.outTime}) অপরিবর্তিত রয়েছে।`);
@@ -1632,9 +1639,9 @@
           playScanBeepSound('error');
           updateLastScanCard(`
             <div class="space-y-1">
-              <span class="inline-block px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[11px] font-bold">ইতিমধ্যে Present</span>
+              <span class="inline-block px-2.5 py-0.5 rounded bg-blue-100 text-blue-800 text-xs font-bold">ইতিমধ্যে Present</span>
               <p class="font-bold text-slate-900">${escapeHtml(student.name)} (রোল: ${toBanglaDigits(student.roll)})</p>
-              <p class="text-xs text-slate-600">ছুটি রেকর্ড করতে আরও প্রায় ${toBanglaDigits(remainMin)} মিনিট অপেক্ষা করুন।</p>
+              <p class="text-xs sm:text-sm text-slate-600">ছুটি রেকর্ড করতে আরও প্রায় ${toBanglaDigits(remainMin)} মিনিট অপেক্ষা করুন।</p>
             </div>
           `);
           showSystemNotice(`${student.name} ইতিমধ্যে উপস্থিত; ১০ মিনিট পর ছুটি দেওয়া যাবে।`);
@@ -1645,9 +1652,9 @@
           playScanBeepSound('success');
           updateLastScanCard(`
             <div class="space-y-1">
-              <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">ছুটি নিয়েছে</span>
+              <span class="inline-block px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">ছুটি নিয়েছে</span>
               <p class="font-bold text-slate-900">${escapeHtml(student.name)} (রোল: ${toBanglaDigits(student.roll)})</p>
-              <p class="text-xs text-slate-600">প্রবেশ: ${escapeHtml(log.inTime)} • ছুটি: ${escapeHtml(timeStr)}</p>
+              <p class="text-xs sm:text-sm text-slate-600">প্রবেশ: ${escapeHtml(log.inTime)} • ছুটি: ${escapeHtml(timeStr)}</p>
             </div>
           `);
           showSmsToast(student.phone, `${student.name} (${student.className}) আজ ${timeStr} সময়ে স্কুল থেকে ছুটি নিয়েছে।`);
@@ -1946,8 +1953,8 @@
       banner.className = `rounded-2xl border p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 ${toneStyles[st.tone] || toneStyles.emerald}`;
       banner.innerHTML = `
         <div>
-          <span class="text-xs font-bold uppercase tracking-wide opacity-80">আজকের তারিখ: ${formatIsoToBanglaDate(getTodayIsoDate())}</span>
-          <p class="text-sm sm:text-base font-bold mt-0.5">${escapeHtml(st.label)}</p>
+          <span class="text-xs sm:text-sm font-bold uppercase tracking-wide opacity-80">আজকের তারিখ: ${formatIsoToBanglaDate(getTodayIsoDate())}</span>
+          <p class="text-base sm:text-lg font-bold mt-0.5">${escapeHtml(st.label)}</p>
         </div>
       `;
     }
@@ -1987,7 +1994,6 @@
       renderAttendanceSerialList();
     }
 
-    // আজকের শিক্ষার্থী হাজিরা শিটে প্রথমে ৫ জন দেখাবে; See More চাপলে বাকি সব দেখাবে
     function renderAttendanceSerialList() {
       const tbody = document.getElementById('attendance-serial-tbody');
       const badge = document.getElementById('attended-count-badge');
@@ -2024,12 +2030,12 @@
         return `
           <tr>
             <td class="py-3 px-3 font-semibold">${toBanglaDigits(idx + 1)}</td>
-            <td class="py-3 px-3 font-semibold">${escapeHtml(toBanglaDigits(s.roll))} • <span class="text-xs text-slate-500">${escapeHtml(s.id)}</span></td>
+            <td class="py-3 px-3 font-semibold">${escapeHtml(toBanglaDigits(s.roll))} • <span class="text-xs sm:text-sm text-slate-500">${escapeHtml(s.id)}</span></td>
             <td class="py-3 px-3 font-bold text-slate-900">${escapeHtml(s.name)}</td>
             <td class="py-3 px-3">${escapeHtml(s.className)}</td>
-            <td class="py-3 px-3 text-xs text-slate-600">${escapeHtml(eff.timeText)}</td>
+            <td class="py-3 px-3 text-xs sm:text-sm text-slate-600">${escapeHtml(eff.timeText)}</td>
             <td class="py-3 px-3 text-right">
-              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold ${eff.badgeClass}">${escapeHtml(eff.label)}</span>
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs sm:text-sm font-bold ${eff.badgeClass}">${escapeHtml(eff.label)}</span>
             </td>
           </tr>
         `;
@@ -2066,11 +2072,11 @@
             ${avatarHtml}
             <div class="min-w-0 flex-1 space-y-1">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold text-emerald-800">${escapeHtml(t.id)}</span>
+                <span class="text-xs font-bold text-emerald-800">${escapeHtml(t.id)}</span>
               </div>
-              <h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(t.name)}</h4>
-              <p class="text-xs text-slate-600">${escapeHtml(t.role)}</p>
-              <p class="text-[11px] text-slate-500">মোবাইল: ${escapeHtml(toBanglaDigits(t.phone || '—'))}</p>
+              <h4 class="font-bold text-slate-900 text-base truncate">${escapeHtml(t.name)}</h4>
+              <p class="text-xs sm:text-sm text-slate-600">${escapeHtml(t.role)}</p>
+              <p class="text-xs text-slate-500">মোবাইল: ${escapeHtml(toBanglaDigits(t.phone || '—'))}</p>
             </div>
           </div>
         `;
@@ -2096,7 +2102,7 @@
       if (sBox) {
         sBox.innerHTML = appState.students.slice(0, 8).map((s) => `
           <button type="button" onclick="processUnifiedScan('${escapeHtml(s.roll)}')"
-                  class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-800 hover:text-emerald-900 text-xs font-bold border border-slate-200 cursor-pointer">
+                  class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-800 hover:text-emerald-900 text-xs sm:text-sm font-bold border border-slate-200 cursor-pointer">
             রোল ${escapeHtml(toBanglaDigits(s.roll))}: ${escapeHtml(s.name)}
           </button>
         `).join('');
@@ -2105,7 +2111,7 @@
       if (tBox) {
         tBox.innerHTML = appState.teachers.slice(0, 8).map((t) => `
           <button type="button" onclick="processUnifiedScan('${escapeHtml(t.id)}')"
-                  class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-100 text-slate-800 hover:text-blue-900 text-xs font-bold border border-slate-200 cursor-pointer">
+                  class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-100 text-slate-800 hover:text-blue-900 text-xs sm:text-sm font-bold border border-slate-200 cursor-pointer">
             ${escapeHtml(t.id)} (${escapeHtml(t.name)})
           </button>
         `).join('');
@@ -2163,8 +2169,9 @@
         cameraStream = await navigator.mediaDevices.getUserMedia({
           video: {
             facingMode: { ideal: 'environment' },
-            width: { ideal: 1280 },
-            height: { ideal: 720 }
+            width: { ideal: 1000 },
+            height: { ideal: 1000 },
+            aspectRatio: { ideal: 1 }
           }
         });
         const video = document.getElementById('camera-video');
@@ -2195,7 +2202,7 @@
                 processUnifiedScan(raw);
                 const statusEl = document.getElementById('camera-scanner-status-label');
                 if (statusEl) {
-                  statusEl.textContent = `স্ক্যান সম্পন্ন (${raw}) — ক্যামেরা চালু আছে...`;
+                  statusEl.textContent = `স্ক্যান সম্পন্ন (${raw}) — চালু আছে...`;
                 }
               }
             } catch (err) {}
@@ -2227,7 +2234,7 @@
       const video = document.getElementById('camera-video');
       if (video) video.srcObject = null;
       const statusEl = document.getElementById('camera-scanner-status-label');
-      if (statusEl) statusEl.textContent = 'ক্যামেরা QR/Barcode স্ক্যানার চালু (ফুল ভিউ)...';
+      if (statusEl) statusEl.textContent = 'ক্যামেরা QR স্ক্যানার চালু...';
       document.getElementById('camera-scanner-box')?.classList.add('hidden');
     }
 
@@ -2427,23 +2434,23 @@
             <td class="py-2.5 px-3">${photoHtml}</td>
             <td class="py-2.5 px-3 font-bold text-emerald-900">${escapeHtml(t.id)}</td>
             <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(t.name)}</td>
-            <td class="py-2.5 px-3 text-xs text-slate-600">${escapeHtml(t.role)}</td>
-            <td class="py-2.5 px-3 text-xs text-slate-600">${escapeHtml(st.timeText)}</td>
+            <td class="py-2.5 px-3 text-xs sm:text-sm text-slate-600">${escapeHtml(t.role)}</td>
+            <td class="py-2.5 px-3 text-xs sm:text-sm text-slate-600">${escapeHtml(st.timeText)}</td>
             <td class="py-2.5 px-3">
-              <span class="px-2 py-0.5 rounded-full text-xs font-bold ${st.badgeClass}">${escapeHtml(st.label)}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${st.badgeClass}">${escapeHtml(st.label)}</span>
             </td>
             <td class="py-2.5 px-3 text-right no-print">
               <div class="inline-flex flex-wrap justify-end gap-1">
                 <button type="button" onclick="setTeacherAttendanceManual('${escapeHtml(t.id)}', 'present')"
-                        class="px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold cursor-pointer">
+                        class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
                   উপস্থিত
                 </button>
                 <button type="button" onclick="setTeacherAttendanceManual('${escapeHtml(t.id)}', 'out')"
-                        class="px-2 py-1 rounded bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold cursor-pointer">
+                        class="px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">
                   ছুটি
                 </button>
                 <button type="button" onclick="openTeacherQrModal('${escapeHtml(t.id)}')"
-                        class="px-2 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold cursor-pointer">
+                        class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer">
                   QR
                 </button>
               </div>
@@ -2669,13 +2676,13 @@
             <td class="py-2.5 px-3 font-semibold">${toBanglaDigits(idx + 1)}</td>
             <td class="py-2.5 px-3">${photoHtml}</td>
             <td class="py-2.5 px-3 font-bold">${escapeHtml(toBanglaDigits(s.roll))}</td>
-            <td class="py-2.5 px-3 text-xs font-semibold text-emerald-900">${escapeHtml(s.id)}</td>
+            <td class="py-2.5 px-3 text-xs sm:text-sm font-semibold text-emerald-900">${escapeHtml(s.id)}</td>
             <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(s.name)}</td>
             <td class="py-2.5 px-3">${escapeHtml(s.className)}</td>
-            <td class="py-2.5 px-3 text-xs text-slate-600">${escapeHtml(s.guardian)}<br/><span class="text-slate-500">${escapeHtml(toBanglaDigits(s.phone))}</span></td>
+            <td class="py-2.5 px-3 text-xs sm:text-sm text-slate-600">${escapeHtml(s.guardian)}<br/><span class="text-slate-500">${escapeHtml(toBanglaDigits(s.phone))}</span></td>
             <td class="py-2.5 px-3 text-right">
               <button type="button" onclick="openStudentQrModal('${escapeHtml(s.id)}')"
-                      class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+                      class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
                 QR কার্ড
               </button>
             </td>
@@ -2760,7 +2767,7 @@
       if (chipsBox) {
         chipsBox.innerHTML = sortedDates.slice(0, 10).map((d) => `
           <button type="button" onclick="selectAdminRecordDate('${escapeHtml(d)}')"
-                  class="px-3 py-1 rounded-full text-xs font-bold border cursor-pointer ${d === dateIso ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'}">
+                  class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold border cursor-pointer ${d === dateIso ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'}">
             ${escapeHtml(formatIsoToBanglaDate(d))}
           </button>
         `).join('');
@@ -2788,7 +2795,7 @@
         totalStudentsShown += classStudents.length;
 
         const rowsHtml = classStudents.length === 0
-          ? `<tr><td colspan="5" class="py-4 px-3 text-center text-slate-500 text-xs">এই শ্রেণিতে কোনো শিক্ষার্থী নিবন্ধিত নেই।</td></tr>`
+          ? `<tr><td colspan="5" class="py-4 px-3 text-center text-slate-500 text-xs sm:text-sm">এই শ্রেণিতে কোনো শিক্ষার্থী নিবন্ধিত নেই।</td></tr>`
           : classStudents.map((s, idx) => {
               const eff = getEffectiveStudentStatus(s, dateIso);
               return `
@@ -2796,9 +2803,9 @@
                   <td class="py-2 px-3 font-semibold">${toBanglaDigits(idx + 1)}</td>
                   <td class="py-2 px-3 font-bold">${escapeHtml(toBanglaDigits(s.roll))}</td>
                   <td class="py-2 px-3 font-bold text-slate-900">${escapeHtml(s.name)}</td>
-                  <td class="py-2 px-3 text-xs text-slate-600">${escapeHtml(eff.timeText)}</td>
+                  <td class="py-2 px-3 text-xs sm:text-sm text-slate-600">${escapeHtml(eff.timeText)}</td>
                   <td class="py-2 px-3 text-right">
-                    <span class="px-2 py-0.5 rounded-full text-xs font-bold ${eff.badgeClass}">${escapeHtml(eff.label)}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-bold ${eff.badgeClass}">${escapeHtml(eff.label)}</span>
                   </td>
                 </tr>
               `;
@@ -2808,16 +2815,16 @@
           <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
             <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h4 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(clsName)} — হাজিরা শিট</h4>
-                <p class="text-xs text-slate-600">তারিখ: ${escapeHtml(formatIsoToBanglaDate(dateIso))} • উপস্থিত/ছুটি: ${toBanglaDigits(clsPresent)} / ${toBanglaDigits(classStudents.length)} জন</p>
+                <h4 class="text-base sm:text-lg font-bold text-slate-900">${escapeHtml(clsName)} — হাজিরা শিট</h4>
+                <p class="text-xs sm:text-sm text-slate-600">তারিখ: ${escapeHtml(formatIsoToBanglaDate(dateIso))} • উপস্থিত/ছুটি: ${toBanglaDigits(clsPresent)} / ${toBanglaDigits(classStudents.length)} জন</p>
               </div>
               <button type="button" onclick="downloadClassAttendanceCsv('${escapeHtml(clsName)}', '${escapeHtml(dateIso)}')"
-                      class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+                      class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
                 CSV ডাউনলোড
               </button>
             </div>
             <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <table class="w-full text-left border-collapse text-sm sm:text-base">
                 <thead>
                   <tr class="border-b border-slate-200 bg-slate-50/50 text-slate-700">
                     <th class="py-2 px-3">ক্রমিক</th>
@@ -2898,13 +2905,13 @@
           <td class="py-2 px-3">
             <input type="text" oninput="onBulkMarkInput(this, ${fullMarks})"
                    placeholder="নম্বর"
-                   class="bulk-mark-input w-24 px-2.5 py-1 rounded border border-slate-300 text-xs sm:text-sm" />
+                   class="bulk-mark-input w-24 px-2.5 py-1 rounded border border-slate-300 text-sm" />
           </td>
           <td class="py-2 px-3 text-center">
-            <input type="text" value="—" class="bulk-grade-input w-16 px-2 py-1 rounded border border-slate-200 text-center text-xs font-bold" />
+            <input type="text" value="—" class="bulk-grade-input w-16 px-2 py-1 rounded border border-slate-200 text-center text-xs sm:text-sm font-bold" />
           </td>
           <td class="py-2 px-3 text-right">
-            <input type="text" value="0.00" class="bulk-gpa-input w-16 px-2 py-1 rounded border border-slate-200 text-right text-xs font-bold" />
+            <input type="text" value="0.00" class="bulk-gpa-input w-16 px-2 py-1 rounded border border-slate-200 text-right text-xs sm:text-sm font-bold" />
           </td>
         </tr>
       `).join('');
@@ -2996,13 +3003,13 @@
       div.className = 'grid grid-cols-1 sm:grid-cols-4 gap-2 bg-white p-2.5 rounded-xl border border-slate-200';
       div.innerHTML = `
         <input type="text" value="${escapeHtml(defaultSub)}" placeholder="বিষয় (যেমন: গণিত)"
-               class="sub-name-input px-2.5 py-1.5 rounded border border-slate-300 text-xs sm:text-sm" />
+               class="sub-name-input px-2.5 py-1.5 rounded border border-slate-300 text-sm" />
         <input type="text" value="${escapeHtml(defaultFull)}" placeholder="পূর্ণ নম্বর"
-               class="sub-full-input px-2.5 py-1.5 rounded border border-slate-300 text-xs sm:text-sm" />
+               class="sub-full-input px-2.5 py-1.5 rounded border border-slate-300 text-sm" />
         <input type="text" value="${escapeHtml(defaultMarks)}" placeholder="প্রাপ্ত নম্বর"
-               class="sub-marks-input px-2.5 py-1.5 rounded border border-slate-300 text-xs sm:text-sm" />
+               class="sub-marks-input px-2.5 py-1.5 rounded border border-slate-300 text-sm" />
         <button type="button" onclick="this.parentElement.remove()"
-                class="px-2.5 py-1.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer">
+                class="px-2.5 py-1.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs sm:text-sm font-bold cursor-pointer">
           বাদ দিন
         </button>
       `;
@@ -3149,8 +3156,8 @@
             <td class="py-2.5 px-3 font-bold">${escapeHtml(toBanglaDigits(r.roll))}</td>
             <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(r.name)}</td>
             <td class="py-2.5 px-3">${escapeHtml(r.className)}</td>
-            <td class="py-2.5 px-3 text-xs">${escapeHtml(r.exam)}</td>
-            <td class="py-2.5 px-3 text-xs text-slate-600">${escapeHtml(subSummary)}</td>
+            <td class="py-2.5 px-3 text-xs sm:text-sm">${escapeHtml(r.exam)}</td>
+            <td class="py-2.5 px-3 text-xs sm:text-sm text-slate-600">${escapeHtml(subSummary)}</td>
             <td class="py-2.5 px-3 text-right font-bold text-emerald-800">মোট: ${toBanglaDigits(totalMarks)} • GPA ${toBanglaDigits(avgGpa)}</td>
           </tr>
         `;
@@ -3176,7 +3183,7 @@
       });
 
       if (!found) {
-        out.innerHTML = `<div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-800 font-semibold">দুঃখিত, এই তথ্য অনুযায়ী কোনো রেজাল্ট পাওয়া যায়নি।</div>`;
+        out.innerHTML = `<div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-sm sm:text-base text-rose-800 font-semibold">দুঃখিত, এই তথ্য অনুযায়ী কোনো রেজাল্ট পাওয়া যায়নি।</div>`;
         return;
       }
 
@@ -3201,13 +3208,13 @@
       out.innerHTML = `
         <div id="result-sheet-printable-card" class="rounded-2xl border-2 border-emerald-700/25 bg-white p-5 space-y-4 shadow-sm">
           <div class="text-center border-b border-slate-200 pb-3 space-y-0.5">
-            <p class="text-xs font-bold text-amber-700">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
-            <h4 class="school-title-bangla text-2xl font-bold text-emerald-950">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h4>
-            <p class="text-xs text-slate-600">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
-            <p class="text-sm font-bold text-emerald-800 pt-1">${escapeHtml(found.exam)}</p>
+            <p class="text-xs sm:text-sm font-bold text-amber-700">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
+            <h4 class="school-title-bangla text-2xl sm:text-3xl font-bold text-emerald-950">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h4>
+            <p class="text-xs sm:text-sm text-slate-600">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
+            <p class="text-sm sm:text-base font-bold text-emerald-800 pt-1">${escapeHtml(found.exam)}</p>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm bg-slate-50 p-3 rounded-xl border border-slate-200">
             <div><span class="text-slate-500">নাম:</span> <strong>${escapeHtml(found.name)}</strong></div>
             <div><span class="text-slate-500">শ্রেণি:</span> <strong>${escapeHtml(found.className)}</strong></div>
             <div><span class="text-slate-500">রোল:</span> <strong>${escapeHtml(toBanglaDigits(found.roll))}</strong></div>
@@ -3215,7 +3222,7 @@
           </div>
 
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <table class="w-full text-left border-collapse text-sm sm:text-base">
               <thead>
                 <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
                   <th class="py-2 px-3">ক্রম</th>
@@ -3230,18 +3237,18 @@
             </table>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs sm:text-sm font-bold">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-sm sm:text-base font-bold">
             <span>মোট প্রাপ্ত নম্বর: ${toBanglaDigits(totalMarks)} / ${toBanglaDigits(totalFull)}</span>
             <span class="text-emerald-800">GPA: ${toBanglaDigits(avgGpa)}</span>
           </div>
 
           <div class="flex flex-wrap gap-2 pt-2 no-print">
             <button type="button" onclick="window.print()"
-                    class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
+                    class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
               PDF / Print
             </button>
             <button type="button" onclick="downloadResultCardPng()"
-                    class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer">
+                    class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
               ছবি ডাউনলোড
             </button>
           </div>
@@ -3286,23 +3293,23 @@
       }
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-600">কোনো নোটিশ পাওয়া যায়নি।</div>`;
+        listEl.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">কোনো নোটিশ পাওয়া যায়নি।</div>`;
         return;
       }
 
       listEl.innerHTML = filtered.map((n) => `
         <article id="notice-card-${escapeHtml(n.id)}" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs sm:text-sm font-bold">
               তারিখ: ${escapeHtml(formatIsoToBanglaDate(n.date))}
             </span>
             <button type="button" onclick="downloadSingleNoticePdf('${escapeHtml(n.id)}')"
-                    class="px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer no-print">
+                    class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer no-print">
               Notice PDF Download
             </button>
           </div>
-          <h4 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(n.title)}</h4>
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(n.description)}</p>
+          <h4 class="text-base sm:text-lg font-bold text-slate-900">${escapeHtml(n.title)}</h4>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${escapeHtml(n.description)}</p>
         </article>
       `).join('');
     }
@@ -3332,20 +3339,20 @@
           <meta charset="UTF-8" />
           <title>${escapeHtml(notice.title)}</title>
           <style>
-            body { font-family: 'Hind Siliguri', sans-serif; padding: 32px; color: #0f172a; }
+            body { font-family: 'Hind Siliguri', sans-serif; padding: 32px; color: #0f172a; font-size: 16px; }
             .header { text-align: center; border-bottom: 2px solid #065f46; padding-bottom: 12px; margin-bottom: 20px; }
-            .slogan { color: #b45309; font-size: 13px; font-weight: bold; }
-            .school { font-size: 24px; font-weight: bold; color: #064e3b; margin: 4px 0; }
-            .meta { font-size: 13px; color: #475569; margin-bottom: 14px; }
-            .title { font-size: 18px; font-weight: bold; margin-bottom: 10px; }
-            .desc { font-size: 15px; line-height: 1.7; white-space: pre-line; }
+            .slogan { color: #b45309; font-size: 14px; font-weight: bold; }
+            .school { font-size: 26px; font-weight: bold; color: #064e3b; margin: 4px 0; }
+            .meta { font-size: 14px; color: #475569; margin-bottom: 14px; }
+            .title { font-size: 20px; font-weight: bold; margin-bottom: 10px; }
+            .desc { font-size: 16px; line-height: 1.75; white-space: pre-line; }
           </style>
         </head>
         <body>
           <div class="header">
             <div class="slogan">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</div>
             <div class="school">প্যানাসিয়া এডুকেয়ার হোম স্কুল</div>
-            <div style="font-size: 13px; color: #334155;">শিমুলবাড়ী, জলঢাকা, নীলফামারী</div>
+            <div style="font-size: 14px; color: #334155;">শিমুলবাড়ী, জলঢাকা, নীলফামারী</div>
           </div>
           <div class="meta">তারিখ: ${escapeHtml(formatIsoToBanglaDate(notice.date))}</div>
           <div class="title">${escapeHtml(notice.title)}</div>
@@ -3431,16 +3438,16 @@
 
       const student = findStudentByQuery(query);
       if (!student) {
-        box.innerHTML = `<div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-800 font-semibold">এই রোল বা আইডিতে কোনো শিক্ষার্থী পাওয়া যায়নি।</div>`;
+        box.innerHTML = `<div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-sm text-rose-800 font-semibold">এই রোল বা আইডিতে কোনো শিক্ষার্থী পাওয়া যায়নি।</div>`;
         return;
       }
 
       const eff = getEffectiveStudentStatus(student, getTodayIsoDate());
       box.innerHTML = `
-        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2 text-xs sm:text-sm">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2 text-sm sm:text-base">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="font-bold text-slate-900 text-base">${escapeHtml(student.name)} (${escapeHtml(student.className)})</p>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${eff.badgeClass}">${escapeHtml(eff.label)}</span>
+            <p class="font-bold text-slate-900 text-base sm:text-lg">${escapeHtml(student.name)} (${escapeHtml(student.className)})</p>
+            <span class="px-2.5 py-1 rounded-full text-xs sm:text-sm font-bold ${eff.badgeClass}">${escapeHtml(eff.label)}</span>
           </div>
           <p class="text-slate-600">রোল: <strong>${escapeHtml(toBanglaDigits(student.roll))}</strong> • আইডি: <strong>${escapeHtml(student.id)}</strong></p>
           <p class="text-slate-600">আজকের সময়: <strong>${escapeHtml(eff.timeText)}</strong></p>
