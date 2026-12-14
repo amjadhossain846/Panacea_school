@@ -16,6 +16,10 @@
       src: local('SutonnyMJ'), local('SutonnyMJ Regular');
     }
 
+    html {
+      font-size: 18px;
+    }
+
     body {
       font-family: 'Hind Siliguri', sans-serif;
       font-size: 16px;
@@ -351,7 +355,6 @@
               </button>
             </form>
 
-            <!-- ক্যামেরার প্রস্থ কিছুটা কমিয়ে দৈর্ঘ্য প্রস্থের সমান (aspect-square) রাখা হয়েছে -->
             <div id="camera-scanner-box" class="hidden max-w-[260px] sm:max-w-[300px] mx-auto rounded-2xl border border-blue-200 bg-slate-950 p-3 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2 text-white text-xs sm:text-sm">
                 <span id="camera-scanner-status-label">ক্যামেরা QR স্ক্যানার চালু...</span>
@@ -938,9 +941,32 @@
         <div id="portal-teachers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
-      <div id="ptab-view-fees" class="portal-subtab hidden">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 max-w-2xl">
-          <h3 class="text-lg sm:text-xl font-bold text-slate-800">বেতন ও বকেয়া জমা ফর্ম</h3>
+      <div id="ptab-view-fees" class="portal-subtab hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4 max-w-2xl">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800">বেতন ও বকেয়া জমা (bKash / Nagad / Rocket)</h3>
+            <p class="text-xs sm:text-sm text-slate-500">নির্ধারিত নম্বরে Send Money করে TrxID বসালে সিস্টেম যাচাই করে সফল বা ভুল দেখাবে</p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" id="pay-method-btn-bkash" onclick="selectFeeGateway('bkash')"
+                    class="fee-gw-btn py-2.5 px-3 rounded-xl border-2 border-pink-600 bg-pink-50 text-pink-800 font-bold text-xs sm:text-sm cursor-pointer">
+              bKash
+            </button>
+            <button type="button" id="pay-method-btn-nagad" onclick="selectFeeGateway('nagad')"
+                    class="fee-gw-btn py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-xs sm:text-sm cursor-pointer">
+              Nagad
+            </button>
+            <button type="button" id="pay-method-btn-rocket" onclick="selectFeeGateway('rocket')"
+                    class="fee-gw-btn py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-xs sm:text-sm cursor-pointer">
+              Rocket
+            </button>
+          </div>
+
+          <div id="fee-gateway-info-box"
+               class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          </div>
+
           <form onsubmit="submitDedicatedFeePayment(event)" class="space-y-3">
             <div>
               <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম *</label>
@@ -949,6 +975,7 @@
                      class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base" />
               <datalist id="student-name-datalist"></datalist>
             </div>
+
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">রোল / আইডি *</label>
@@ -961,33 +988,53 @@
                 <select id="fee-class" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base class-select-all"></select>
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-3">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">পেমেন্ট সিস্টেম *</label>
-                <select id="fee-payment-method" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base">
-                  <option value="নগদ (Cash)">নগদ (Cash)</option>
-                  <option value="বিকাশ (bKash)">বিকাশ (bKash)</option>
-                  <option value="নগদ ওয়ালেট (Nagad)">নগদ ওয়ালেট (Nagad)</option>
-                  <option value="রকেট (Rocket)">রকেট (Rocket)</option>
-                  <option value="ব্যাংক ট্রান্সফার">ব্যাংক ট্রান্সফার</option>
-                </select>
+                <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">প্রেরকের নম্বর *</label>
+                <input type="tel" id="fee-sender-phone" required placeholder="01XXXXXXXXX"
+                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base" />
               </div>
               <div>
                 <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">টাকার পরিমাণ *</label>
-                <input type="text" id="fee-amount" required placeholder="যেমন: 600 বা ৬০০"
+                <input type="text" id="fee-amount" required placeholder="যেমন: 500 বা ৫০০"
                        class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base" />
               </div>
             </div>
+
             <div>
-              <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">TrxID / রেফারেন্স</label>
-              <input type="text" id="fee-trx-id" placeholder="যেমন: TRX847291"
-                     class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base" />
+              <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Transaction ID (TrxID) *</label>
+              <input type="text" id="fee-trx-id" required placeholder="যেমন: BKA98X72KL"
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base uppercase" />
             </div>
+
             <button type="submit"
                     class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm sm:text-base cursor-pointer">
-              বেতন জমা নিশ্চিত করুন
+              TrxID যাচাই ও বেতন জমা দিন
             </button>
           </form>
+
+          <div id="fee-verification-result-box" class="hidden p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+        </div>
+
+        <div id="admin-valid-trx-manager" class="hidden bg-white rounded-2xl border border-amber-200 p-5 shadow-sm space-y-3 max-w-2xl no-print">
+          <h4 class="text-base sm:text-lg font-bold text-amber-950">অ্যাডমিন: প্রাপ্ত / অনুমোদিত TrxID যুক্ত করুন</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <select id="admin-trx-method" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm">
+              <option value="bkash">bKash</option>
+              <option value="nagad">Nagad</option>
+              <option value="rocket">Rocket</option>
+            </select>
+            <input type="text" id="admin-trx-code" placeholder="TrxID লিখুন"
+                   class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm uppercase" />
+            <input type="text" id="admin-trx-amount" placeholder="টাকা"
+                   class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
+            <button type="button" onclick="addAdminValidTrx()"
+                    class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold cursor-pointer">
+              যুক্ত করুন
+            </button>
+          </div>
+          <div id="admin-valid-trx-list" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700"></div>
         </div>
       </div>
 
@@ -1664,6 +1711,7 @@
 
       refreshAllViews();
     }
+
     function getEffectiveStudentStatus(student, dateIso = getTodayIsoDate()) {
       const dayStatus = getDayStatus(dateIso);
       const log = getStudentAttendanceRecordForDate(student.id, dateIso);
@@ -1935,6 +1983,7 @@
       if (tabName === 'attendance') renderAttendanceSerialList();
       if (tabName === 'teachers') renderPortalTeachers();
       if (tabName === 'notices') renderNotices();
+      if (tabName === 'fees') renderFeeGatewayUi();
 
       if (shouldScroll && targetView) {
         targetView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -3382,19 +3431,153 @@
       if (clsEl) clsEl.value = s.className;
     }
 
+    const SCHOOL_SEND_MONEY_ACCOUNTS = {
+      bkash: { label: 'bKash Personal', number: '01780840847', activeClass: 'border-pink-600 bg-pink-50 text-pink-800' },
+      nagad: { label: 'Nagad Personal', number: '01780840847', activeClass: 'border-orange-500 bg-orange-50 text-orange-800' },
+      rocket: { label: 'Rocket Personal', number: '01780840847', activeClass: 'border-violet-600 bg-violet-50 text-violet-800' }
+    };
+
+    const VALID_TRX_KEY = 'pehs_valid_trx_v1';
+    const USED_TRX_KEY = 'pehs_used_trx_v1';
+
+    let selectedFeeGateway = 'bkash';
+    let adminValidTrxList = loadJson(VALID_TRX_KEY, []);
+    let usedFeeTrxList = loadJson(USED_TRX_KEY, []);
+
+    function selectFeeGateway(gw) {
+      if (!SCHOOL_SEND_MONEY_ACCOUNTS[gw]) return;
+      selectedFeeGateway = gw;
+      renderFeeGatewayUi();
+      const resBox = document.getElementById('fee-verification-result-box');
+      if (resBox) {
+        resBox.className = 'hidden p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed';
+        resBox.innerHTML = '';
+      }
+    }
+
+    function renderFeeGatewayUi() {
+      ['bkash', 'nagad', 'rocket'].forEach((gw) => {
+        const btn = document.getElementById(`pay-method-btn-${gw}`);
+        if (!btn) return;
+        const cfg = SCHOOL_SEND_MONEY_ACCOUNTS[gw];
+        if (gw === selectedFeeGateway) {
+          btn.className = `fee-gw-btn py-2.5 px-3 rounded-xl border-2 ${cfg.activeClass} font-bold text-xs sm:text-sm cursor-pointer`;
+        } else {
+          btn.className = 'fee-gw-btn py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-xs sm:text-sm cursor-pointer';
+        }
+      });
+
+      const acc = SCHOOL_SEND_MONEY_ACCOUNTS[selectedFeeGateway];
+      const infoBox = document.getElementById('fee-gateway-info-box');
+      if (infoBox && acc) {
+        infoBox.innerHTML = `
+          <strong>মাধ্যম:</strong> ${escapeHtml(acc.label)}<br/>
+          <strong>Send Money নম্বর:</strong> <strong>${escapeHtml(toBanglaDigits(acc.number))}</strong><br/>
+          <strong>নিয়ম:</strong> উক্ত নম্বরে Send Money করে প্রাপ্ত <b>TrxID</b>, টাকার পরিমাণ ও প্রেরকের নম্বর দিয়ে যাচাই করুন।
+        `;
+      }
+
+      const adminBox = document.getElementById('admin-valid-trx-manager');
+      if (adminBox) {
+        adminBox.classList.toggle('hidden', !appState.isAdmin);
+      }
+      renderAdminValidTrxList();
+    }
+
+    function addAdminValidTrx() {
+      if (!appState.isAdmin) {
+        showSystemNotice('শুধুমাত্র অ্যাডমিন TrxID যুক্ত করতে পারবেন।');
+        return;
+      }
+      const method = document.getElementById('admin-trx-method')?.value || 'bkash';
+      const trx = normalizeDigitsToLatin(document.getElementById('admin-trx-code')?.value || '').toUpperCase();
+      const amount = Number(normalizeDigitsToLatin(document.getElementById('admin-trx-amount')?.value || '0')) || 0;
+
+      if (!/^[A-Z0-9]{6,20}$/.test(trx) || amount <= 0) {
+        showSystemNotice('সঠিক TrxID (কমপক্ষে ৬ অক্ষর) এবং টাকার পরিমাণ দিন।');
+        return;
+      }
+      if (adminValidTrxList.some((item) => item.trx === trx)) {
+        showSystemNotice('এই TrxID ইতিমধ্যে তালিকায় যুক্ত আছে।');
+        return;
+      }
+
+      adminValidTrxList.push({ method, trx, amount });
+      localStorage.setItem(VALID_TRX_KEY, JSON.stringify(adminValidTrxList));
+      if (document.getElementById('admin-trx-code')) document.getElementById('admin-trx-code').value = '';
+      if (document.getElementById('admin-trx-amount')) document.getElementById('admin-trx-amount').value = '';
+      renderAdminValidTrxList();
+      showSystemNotice(`TrxID ${trx} অনুমোদিত তালিকায় যুক্ত হয়েছে।`);
+    }
+
+    function renderAdminValidTrxList() {
+      const el = document.getElementById('admin-valid-trx-list');
+      if (!el) return;
+      if (!Array.isArray(adminValidTrxList) || adminValidTrxList.length === 0) {
+        el.innerHTML = 'এখনো কোনো অনুমোদিত TrxID যুক্ত করা হয়নি।';
+        return;
+      }
+      el.innerHTML = '<strong>অনুমোদিত TrxID তালিকা:</strong><br/>' + adminValidTrxList.map((item) =>
+        `• [${escapeHtml(String(item.method).toUpperCase())}] <strong>${escapeHtml(item.trx)}</strong> — ৳${escapeHtml(toBanglaDigits(item.amount))}`
+      ).join('<br/>');
+    }
+
+    function showFeeVerificationStatus(isSuccess, htmlMsg) {
+      const box = document.getElementById('fee-verification-result-box');
+      if (!box) return;
+      box.className = isSuccess
+        ? 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 text-xs sm:text-sm leading-relaxed'
+        : 'p-3.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-xs sm:text-sm leading-relaxed';
+      box.innerHTML = htmlMsg;
+    }
+
     function submitDedicatedFeePayment(e) {
       e.preventDefault();
       const name = (document.getElementById('fee-student-name')?.value || '').trim();
       const rollOrId = (document.getElementById('fee-roll-id')?.value || '').trim();
       const className = document.getElementById('fee-class')?.value || '';
-      const method = document.getElementById('fee-payment-method')?.value || '';
+      const senderPhone = normalizeDigitsToLatin(document.getElementById('fee-sender-phone')?.value || '');
       const amount = Number(normalizeDigitsToLatin(document.getElementById('fee-amount')?.value || '0')) || 0;
-      const trxId = (document.getElementById('fee-trx-id')?.value || '').trim();
+      const trxId = normalizeDigitsToLatin(document.getElementById('fee-trx-id')?.value || '').toUpperCase();
+      const gwCfg = SCHOOL_SEND_MONEY_ACCOUNTS[selectedFeeGateway] || SCHOOL_SEND_MONEY_ACCOUNTS.bkash;
 
       if (!name || !rollOrId || amount <= 0) {
-        showSystemNotice('সঠিক তথ্য ও টাকার পরিমাণ লিখুন।');
+        showFeeVerificationStatus(false, '❌ <strong>ভুল তথ্য!</strong> শিক্ষার্থীর নাম, রোল/আইডি এবং সঠিক টাকার পরিমাণ লিখুন।');
         return;
       }
+
+      if (!/^[A-Z0-9]{6,20}$/.test(trxId)) {
+        showFeeVerificationStatus(false, '❌ <strong>ভুল TrxID!</strong> সঠিক Transaction ID লিখুন (কমপক্ষে ৬ অক্ষরের ইংরেজি/সংখ্যা)।');
+        return;
+      }
+
+      if (usedFeeTrxList.includes(trxId)) {
+        showFeeVerificationStatus(false, `❌ <strong>ভুল / ডুপ্লিকেট TrxID!</strong> (<strong>${escapeHtml(trxId)}</strong>) দিয়ে আগে বেতন জমা দেওয়া হয়েছে।`);
+        return;
+      }
+
+      const matched = adminValidTrxList.find(
+        (item) => item.trx === trxId && item.method === selectedFeeGateway
+      );
+
+      if (!matched) {
+        showFeeVerificationStatus(
+          false,
+          `❌ <strong>যাচাই ব্যর্থ (ভুল বা অনুমোদিত তালিকায় নেই)!</strong> <strong>${escapeHtml(trxId)}</strong> TrxID-টি <strong>${escapeHtml(gwCfg.label)}</strong>-এর প্রাপ্ত লেনদেনের সাথে মেলেনি।`
+        );
+        return;
+      }
+
+      if (Number(matched.amount) !== amount) {
+        showFeeVerificationStatus(
+          false,
+          `❌ <strong>টাকার পরিমাণ মেলেনি!</strong> এই TrxID-এর জন্য প্রাপ্ত টাকা <strong>৳${escapeHtml(toBanglaDigits(matched.amount))}</strong>, কিন্তু আপনি <strong>৳${escapeHtml(toBanglaDigits(amount))}</strong> দিয়েছেন।`
+        );
+        return;
+      }
+
+      usedFeeTrxList.push(trxId);
+      localStorage.setItem(USED_TRX_KEY, JSON.stringify(usedFeeTrxList));
 
       const student = findStudentByQuery(rollOrId) || findStudentByQuery(name);
       if (student) {
@@ -3402,10 +3585,22 @@
         persistStudents();
       }
 
-      showSmsToast(student?.phone || 'N/A', `${name} (${className}) এর ৳${toBanglaDigits(amount)} (${method}${trxId ? ', TrxID: ' + trxId : ''}) জমা হয়েছে।`);
+      showSmsToast(
+        student?.phone || senderPhone || 'N/A',
+        `${name} (${className}) এর ৳${toBanglaDigits(amount)} (${gwCfg.label}, TrxID: ${trxId}) সফলভাবে যাচাই ও জমা হয়েছে।`
+      );
+
+      showFeeVerificationStatus(
+        true,
+        `✅ <strong>বেতন সফলভাবে যাচাই ও জমা হয়েছে!</strong><br/>
+        শিক্ষার্থী: <strong>${escapeHtml(name)}</strong> (${escapeHtml(className)})<br/>
+        মাধ্যম: <strong>${escapeHtml(gwCfg.label)}</strong> • TrxID: <strong>${escapeHtml(trxId)}</strong><br/>
+        পরিমাণ: <strong>৳${escapeHtml(toBanglaDigits(amount))}</strong> • প্রেরক: <strong>${escapeHtml(toBanglaDigits(senderPhone))}</strong>`
+      );
+
       e.target.reset();
       refreshAllViews();
-      showSystemNotice(`৳${toBanglaDigits(amount)} বেতন জমা রেকর্ড হয়েছে।`);
+      showSystemNotice(`৳${toBanglaDigits(amount)} বেতন সফলভাবে যাচাই ও জমা হয়েছে।`);
     }
 
     function submitAdmission(e) {
@@ -3488,6 +3683,7 @@
       renderAttendanceSerialList();
       renderPortalTeachers();
       renderNotices();
+      renderFeeGatewayUi();
       renderQuickScanButtons();
       renderDismissalAndHolidays();
 
