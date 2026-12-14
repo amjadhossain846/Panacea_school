@@ -12,17 +12,63 @@
       color: #1f2937;
       line-height: 1.5;
     }
+
+    /* Updated Header with Admin Button */
     .header {
       background: linear-gradient(135deg, #0f6b3e, #1b4332);
       color: #ffffff;
-      padding: 18px 15px;
-      text-align: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
-    .header h1 { font-size: 22px; margin-bottom: 4px; }
-    .header p { font-size: 13px; opacity: 0.9; }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #0f6b3e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+      flex-shrink: 0;
+      border: 2px solid #a7f3d0;
+    }
+    .header h1 { font-size: 19px; line-height: 1.25; }
+    .header p { font-size: 12px; opacity: 0.92; }
 
-    .container { max-width: 900px; margin: 15px auto; padding: 0 12px; }
+    .admin-btn {
+      background: #fbbf24;
+      color: #111827;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .admin-btn:hover { background: #f59e0b; }
+
+    .container { max-width: 960px; margin: 15px auto; padding: 0 12px; }
 
     .status-banner {
       background: #ecfdf5;
@@ -53,7 +99,6 @@
       color: #374151;
       cursor: pointer;
       white-space: nowrap;
-      transition: 0.2s;
     }
     .tab-btn.active {
       background: #0f6b3e;
@@ -135,6 +180,15 @@
       cursor: pointer;
     }
 
+    .btn-small {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
     /* Payment Step Boxes */
     .step2-box {
       display: none;
@@ -168,9 +222,45 @@
       text-align: center;
     }
 
+    /* Admin Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 200;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-box {
+      background: #ffffff;
+      max-width: 780px;
+      margin: 30px auto;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+    }
+    .close-btn {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
     /* Tables */
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
-    th, td { padding: 10px; border: 1px solid #e5e7eb; text-align: left; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { padding: 8px; border: 1px solid #e5e7eb; text-align: left; }
     th { background: #f9fafb; font-weight: bold; }
 
     .tab-section { display: none; }
@@ -179,10 +269,19 @@
 </head>
 <body>
 
-  <div class="header">
-    <h1>প্যানাসিয়া এডুকেয়ার হোম স্কুল</h1>
-    <p>বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায় | শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
-  </div>
+  <!-- Header with Brand & Admin Panel Button -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="logo-badge">PEHS</div>
+        <div>
+          <h1>প্যানাসিয়া এডুকেয়ার হোম স্কুল</h1>
+          <p>বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায় | শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
+        </div>
+      </div>
+      <button class="admin-btn" onclick="openAdminModal()">অ্যাডমিন প্যানেল</button>
+    </div>
+  </header>
 
   <div class="container">
     <!-- Status Banner -->
@@ -221,7 +320,7 @@
       </div>
     </div>
 
-    <!-- TAB 1: বেতন ও বকেয়া (Default Active) -->
+    <!-- TAB 1: বেতন ও বকেয়া -->
     <div id="paymentTab" class="tab-section active">
       <div class="card">
         <h3>বেতন ও বকেয়া জমা ফর্ম</h3>
@@ -382,8 +481,86 @@
     </div>
   </div>
 
+  <!-- ADMIN PANEL MODAL -->
+  <div id="adminModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>অ্যাডমিন প্যানেল - প্যানাসিয়া এডুকেয়ার হোম স্কুল</h3>
+        <button class="close-btn" onclick="closeAdminModal()">বন্ধ করুন</button>
+      </div>
+
+      <!-- নতুন শিক্ষার্থী বা বকেয়া যুক্ত করার ফর্ম -->
+      <div class="card" style="background:#f9fafb;">
+        <h3>নতুন শিক্ষার্থী / বকেয়া যুক্ত করুন</h3>
+        <form onsubmit="addOrUpdateStudent(event)">
+          <div class="form-row">
+            <div class="form-col"><input type="text" id="admId" required placeholder="আইডি (যেমন: 105)"></div>
+            <div class="form-col"><input type="text" id="admName" required placeholder="শিক্ষার্থীর নাম"></div>
+            <div class="form-col"><input type="text" id="admRoll" required placeholder="রোল"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-col">
+              <select id="admClass" required>
+                <option value="Play">প্লে</option>
+                <option value="Nursery">নার্সারি</option>
+                <option value="One">প্রথম</option>
+                <option value="Two">দ্বিতীয়</option>
+                <option value="Three">তৃতীয়</option>
+                <option value="Four">চতুর্থ</option>
+                <option value="Five">পঞ্চম</option>
+                <option value="Six">ষষ্ঠ</option>
+                <option value="Seven">সপ্তম</option>
+                <option value="Eight">অষ্টম</option>
+                <option value="Nine">নবম</option>
+                <option value="Ten">দশম</option>
+              </select>
+            </div>
+            <div class="form-col"><input type="number" id="admDue" required placeholder="বকেয়া টাকা (যেমন: 1200)"></div>
+            <button type="submit" class="btn-primary" style="width:auto; padding:0 16px;">সংরক্ষণ করুন</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- শিক্ষার্থী ও হাজিরা ম্যানেজমেন্ট টেবিল -->
+      <div class="card">
+        <h3>শিক্ষার্থী হাজিরা ও বকেয়া নিয়ন্ত্রণ</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>আইডি</th>
+              <th>নাম</th>
+              <th>শ্রেণি/রোল</th>
+              <th>বকেয়া</th>
+              <th>হাজিরা</th>
+              <th>অ্যাকশন</th>
+            </tr>
+          </thead>
+          <tbody id="adminStudentTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- জমা হওয়া পেমেন্ট ও TrxID তালিকা -->
+      <div class="card">
+        <h3>জমা হওয়া পেমেন্ট ও TrxID তালিকা</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>তারিখ</th>
+              <th>শিক্ষার্থী (ID)</th>
+              <th>মাধ্যম</th>
+              <th>TrxID</th>
+              <th>পরিমাণ</th>
+            </tr>
+          </thead>
+          <tbody id="adminPaymentLogBody">
+            <tr><td colspan="5" style="text-align:center; color:#6b7280;">এখনো কোনো পেমেন্ট জমা হয়নি</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // শিক্ষার্থীদের ডেটাবেস (আপনার মূল শিক্ষার্থীদের তথ্য এখানে আপডেট করুন)
     let studentsData = [
       { id: "101", name: "আরিফুল ইসলাম", roll: "1", class: "Play", due: 1500, status: "অনুপস্থিত" },
       { id: "102", name: "সুমাইয়া আক্তার", roll: "2", class: "Play", due: 2100, status: "অনুপস্থিত" },
@@ -391,9 +568,9 @@
       { id: "104", name: "নুসরাত জাহান", roll: "4", class: "Two", due: 2500, status: "অনুপস্থিত" }
     ];
 
+    let paymentLogs = [];
     let currentPaymentData = {};
 
-    // ট্যাব পরিবর্তন ফাংশন
     function switchTab(tabId, btnElement) {
       document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
@@ -401,10 +578,76 @@
       btnElement.classList.add('active');
     }
 
-    // ধাপ ১: নাম, আইডি, রোল, শ্রেণি সাবমিট করলে বকেয়া ও 01780840847 নম্বর দেখানো
+    function openAdminModal() {
+      renderAdminTables();
+      document.getElementById('adminModal').style.display = 'block';
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').style.display = 'none';
+    }
+
+    function addOrUpdateStudent(event) {
+      event.preventDefault();
+      const id = document.getElementById('admId').value.trim();
+      const name = document.getElementById('admName').value.trim();
+      const roll = document.getElementById('admRoll').value.trim();
+      const studentClass = document.getElementById('admClass').value;
+      const due = Number(document.getElementById('admDue').value) || 0;
+
+      const existing = studentsData.find(s => s.id === id);
+      if (existing) {
+        existing.name = name;
+        existing.roll = roll;
+        existing.class = studentClass;
+        existing.due = due;
+      } else {
+        studentsData.push({ id, name, roll, class: studentClass, due, status: "অনুপস্থিত" });
+      }
+
+      event.target.reset();
+      updateDashboardStats();
+      renderAdminTables();
+    }
+
+    function toggleAttendance(id) {
+      const s = studentsData.find(st => st.id === id);
+      if (s) {
+        s.status = s.status === "উপস্থিত" ? "অনুপস্থিত" : "উপস্থিত";
+        updateDashboardStats();
+        renderAdminTables();
+      }
+    }
+
+    function renderAdminTables() {
+      const tbody = document.getElementById('adminStudentTableBody');
+      tbody.innerHTML = studentsData.map(s => `
+        <tr>
+          <td>${s.id}</td>
+          <td>${s.name}</td>
+          <td>${s.class} (${s.roll})</td>
+          <td>${s.due} ৳</td>
+          <td>${s.status}</td>
+          <td><button class="btn-small" style="background:#0f6b3e; color:#fff;" onclick="toggleAttendance('${s.id}')">হাজিরা বদলান</button></td>
+        </tr>
+      `).join('');
+
+      const logBody = document.getElementById('adminPaymentLogBody');
+      if (paymentLogs.length > 0) {
+        logBody.innerHTML = paymentLogs.map(p => `
+          <tr>
+            <td>${p.date}</td>
+            <td>${p.name} (${p.id})</td>
+            <td>${p.method}</td>
+            <td><strong>${p.trxId}</strong></td>
+            <td>${p.dueAmount} ৳</td>
+          </tr>
+        `).join('');
+      }
+    }
+
     function checkDueAndShowNumber(event) {
       event.preventDefault();
-
       const name = document.getElementById('payName').value.trim();
       const id = document.getElementById('payId').value.trim();
       const roll = document.getElementById('payRoll').value.trim();
@@ -431,26 +674,24 @@
       document.getElementById('step2Box').style.display = 'block';
     }
 
-    // ধাপ ২: TrxID বসালে সফল দেখানো
     function confirmPayment(event) {
       event.preventDefault();
       const trxId = document.getElementById('trxInput').value.trim();
       if (!trxId) return;
 
       currentPaymentData.trxId = trxId;
+      paymentLogs.unshift({ ...currentPaymentData });
 
-      // ডেটাবেসে বকেয়া আপডেট করা (যদি শিক্ষার্থী তালিকায় থাকে)
       const found = studentsData.find(s => s.id === currentPaymentData.id);
       if (found) {
         found.due = 0;
-        updateDashboardStats();
       }
 
+      updateDashboardStats();
       document.getElementById('step2Box').style.display = 'none';
       document.getElementById('step3Success').style.display = 'block';
     }
 
-    // ধাপ ৩: রিসিট ডাউনলোড (প্রিন্ট/PDF)
     function downloadReceipt() {
       const d = currentPaymentData;
       const receiptWindow = window.open('', '', 'width=600,height=700');
@@ -512,7 +753,6 @@
       document.getElementById('step1Form').style.display = 'block';
     }
 
-    // অভিভাবক তথ্য অনুসন্ধান
     function searchGuardianInfo() {
       const q = document.getElementById('searchStudentInput').value.trim();
       const box = document.getElementById('guardianSearchResult');
@@ -528,10 +768,17 @@
       }
     }
 
-    // ড্যাশবোর্ড আপডেট
     function updateDashboardStats() {
+      const total = studentsData.length;
+      const present = studentsData.filter(s => s.status === "উপস্থিত").length;
+      const absent = total - present;
       const totalDue = studentsData.reduce((sum, s) => sum + s.due, 0);
+
+      document.getElementById('totalStudentsCount').innerText = `${total} জন`;
+      document.getElementById('presentStudentsCount').innerText = `${present} জন`;
+      document.getElementById('absentStudentsCount').innerText = `${absent} জন`;
       document.getElementById('totalDueAmount').innerText = totalDue;
+
       const tbody = document.getElementById('attendanceTableBody');
       tbody.innerHTML = studentsData.map(s => `
         <tr>
@@ -543,11 +790,10 @@
       `).join('');
     }
 
-    // পেজ লোড হলে তারিখ ও সময় চেক (বিকাল ৪:০০টা ছুটি ও শুক্রবার বন্ধ)
     window.onload = function() {
       updateDashboardStats();
       const now = new Date();
-      const day = now.getDay(); // 5 = Friday
+      const day = now.getDay();
       const hour = now.getHours();
       const statusEl = document.getElementById('schoolStatusText');
 
