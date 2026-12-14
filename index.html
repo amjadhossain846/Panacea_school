@@ -24,10 +24,6 @@
       color: #0f172a;
     }
 
-    html {
-      font-size: 18px;
-    }
-
     .school-title-bangla {
       font-family: 'SutonnyMJ', 'Hind Siliguri', sans-serif;
     }
@@ -457,7 +453,7 @@
               </div>
               <div>
                 <label for="teacher-up-phone" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">মোবাইল নম্বর</label>
-                <input type="tel" id="teacher-up-phone" placeholder="01780840847"
+                <input type="tel" id="teacher-up-phone" placeholder="017XXXXXXXX"
                        class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
               </div>
               <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2">
@@ -716,7 +712,7 @@
             </div>
             <div>
               <label for="upload-stu-phone" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">মোবাইল নম্বর *</label>
-              <input type="tel" id="upload-stu-phone" required placeholder="01780840847"
+              <input type="tel" id="upload-stu-phone" required placeholder="017XXXXXXXX"
                      class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
             </div>
           </div>
@@ -942,147 +938,56 @@
         <div id="portal-teachers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
-      <div id="ptab-view-fees" class="portal-subtab hidden space-y-5">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <!-- বাম পাশে: অভিভাবক / শিক্ষার্থী ফি জমা ফর্ম -->
-          <form onsubmit="submitDedicatedFeePayment(event)"
-                class="lg:col-span-1 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3.5">
-            <div class="border-b border-slate-100 pb-2.5">
-              <h3 class="text-lg sm:text-xl font-bold text-slate-900">বেতন ও বকেয়া জমা (Send Money)</h3>
-              <p class="text-xs sm:text-sm text-slate-500">রোল বা আইডি লিখলে শিক্ষার্থীর বকেয়া অটো দেখাবে</p>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label for="fee-roll-id" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">রোল / আইডি *</label>
-                <input type="text" id="fee-roll-id" required placeholder="যেমন: 1 বা PEHS-1"
-                       oninput="autofillStudentByRollOrId(this.value)"
-                       class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm sm:text-base" />
-              </div>
-              <div>
-                <label for="fee-class" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">শ্রেণি *</label>
-                <select id="fee-class" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm sm:text-base class-select-all"></select>
-              </div>
-            </div>
-
+      <div id="ptab-view-fees" class="portal-subtab hidden">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 max-w-2xl">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-800">বেতন ও বকেয়া জমা ফর্ম</h3>
+          <form onsubmit="submitDedicatedFeePayment(event)" class="space-y-3">
             <div>
-              <label for="fee-student-name" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম *</label>
+              <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম *</label>
               <input type="text" id="fee-student-name" list="student-name-datalist" required
-                     placeholder="শিক্ষার্থীর নাম" oninput="autofillStudentByName(this.value)"
-                     class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm sm:text-base" />
+                     placeholder="শিক্ষার্থীর নাম" onchange="autofillStudentByName(this.value)"
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base" />
               <datalist id="student-name-datalist"></datalist>
             </div>
-
-            <!-- লাইভ বকেয়া প্রিভিউ বক্স -->
-            <div id="fee-student-due-preview"
-                 class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950">
-              রোল বা নাম লিখলে বর্তমান বকেয়া এখানে দেখাবে।
-            </div>
-
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label for="fee-payment-method" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">পেমেন্ট মাধ্যম *</label>
-                <select id="fee-payment-method" onchange="updateFeeMethodInstruction()" required
-                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm sm:text-base">
+                <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">রোল / আইডি *</label>
+                <input type="text" id="fee-roll-id" required placeholder="রোল বা আইডি"
+                       onchange="autofillStudentByRollOrId(this.value)"
+                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base" />
+              </div>
+              <div>
+                <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">শ্রেণি *</label>
+                <select id="fee-class" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base class-select-all"></select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">পেমেন্ট সিস্টেম *</label>
+                <select id="fee-payment-method" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base">
+                  <option value="নগদ (Cash)">নগদ (Cash)</option>
                   <option value="বিকাশ (bKash)">বিকাশ (bKash)</option>
                   <option value="নগদ ওয়ালেট (Nagad)">নগদ ওয়ালেট (Nagad)</option>
                   <option value="রকেট (Rocket)">রকেট (Rocket)</option>
-                  <option value="নগদ (Cash)">নগদ (Cash - অফিসে)</option>
                   <option value="ব্যাংক ট্রান্সফার">ব্যাংক ট্রান্সফার</option>
                 </select>
               </div>
               <div>
-                <label for="fee-amount" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">টাকার পরিমাণ (৳) *</label>
-                <input type="text" id="fee-amount" required placeholder="যেমন: 500"
-                       class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm sm:text-base" />
+                <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">টাকার পরিমাণ *</label>
+                <input type="text" id="fee-amount" required placeholder="যেমন: 600 বা ৬০০"
+                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base" />
               </div>
             </div>
-
-            <div id="fee-method-instruction"
-                 class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950">
-              বিকাশ Send Money নম্বর: <strong>01780840847</strong> • রেফারেন্সে রোল/আইডি লিখুন।
+            <div>
+              <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">TrxID / রেফারেন্স</label>
+              <input type="text" id="fee-trx-id" placeholder="যেমন: TRX847291"
+                     class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base" />
             </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label for="fee-sender-phone" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">প্রেরকের নম্বর</label>
-                <input type="tel" id="fee-sender-phone" placeholder="01XXXXXXXXX"
-                       class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm sm:text-base" />
-              </div>
-              <div>
-                <label for="fee-trx-id" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">TrxID / রসিদ নং *</label>
-                <input type="text" id="fee-trx-id" required placeholder="যেমন: TRX847291"
-                       class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm sm:text-base" />
-              </div>
-            </div>
-
             <button type="submit"
                     class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm sm:text-base cursor-pointer">
               বেতন জমা নিশ্চিত করুন
             </button>
           </form>
-
-          <!-- ডান পাশে: লেনদেন খাতা, বকেয়া যোগ (অ্যাডমিন) ও মানি রসিদ -->
-          <div class="lg:col-span-2 space-y-5">
-            <!-- শুধুমাত্র অ্যাডমিন লগইন থাকলে বকেয়া যোগ করার বক্স দেখাবে -->
-            <div id="admin-add-due-box" class="hidden bg-amber-50/70 rounded-2xl border border-amber-200 p-4 space-y-3 no-print">
-              <h4 class="text-base sm:text-lg font-bold text-amber-950">অ্যাডমিন: শিক্ষার্থীর নতুন বকেয়া / মাসিক ফি যুক্ত করুন</h4>
-              <form onsubmit="handleAdminAddStudentDue(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-                <input type="text" id="admin-due-stu-query" required placeholder="রোল বা আইডি (যেমন: 1)"
-                       class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
-                <input type="text" id="admin-due-amount" required placeholder="টাকা (যেমন: 500)"
-                       class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
-                <input type="text" id="admin-due-reason" placeholder="বিবরণ (যেমন: জানুয়ারি বেতন)"
-                       class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
-                <button type="submit"
-                        class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold cursor-pointer">
-                  বকেয়া যুক্ত করুন
-                </button>
-              </form>
-            </div>
-
-            <!-- পেমেন্ট হিস্টোরি ও ভেরিফিকেশন টেবিল -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-3">
-                <div>
-                  <h3 class="text-lg sm:text-xl font-bold text-slate-900">বেতন জমার তালিকা ও রসিদ</h3>
-                  <p id="fee-ledger-summary" class="text-xs sm:text-sm font-semibold text-emerald-800"></p>
-                </div>
-                <div class="flex flex-wrap gap-2 no-print">
-                  <select id="fee-ledger-filter" onchange="renderFeePaymentsLedger()"
-                          class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold">
-                    <option value="ALL">সব লেনদেন</option>
-                    <option value="Verified">Verified (অনুমোদিত)</option>
-                    <option value="Pending">Pending (অপেক্ষমাণ)</option>
-                    <option value="Rejected">Rejected (বাতিল)</option>
-                  </select>
-                  <button type="button" onclick="downloadFeePaymentsCsv()"
-                          class="px-3.5 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
-                    CSV ডাউনলোড
-                  </button>
-                </div>
-              </div>
-
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-sm sm:text-base">
-                  <thead>
-                    <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
-                      <th class="py-2.5 px-3">রসিদ / তারিখ</th>
-                      <th class="py-2.5 px-3">শিক্ষার্থী</th>
-                      <th class="py-2.5 px-3">মাধ্যম ও TrxID</th>
-                      <th class="py-2.5 px-3">টাকা</th>
-                      <th class="py-2.5 px-3">স্ট্যাটাস</th>
-                      <th class="py-2.5 px-3 text-right no-print">রসিদ / যাচাই</th>
-                    </tr>
-                  </thead>
-                  <tbody id="fee-ledger-tbody" class="divide-y divide-slate-100"></tbody>
-                </table>
-              </div>
-
-              <!-- ডিজিটাল মানি রসিদ প্রিভিউ -->
-              <div id="fee-receipt-preview-area"></div>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -1164,7 +1069,7 @@
                    class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base" />
             <div class="grid grid-cols-2 gap-3">
               <select id="adm-class" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base class-select-all"></select>
-              <input type="tel" id="adm-phone" required placeholder="01780840847"
+              <input type="tel" id="adm-phone" required placeholder="017XXXXXXXX"
                      class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base" />
             </div>
             <input type="text" id="adm-guardian" required placeholder="অভিভাবকের নাম"
@@ -1251,9 +1156,6 @@
       adminSession: 'pehs_admin_logged_in_v2'
     };
 
-    const FEE_LEDGER_KEY = 'pehs_fee_payments_v2';
-    const SCHOOL_PAYMENT_NUMBER = '01780840847';
-
     const FIREBASE_CONFIG = {
       apiKey: 'AIzaSyBDEubqlvwL7tPOY0t8n6hYGE0fUCKdosE',
       authDomain: 'panacea--school.firebaseapp.com',
@@ -1329,10 +1231,10 @@
 
     function getDefaultStudents() {
       return [
-        { id: 'PEHS-1', roll: '1', name: 'আরিফুল ইসলাম', className: '৫ম শ্রেণি', guardian: 'মো: রফিকুল ইসলাম', phone: '01780840847', due: 500, photo: '' },
-        { id: 'PEHS-2', roll: '2', name: 'নুসরাত জাহান', className: '৫ম শ্রেণি', guardian: 'মো: সাইফুল ইসলাম', phone: '01780840847', due: 0, photo: '' },
-        { id: 'PEHS-3', roll: '3', name: 'তানভীর আহমেদ', className: '৬ষ্ঠ শ্রেণি', guardian: 'মো: কামরুল হাসান', phone: '01780840847', due: 600, photo: '' },
-        { id: 'PEHS-4', roll: '4', name: 'সুমাইয়া আক্তার', className: '৮ম শ্রেণি', guardian: 'মো: মিজানুর রহমান', phone: '01780840847', due: 0, photo: '' }
+        { id: 'PEHS-1', roll: '1', name: 'আরিফুল ইসলাম', className: '৫ম শ্রেণি', guardian: 'মো: রফিকুল ইসলাম', phone: '01711000001', due: 500, photo: '' },
+        { id: 'PEHS-2', roll: '2', name: 'নুসরাত জাহান', className: '৫ম শ্রেণি', guardian: 'মো: সাইফুল ইসলাম', phone: '01711000002', due: 0, photo: '' },
+        { id: 'PEHS-3', roll: '3', name: 'তানভীর আহমেদ', className: '৬ষ্ঠ শ্রেণি', guardian: 'মো: কামরুল হাসান', phone: '01711000003', due: 600, photo: '' },
+        { id: 'PEHS-4', roll: '4', name: 'সুমাইয়া আক্তার', className: '৮ম শ্রেণি', guardian: 'মো: মিজানুর রহমান', phone: '01711000004', due: 0, photo: '' }
       ];
     }
 
@@ -1344,7 +1246,7 @@
           id: `T-${code}`,
           name: i === 1 ? 'মো: আমজাদ হোসেন' : `শিক্ষক ${toBanglaDigits(i)}`,
           role: i === 1 ? 'প্রধান শিক্ষক' : 'সহকারী শিক্ষক',
-          phone: '01780840847',
+          phone: `017120000${code}`,
           photo: '',
           attendanceByDate: {}
         });
@@ -1392,8 +1294,6 @@
       specialHolidays: loadJson(STORAGE_KEYS.specialHolidays, []),
       earlyDismissals: loadJson(STORAGE_KEYS.earlyDismissals, {})
     };
-
-    let feePaymentsLedger = loadJson(FEE_LEDGER_KEY, []);
 
     if (!Array.isArray(appState.students) || appState.students.length === 0) {
       appState.students = getDefaultStudents();
@@ -1456,10 +1356,6 @@
               appState.earlyDismissals = remote.earlyDismissals;
               localStorage.setItem(STORAGE_KEYS.earlyDismissals, JSON.stringify(appState.earlyDismissals));
             }
-            if (Array.isArray(remote.feePaymentsLedger)) {
-              feePaymentsLedger = remote.feePaymentsLedger;
-              localStorage.setItem(FEE_LEDGER_KEY, JSON.stringify(feePaymentsLedger));
-            }
             refreshAllViews();
           } finally {
             isApplyingRemoteSync = false;
@@ -1481,7 +1377,6 @@
         admissions: appState.admissions,
         specialHolidays: appState.specialHolidays,
         earlyDismissals: appState.earlyDismissals,
-        feePaymentsLedger: feePaymentsLedger,
         updatedAt: Date.now()
       }).catch(() => {});
     }
@@ -1518,10 +1413,6 @@
       localStorage.setItem(STORAGE_KEYS.earlyDismissals, JSON.stringify(appState.earlyDismissals));
       pushStateToFirebase();
     }
-    function persistFeePaymentsLedger() {
-      localStorage.setItem(FEE_LEDGER_KEY, JSON.stringify(feePaymentsLedger));
-      pushStateToFirebase();
-    }
 
     function showSystemNotice(message) {
       const bar = document.getElementById('system-status-bar');
@@ -1539,7 +1430,7 @@
       if (!box) return;
       const el = document.createElement('div');
       el.className = 'mb-2 max-w-xs rounded-xl bg-emerald-950 text-white p-3 shadow-lg border border-emerald-500/40 text-xs sm:text-sm';
-      el.innerHTML = `<p class="font-bold text-amber-300">অভিভাবক বার্তা (${escapeHtml(phone || SCHOOL_PAYMENT_NUMBER)})</p><p class="mt-0.5 leading-snug">${escapeHtml(text)}</p>`;
+      el.innerHTML = `<p class="font-bold text-amber-300">অভিভাবক বার্তা (${escapeHtml(phone || 'N/A')})</p><p class="mt-0.5 leading-snug">${escapeHtml(text)}</p>`;
       box.appendChild(el);
       setTimeout(() => el.remove(), 4200);
     }
@@ -2043,7 +1934,6 @@
 
       if (tabName === 'attendance') renderAttendanceSerialList();
       if (tabName === 'teachers') renderPortalTeachers();
-      if (tabName === 'fees') renderFeePaymentsLedger();
       if (tabName === 'notices') renderNotices();
 
       if (shouldScroll && targetView) {
@@ -2451,4 +2341,1185 @@
 
     function handleAdminAddTeacher(e) {
       e.preventDefault();
-      const name = (document.getElementById('teacher-
+      const name = (document.getElementById('teacher-up-name')?.value || '').trim();
+      const role = (document.getElementById('teacher-up-role')?.value || '').trim();
+      const phone = normalizeDigitsToLatin(document.getElementById('teacher-up-phone')?.value || '');
+      if (!name || !role) return;
+
+      const nextNum = appState.teachers.length + 1;
+      const newId = `T-${String(nextNum).padStart(2, '0')}`;
+      appState.teachers.push({
+        id: newId,
+        name,
+        role,
+        phone,
+        photo: pendingTeacherPhotoDataUrl || '',
+        attendanceByDate: {}
+      });
+      persistTeachers();
+
+      pendingTeacherPhotoDataUrl = '';
+      e.target.reset();
+      document.getElementById('teacher-up-photo-preview')?.classList.add('hidden');
+      document.getElementById('teacher-up-photo-placeholder')?.classList.remove('hidden');
+
+      refreshAllViews();
+      showSystemNotice(`নতুন শিক্ষক "${name}" (${newId}) যুক্ত করা হয়েছে।`);
+    }
+
+    function setTeacherAttendanceManual(teacherId, mode) {
+      const dateIso = document.getElementById('teacher-record-date')?.value || getTodayIsoDate();
+      const teacher = appState.teachers.find((t) => t.id === teacherId);
+      if (!teacher) return;
+      if (!teacher.attendanceByDate) teacher.attendanceByDate = {};
+      const nowStr = formatTimeNowBangla();
+
+      if (mode === 'present') {
+        teacher.attendanceByDate[dateIso] = {
+          status: 'present',
+          inTime: nowStr,
+          outTime: '',
+          firstScanMs: Date.now()
+        };
+      } else if (mode === 'out') {
+        const cur = teacher.attendanceByDate[dateIso] || {};
+        if (cur.status === 'out' && cur.outTime) {
+          showSystemNotice(`${teacher.name}-এর ছুটি নেওয়ার সময় (${cur.outTime}) ইতিমধ্যে নির্ধারিত আছে।`);
+          return;
+        }
+        teacher.attendanceByDate[dateIso] = {
+          status: 'out',
+          inTime: cur.inTime || nowStr,
+          outTime: nowStr,
+          firstScanMs: cur.firstScanMs || Date.now()
+        };
+      } else if (mode === 'clear') {
+        delete teacher.attendanceByDate[dateIso];
+      }
+
+      persistTeachers();
+      refreshAllViews();
+      showSystemNotice(`${teacher.name}-এর হাজিরা আপডেট হয়েছে।`);
+    }
+
+    function renderTeacherAttendanceAdminPanel() {
+      const dateInput = document.getElementById('teacher-record-date');
+      if (dateInput && !dateInput.value) dateInput.value = getTodayIsoDate();
+      const dateIso = dateInput?.value || getTodayIsoDate();
+
+      const tbody = document.getElementById('admin-teacher-attendance-tbody');
+      const summaryEl = document.getElementById('teacher-attendance-summary');
+      const printSummaryEl = document.getElementById('print-teacher-attendance-summary');
+      if (!tbody) return;
+
+      let presentTotal = 0;
+      appState.teachers.forEach((t) => {
+        const st = getEffectiveTeacherStatus(t, dateIso);
+        if (st.code === 'present' || st.code === 'out') presentTotal += 1;
+      });
+
+      const summaryText = `তারিখ: ${formatIsoToBanglaDate(dateIso)} • উপস্থিত/ছুটি: ${toBanglaDigits(presentTotal)} / ${toBanglaDigits(appState.teachers.length)} জন`;
+      if (summaryEl) summaryEl.textContent = summaryText;
+      if (printSummaryEl) printSummaryEl.textContent = summaryText;
+
+      tbody.innerHTML = appState.teachers.map((t, idx) => {
+        const st = getEffectiveTeacherStatus(t, dateIso);
+        const photoHtml = t.photo
+          ? `<img src="${t.photo}" alt="${escapeHtml(t.name)}" class="w-9 h-9 rounded-lg object-cover border border-slate-200" />`
+          : `<div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-900 font-bold text-xs flex items-center justify-center">${escapeHtml(t.id)}</div>`;
+
+        return `
+          <tr>
+            <td class="py-2.5 px-3 font-semibold">${toBanglaDigits(idx + 1)}</td>
+            <td class="py-2.5 px-3">${photoHtml}</td>
+            <td class="py-2.5 px-3 font-bold text-emerald-900">${escapeHtml(t.id)}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(t.name)}</td>
+            <td class="py-2.5 px-3 text-xs sm:text-sm text-slate-600">${escapeHtml(t.role)}</td>
+            <td class="py-2.5 px-3 text-xs sm:text-sm text-slate-600">${escapeHtml(st.timeText)}</td>
+            <td class="py-2.5 px-3">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${st.badgeClass}">${escapeHtml(st.label)}</span>
+            </td>
+            <td class="py-2.5 px-3 text-right no-print">
+              <div class="inline-flex flex-wrap justify-end gap-1">
+                <button type="button" onclick="setTeacherAttendanceManual('${escapeHtml(t.id)}', 'present')"
+                        class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
+                  উপস্থিত
+                </button>
+                <button type="button" onclick="setTeacherAttendanceManual('${escapeHtml(t.id)}', 'out')"
+                        class="px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">
+                  ছুটি
+                </button>
+                <button type="button" onclick="openTeacherQrModal('${escapeHtml(t.id)}')"
+                        class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer">
+                  QR
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function printTeacherAttendanceReport() {
+      renderTeacherAttendanceAdminPanel();
+      document.body.classList.add('printing-teacher-report');
+      const cleanup = () => {
+        document.body.classList.remove('printing-teacher-report');
+        window.removeEventListener('afterprint', cleanup);
+      };
+      window.addEventListener('afterprint', cleanup);
+      window.print();
+      setTimeout(cleanup, 1500);
+    }
+
+    function downloadTeacherAttendanceCsv() {
+      const dateIso = document.getElementById('teacher-record-date')?.value || getTodayIsoDate();
+      const rows = [['SL', 'Teacher ID', 'Name', 'Role', 'Phone', 'Date', 'Time', 'Status']];
+      appState.teachers.forEach((t, i) => {
+        const st = getEffectiveTeacherStatus(t, dateIso);
+        rows.push([
+          i + 1,
+          t.id,
+          t.name,
+          t.role,
+          t.phone || '',
+          dateIso,
+          st.timeText,
+          st.label
+        ]);
+      });
+      const csvContent = '\uFEFF' + rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `teacher-attendance-${dateIso}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openTeacherQrModal(teacherId) {
+      const teacher = appState.teachers.find((t) => t.id === teacherId);
+      if (!teacher) return;
+      currentQrTeacherId = teacher.id;
+
+      const modal = document.getElementById('teacher-qr-modal');
+      const photoBox = document.getElementById('tqr-teacher-photo-above');
+      const nameEl = document.getElementById('tqr-modal-name');
+      const metaEl = document.getElementById('tqr-modal-meta');
+      const qrArea = document.getElementById('tqr-code-render-area');
+      const codeLabel = document.getElementById('tqr-modal-code-label');
+      const liveStatus = document.getElementById('tqr-modal-live-status');
+
+      if (photoBox) {
+        photoBox.innerHTML = teacher.photo
+          ? `<img src="${teacher.photo}" alt="${escapeHtml(teacher.name)}" class="w-16 h-16 rounded-full object-cover border-2 border-emerald-600" />`
+          : `<div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-900 font-bold flex items-center justify-center text-base border-2 border-emerald-600">${escapeHtml(teacher.id)}</div>`;
+      }
+      if (nameEl) nameEl.textContent = teacher.name;
+      if (metaEl) metaEl.textContent = `${teacher.role} • আইডি: ${teacher.id}`;
+      if (codeLabel) codeLabel.textContent = `স্ক্যান কোড: ${teacher.id}`;
+
+      const st = getEffectiveTeacherStatus(teacher, getTodayIsoDate());
+      if (liveStatus) {
+        liveStatus.innerHTML = `আজকের অবস্থা: <strong>${escapeHtml(st.label)}</strong> (${escapeHtml(st.timeText)})`;
+      }
+
+      if (qrArea) {
+        qrArea.innerHTML = '';
+        if (window.QRCode) {
+          new QRCode(qrArea, {
+            text: teacher.id,
+            width: 148,
+            height: 148,
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        }
+      }
+
+      modal?.classList.remove('hidden');
+    }
+
+    function closeTeacherQrModal() {
+      document.getElementById('teacher-qr-modal')?.classList.add('hidden');
+      currentQrTeacherId = null;
+    }
+
+    function triggerCurrentTeacherQrAttendance() {
+      if (!currentQrTeacherId) return;
+      processUnifiedScan(currentQrTeacherId);
+      openTeacherQrModal(currentQrTeacherId);
+    }
+
+    function downloadCurrentTeacherQrPng() {
+      const box = document.getElementById('tqr-modal-capture-box');
+      if (!box || !window.html2canvas) return;
+      html2canvas(box, { scale: 2, backgroundColor: '#ffffff' }).then((canvas) => {
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = `teacher-qr-${currentQrTeacherId || 'card'}.png`;
+        a.click();
+      });
+    }
+
+    function handleStudentPhotoInputChange(e) {
+      const file = e.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingStudentPhotoDataUrl = String(reader.result || '');
+        const img = document.getElementById('upload-stu-photo-preview');
+        const ph = document.getElementById('upload-stu-photo-placeholder');
+        if (img && pendingStudentPhotoDataUrl) {
+          img.src = pendingStudentPhotoDataUrl;
+          img.classList.remove('hidden');
+        }
+        if (ph) ph.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleAdminAddStudent(e) {
+      e.preventDefault();
+      const name = (document.getElementById('upload-stu-name')?.value || '').trim();
+      const className = document.getElementById('upload-stu-class')?.value || '১ম শ্রেণি';
+      let roll = normalizeDigitsToLatin(document.getElementById('upload-stu-roll')?.value || '');
+      let id = normalizeDigitsToLatin(document.getElementById('upload-stu-id')?.value || '').toUpperCase();
+      const guardian = (document.getElementById('upload-stu-guardian')?.value || '').trim();
+      const phone = normalizeDigitsToLatin(document.getElementById('upload-stu-phone')?.value || '');
+
+      if (!name || !guardian || !phone) return;
+
+      if (!roll) {
+        const sameClassCount = appState.students.filter((s) => s.className === className).length;
+        roll = String(sameClassCount + 1);
+      }
+      if (!id) {
+        id = `PEHS-${appState.students.length + 1}`;
+      }
+
+      const existingIdx = appState.students.findIndex(
+        (s) => s.id.toUpperCase() === id || (s.className === className && String(s.roll) === String(roll))
+      );
+
+      const record = {
+        id,
+        roll,
+        name,
+        className,
+        guardian,
+        phone,
+        due: existingIdx >= 0 ? Number(appState.students[existingIdx].due || 0) : 0,
+        photo: pendingStudentPhotoDataUrl || (existingIdx >= 0 ? appState.students[existingIdx].photo || '' : '')
+      };
+
+      if (existingIdx >= 0) {
+        appState.students[existingIdx] = record;
+      } else {
+        appState.students.push(record);
+      }
+
+      persistStudents();
+      pendingStudentPhotoDataUrl = '';
+      e.target.reset();
+      document.getElementById('upload-stu-photo-preview')?.classList.add('hidden');
+      document.getElementById('upload-stu-photo-placeholder')?.classList.remove('hidden');
+
+      const fb = document.getElementById('student-upload-feedback');
+      if (fb) {
+        fb.textContent = `সর্বশেষ আপলোড: ${name} (${className}, রোল: ${toBanglaDigits(roll)}, আইডি: ${id}) সংরক্ষিত হয়েছে।`;
+      }
+
+      refreshAllViews();
+      showSystemNotice(`শিক্ষার্থী "${name}" সেভ করা হয়েছে।`);
+    }
+
+    function renderAdminStudentListPanel() {
+      const tbody = document.getElementById('admin-registered-students-tbody');
+      const summary = document.getElementById('admin-student-list-summary');
+      const countBadge = document.getElementById('admin-registered-student-count');
+      const clsVal = document.getElementById('admin-student-list-class')?.value || 'ALL';
+      const queryVal = normalizeDigitsToLatin(document.getElementById('admin-student-list-search')?.value || '').toLowerCase();
+
+      if (countBadge) {
+        countBadge.textContent = `মোট নিবন্ধিত শিক্ষার্থী: ${toBanglaDigits(appState.students.length)} জন`;
+      }
+
+      const filtered = appState.students.filter((s) => {
+        const matchCls = clsVal === 'ALL' || s.className === clsVal;
+        if (!matchCls) return false;
+        if (!queryVal) return true;
+        return (
+          String(s.name || '').toLowerCase().includes(queryVal) ||
+          normalizeDigitsToLatin(s.roll).toLowerCase().includes(queryVal) ||
+          normalizeDigitsToLatin(s.id).toLowerCase().includes(queryVal)
+        );
+      });
+
+      if (summary) {
+        summary.textContent = `দেখানো হচ্ছে: ${toBanglaDigits(filtered.length)} জন শিক্ষার্থী (মোট ${toBanglaDigits(appState.students.length)} জন)`;
+      }
+
+      if (!tbody) return;
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-500">কোনো শিক্ষার্থী পাওয়া যায়নি।</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((s, idx) => {
+        const photoHtml = s.photo
+          ? `<img src="${s.photo}" alt="${escapeHtml(s.name)}" class="w-9 h-9 rounded-lg object-cover border border-slate-200" />`
+          : `<div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center">${escapeHtml(toBanglaDigits(s.roll))}</div>`;
+
+        return `
+          <tr>
+            <td class="py-2.5 px-3 font-semibold">${toBanglaDigits(idx + 1)}</td>
+            <td class="py-2.5 px-3">${photoHtml}</td>
+            <td class="py-2.5 px-3 font-bold">${escapeHtml(toBanglaDigits(s.roll))}</td>
+            <td class="py-2.5 px-3 text-xs sm:text-sm font-semibold text-emerald-900">${escapeHtml(s.id)}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(s.name)}</td>
+            <td class="py-2.5 px-3">${escapeHtml(s.className)}</td>
+            <td class="py-2.5 px-3 text-xs sm:text-sm text-slate-600">${escapeHtml(s.guardian)}<br/><span class="text-slate-500">${escapeHtml(toBanglaDigits(s.phone))}</span></td>
+            <td class="py-2.5 px-3 text-right">
+              <button type="button" onclick="openStudentQrModal('${escapeHtml(s.id)}')"
+                      class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
+                QR কার্ড
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openStudentQrModal(studentId) {
+      const student = appState.students.find((s) => s.id === studentId);
+      if (!student) return;
+      currentQrStudentId = student.id;
+
+      const modal = document.getElementById('student-qr-modal');
+      const photoBox = document.getElementById('qr-student-photo-above');
+      const nameEl = document.getElementById('qr-modal-student-name');
+      const metaEl = document.getElementById('qr-modal-student-meta');
+      const qrArea = document.getElementById('qr-code-render-area');
+      const codeLabel = document.getElementById('qr-modal-code-label');
+      const liveStatus = document.getElementById('qr-modal-live-status');
+
+      if (photoBox) {
+        photoBox.innerHTML = student.photo
+          ? `<img src="${student.photo}" alt="${escapeHtml(student.name)}" class="w-16 h-16 rounded-full object-cover border-2 border-emerald-600" />`
+          : `<div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-900 font-bold flex items-center justify-center text-base border-2 border-emerald-600">${escapeHtml(toBanglaDigits(student.roll))}</div>`;
+      }
+      if (nameEl) nameEl.textContent = student.name;
+      if (metaEl) metaEl.textContent = `${student.className} • রোল: ${toBanglaDigits(student.roll)} • আইডি: ${student.id}`;
+      if (codeLabel) codeLabel.textContent = `স্ক্যান কোড: ${student.id} (রোল: ${toBanglaDigits(student.roll)})`;
+
+      const eff = getEffectiveStudentStatus(student, getTodayIsoDate());
+      if (liveStatus) {
+        liveStatus.innerHTML = `আজকের অবস্থা: <strong>${escapeHtml(eff.label)}</strong> (${escapeHtml(eff.timeText)})`;
+      }
+
+      if (qrArea) {
+        qrArea.innerHTML = '';
+        if (window.QRCode) {
+          new QRCode(qrArea, {
+            text: student.id,
+            width: 148,
+            height: 148,
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        }
+      }
+
+      modal?.classList.remove('hidden');
+    }
+
+    function closeStudentQrModal() {
+      document.getElementById('student-qr-modal')?.classList.add('hidden');
+      currentQrStudentId = null;
+    }
+
+    function triggerCurrentStudentQrAttendance() {
+      if (!currentQrStudentId) return;
+      processUnifiedScan(currentQrStudentId);
+      openStudentQrModal(currentQrStudentId);
+    }
+
+    function downloadCurrentStudentQrPng() {
+      const box = document.getElementById('qr-modal-capture-box');
+      if (!box || !window.html2canvas) return;
+      html2canvas(box, { scale: 2, backgroundColor: '#ffffff' }).then((canvas) => {
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = `student-qr-${currentQrStudentId || 'card'}.png`;
+        a.click();
+      });
+    }
+
+    function renderAdminDateRecords() {
+      const dateInput = document.getElementById('admin-record-date');
+      if (dateInput && !dateInput.value) dateInput.value = getTodayIsoDate();
+      const dateIso = dateInput?.value || getTodayIsoDate();
+      const clsFilter = document.getElementById('admin-record-class-filter')?.value || 'ALL';
+
+      const chipsBox = document.getElementById('saved-dates-chips');
+      const datesSet = new Set([getTodayIsoDate(), ...appState.attendanceLogs.map((l) => l.date).filter(Boolean)]);
+      const sortedDates = Array.from(datesSet).sort().reverse();
+      if (chipsBox) {
+        chipsBox.innerHTML = sortedDates.slice(0, 10).map((d) => `
+          <button type="button" onclick="selectAdminRecordDate('${escapeHtml(d)}')"
+                  class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold border cursor-pointer ${d === dateIso ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'}">
+            ${escapeHtml(formatIsoToBanglaDate(d))}
+          </button>
+        `).join('');
+      }
+
+      const targetClasses = clsFilter === 'ALL' ? ALL_CLASSES : [clsFilter];
+      const container = document.getElementById('class-wise-attendance-sheets-container');
+      const summary = document.getElementById('admin-date-record-summary');
+
+      let totalPresent = 0;
+      let totalStudentsShown = 0;
+
+      if (!container) return;
+      container.innerHTML = targetClasses.map((clsName) => {
+        const classStudents = appState.students.filter((s) => s.className === clsName);
+        if (classStudents.length === 0 && clsFilter === 'ALL') return '';
+
+        let clsPresent = 0;
+        classStudents.forEach((s) => {
+          const eff = getEffectiveStudentStatus(s, dateIso);
+          if (eff.code === 'present' || eff.code === 'left') clsPresent += 1;
+        });
+
+        totalPresent += clsPresent;
+        totalStudentsShown += classStudents.length;
+
+        const rowsHtml = classStudents.length === 0
+          ? `<tr><td colspan="5" class="py-4 px-3 text-center text-slate-500 text-xs sm:text-sm">এই শ্রেণিতে কোনো শিক্ষার্থী নিবন্ধিত নেই।</td></tr>`
+          : classStudents.map((s, idx) => {
+              const eff = getEffectiveStudentStatus(s, dateIso);
+              return `
+                <tr>
+                  <td class="py-2 px-3 font-semibold">${toBanglaDigits(idx + 1)}</td>
+                  <td class="py-2 px-3 font-bold">${escapeHtml(toBanglaDigits(s.roll))}</td>
+                  <td class="py-2 px-3 font-bold text-slate-900">${escapeHtml(s.name)}</td>
+                  <td class="py-2 px-3 text-xs sm:text-sm text-slate-600">${escapeHtml(eff.timeText)}</td>
+                  <td class="py-2 px-3 text-right">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-bold ${eff.badgeClass}">${escapeHtml(eff.label)}</span>
+                  </td>
+                </tr>
+              `;
+            }).join('');
+
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-base sm:text-lg font-bold text-slate-900">${escapeHtml(clsName)} — হাজিরা শিট</h4>
+                <p class="text-xs sm:text-sm text-slate-600">তারিখ: ${escapeHtml(formatIsoToBanglaDate(dateIso))} • উপস্থিত/ছুটি: ${toBanglaDigits(clsPresent)} / ${toBanglaDigits(classStudents.length)} জন</p>
+              </div>
+              <button type="button" onclick="downloadClassAttendanceCsv('${escapeHtml(clsName)}', '${escapeHtml(dateIso)}')"
+                      class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
+                CSV ডাউনলোড
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm sm:text-base">
+                <thead>
+                  <tr class="border-b border-slate-200 bg-slate-50/50 text-slate-700">
+                    <th class="py-2 px-3">ক্রমিক</th>
+                    <th class="py-2 px-3">রোল</th>
+                    <th class="py-2 px-3">শিক্ষার্থীর নাম</th>
+                    <th class="py-2 px-3">সময়</th>
+                    <th class="py-2 px-3 text-right">অবস্থা</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">${rowsHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (summary) {
+        summary.textContent = `তারিখ: ${formatIsoToBanglaDate(dateIso)} • মোট উপস্থিত/ছুটি: ${toBanglaDigits(totalPresent)} / ${toBanglaDigits(totalStudentsShown)} জন শিক্ষার্থী`;
+      }
+    }
+
+    function selectAdminRecordDate(dateIso) {
+      const input = document.getElementById('admin-record-date');
+      if (input) input.value = dateIso;
+      renderAdminDateRecords();
+    }
+
+    function downloadClassAttendanceCsv(clsName, dateIso) {
+      const students = appState.students.filter((s) => s.className === clsName);
+      const rows = [['SL', 'Roll', 'ID', 'Name', 'Class', 'Date', 'Time', 'Status']];
+      students.forEach((s, idx) => {
+        const eff = getEffectiveStudentStatus(s, dateIso);
+        rows.push([idx + 1, s.roll, s.id, s.name, s.className, dateIso, eff.timeText, eff.label]);
+      });
+      const csv = '\uFEFF' + rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `attendance-${clsName}-${dateIso}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function computeGradeAndGpa(marksRaw, fullMarksRaw) {
+      const marks = Number(normalizeDigitsToLatin(marksRaw));
+      const full = Number(normalizeDigitsToLatin(fullMarksRaw)) || 100;
+      if (Number.isNaN(marks) || marks < 0) return { grade: '—', gpa: '0.00' };
+      const pct = (marks / full) * 100;
+      if (pct >= 80) return { grade: 'A+', gpa: '5.00' };
+      if (pct >= 70) return { grade: 'A', gpa: '4.00' };
+      if (pct >= 60) return { grade: 'A-', gpa: '3.50' };
+      if (pct >= 50) return { grade: 'B', gpa: '3.00' };
+      if (pct >= 40) return { grade: 'C', gpa: '2.00' };
+      if (pct >= 33) return { grade: 'D', gpa: '1.00' };
+      return { grade: 'F', gpa: '0.00' };
+    }
+
+    function renderClassBulkMarksTable() {
+      const clsName = document.getElementById('bulk-res-class')?.value || '১ম শ্রেণি';
+      const fullMarks = Number(normalizeDigitsToLatin(document.getElementById('bulk-res-fullmarks')?.value)) || 100;
+      const tbody = document.getElementById('bulk-class-marks-tbody');
+      const badge = document.getElementById('bulk-class-student-badge');
+
+      const students = appState.students.filter((s) => s.className === clsName);
+      if (badge) badge.textContent = `${clsName}: ${toBanglaDigits(students.length)} জন শিক্ষার্থী`;
+      if (!tbody) return;
+
+      if (students.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-4 px-3 text-center text-slate-500">এই শ্রেণিতে কোনো শিক্ষার্থী নেই।</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = students.map((s) => `
+        <tr data-student-id="${escapeHtml(s.id)}">
+          <td class="py-2 px-3 font-bold">${escapeHtml(toBanglaDigits(s.roll))}</td>
+          <td class="py-2 px-3 font-bold text-slate-900">${escapeHtml(s.name)}</td>
+          <td class="py-2 px-3">
+            <input type="text" oninput="onBulkMarkInput(this, ${fullMarks})"
+                   placeholder="নম্বর"
+                   class="bulk-mark-input w-24 px-2.5 py-1 rounded border border-slate-300 text-sm" />
+          </td>
+          <td class="py-2 px-3 text-center">
+            <input type="text" value="—" class="bulk-grade-input w-16 px-2 py-1 rounded border border-slate-200 text-center text-xs sm:text-sm font-bold" />
+          </td>
+          <td class="py-2 px-3 text-right">
+            <input type="text" value="0.00" class="bulk-gpa-input w-16 px-2 py-1 rounded border border-slate-200 text-right text-xs sm:text-sm font-bold" />
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function onBulkMarkInput(inputEl, fullMarks) {
+      const row = inputEl.closest('tr');
+      if (!row) return;
+      const gInput = row.querySelector('.bulk-grade-input');
+      const pInput = row.querySelector('.bulk-gpa-input');
+      const res = computeGradeAndGpa(inputEl.value, fullMarks);
+      if (gInput) gInput.value = res.grade;
+      if (pInput) pInput.value = res.gpa;
+    }
+
+    function recalculateAllBulkRows() {
+      const fullMarks = Number(normalizeDigitsToLatin(document.getElementById('bulk-res-fullmarks')?.value)) || 100;
+      document.querySelectorAll('#bulk-class-marks-tbody .bulk-mark-input').forEach((inp) => {
+        if (inp.value.trim() !== '') onBulkMarkInput(inp, fullMarks);
+      });
+    }
+
+    function saveClassBulkMarks() {
+      const clsName = document.getElementById('bulk-res-class')?.value || '১ম শ্রেণি';
+      const subject = (document.getElementById('bulk-res-subject')?.value || '').trim();
+      const fullMarks = Number(normalizeDigitsToLatin(document.getElementById('bulk-res-fullmarks')?.value)) || 100;
+      const exam = (document.getElementById('bulk-res-exam')?.value || 'বার্ষিক পরীক্ষা ২০২৬').trim();
+
+      if (!subject) {
+        showSystemNotice('অনুগ্রহ করে বিষয়ের নাম লিখুন।');
+        return;
+      }
+
+      let savedCount = 0;
+      document.querySelectorAll('#bulk-class-marks-tbody tr[data-student-id]').forEach((row) => {
+        const stuId = row.getAttribute('data-student-id');
+        const markVal = normalizeDigitsToLatin(row.querySelector('.bulk-mark-input')?.value || '');
+        if (markVal === '') return;
+
+        const student = appState.students.find((s) => s.id === stuId);
+        if (!student) return;
+
+        const computed = computeGradeAndGpa(markVal, fullMarks);
+        const grade = (row.querySelector('.bulk-grade-input')?.value || computed.grade).trim();
+        const gpa = (row.querySelector('.bulk-gpa-input')?.value || computed.gpa).trim();
+
+        upsertStudentSubjectResult(student, exam, {
+          subject,
+          fullMarks,
+          marks: Number(markVal) || 0,
+          grade,
+          gpa
+        });
+        savedCount += 1;
+      });
+
+      persistResults();
+      renderAdminResultsPreview();
+      showSystemNotice(`${toBanglaDigits(savedCount)} জন শিক্ষার্থীর "${subject}" বিষয়ের নম্বর সেভ হয়েছে।`);
+    }
+
+    function upsertStudentSubjectResult(student, exam, subjObj) {
+      let entry = appState.results.find(
+        (r) => String(r.studentId) === String(student.id) && String(r.exam) === String(exam)
+      );
+      if (!entry) {
+        entry = {
+          studentId: student.id,
+          roll: student.roll,
+          name: student.name,
+          className: student.className,
+          exam,
+          subjects: []
+        };
+        appState.results.push(entry);
+      }
+      const existingSubIdx = entry.subjects.findIndex((s) => s.subject === subjObj.subject);
+      if (existingSubIdx >= 0) {
+        entry.subjects[existingSubIdx] = subjObj;
+      } else {
+        entry.subjects.push(subjObj);
+      }
+    }
+
+    function addResultSubjectRow(defaultSub = '', defaultMarks = '', defaultFull = '100') {
+      const container = document.getElementById('result-subject-rows-container');
+      if (!container) return;
+      const div = document.createElement('div');
+      div.className = 'grid grid-cols-1 sm:grid-cols-4 gap-2 bg-white p-2.5 rounded-xl border border-slate-200';
+      div.innerHTML = `
+        <input type="text" value="${escapeHtml(defaultSub)}" placeholder="বিষয় (যেমন: গণিত)"
+               class="sub-name-input px-2.5 py-1.5 rounded border border-slate-300 text-sm" />
+        <input type="text" value="${escapeHtml(defaultFull)}" placeholder="পূর্ণ নম্বর"
+               class="sub-full-input px-2.5 py-1.5 rounded border border-slate-300 text-sm" />
+        <input type="text" value="${escapeHtml(defaultMarks)}" placeholder="প্রাপ্ত নম্বর"
+               class="sub-marks-input px-2.5 py-1.5 rounded border border-slate-300 text-sm" />
+        <button type="button" onclick="this.parentElement.remove()"
+                class="px-2.5 py-1.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs sm:text-sm font-bold cursor-pointer">
+          বাদ দিন
+        </button>
+      `;
+      container.appendChild(div);
+    }
+
+    function autofillResultFormByName(nameVal) {
+      const match = appState.students.find((s) => s.name.trim().toLowerCase() === String(nameVal || '').trim().toLowerCase());
+      if (!match) return;
+      const clsEl = document.getElementById('res-up-class');
+      const rollEl = document.getElementById('res-up-roll');
+      if (clsEl) clsEl.value = match.className;
+      if (rollEl) rollEl.value = match.roll;
+    }
+
+    function autofillResultFormByRoll(rollVal) {
+      const clean = normalizeDigitsToLatin(rollVal);
+      const match = appState.students.find((s) => normalizeDigitsToLatin(s.roll) === clean);
+      if (!match) return;
+      const nameEl = document.getElementById('res-up-name');
+      const clsEl = document.getElementById('res-up-class');
+      if (nameEl && !nameEl.value) nameEl.value = match.name;
+      if (clsEl) clsEl.value = match.className;
+    }
+
+    function handleAdminUploadResult(e) {
+      e.preventDefault();
+      const name = (document.getElementById('res-up-name')?.value || '').trim();
+      const className = document.getElementById('res-up-class')?.value || '১ম শ্রেণি';
+      const roll = normalizeDigitsToLatin(document.getElementById('res-up-roll')?.value || '');
+      const exam = (document.getElementById('res-up-exam')?.value || 'বার্ষিক পরীক্ষা ২০২৬').trim();
+
+      const student = findStudentByQuery(roll) || findStudentByQuery(name) || {
+        id: `PEHS-R-${roll || Date.now()}`,
+        roll: roll || '1',
+        name,
+        className
+      };
+
+      const rows = document.querySelectorAll('#result-subject-rows-container > div');
+      let added = 0;
+      rows.forEach((row) => {
+        const subName = (row.querySelector('.sub-name-input')?.value || '').trim();
+        const fullMarks = Number(normalizeDigitsToLatin(row.querySelector('.sub-full-input')?.value)) || 100;
+        const rawMarks = normalizeDigitsToLatin(row.querySelector('.sub-marks-input')?.value || '');
+        if (!subName || rawMarks === '') return;
+        const marks = Number(rawMarks) || 0;
+        const calc = computeGradeAndGpa(marks, fullMarks);
+        upsertStudentSubjectResult(student, exam, {
+          subject: subName,
+          fullMarks,
+          marks,
+          grade: calc.grade,
+          gpa: calc.gpa
+        });
+        added += 1;
+      });
+
+      if (added === 0) {
+        showSystemNotice('অন্তত একটি বিষয়ের নাম ও নম্বর লিখুন।');
+        return;
+      }
+
+      persistResults();
+      renderAdminResultsPreview();
+      const fb = document.getElementById('result-upload-feedback');
+      if (fb) fb.textContent = `${student.name}-এর (${exam}) ${toBanglaDigits(added)}টি বিষয়ের রেজাল্ট সেভ হয়েছে।`;
+      showSystemNotice(`${student.name}-এর রেজাল্ট সেভ করা হয়েছে।`);
+    }
+
+    function handleAdminResultCsvUpload() {
+      const fileInput = document.getElementById('admin-result-csv-file');
+      const file = fileInput?.files?.[0];
+      if (!file) {
+        showSystemNotice('প্রথমে একটি CSV ফাইল সিলেক্ট করুন।');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const text = String(reader.result || '');
+        const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        let count = 0;
+        lines.forEach((line, idx) => {
+          const cols = line.split(',').map((c) => c.replace(/^"|"$/g, '').trim());
+          if (idx === 0 && /roll/i.test(cols[0])) return;
+          if (cols.length < 5) return;
+          const [roll, name, className, subject, marksStr, fullStr, examStr] = cols;
+          const full = Number(normalizeDigitsToLatin(fullStr)) || 100;
+          const marks = Number(normalizeDigitsToLatin(marksStr)) || 0;
+          const calc = computeGradeAndGpa(marks, full);
+          const stu = findStudentByQuery(roll) || findStudentByQuery(name) || {
+            id: `PEHS-CSV-${roll}`,
+            roll,
+            name,
+            className: className || '১ম শ্রেণি'
+          };
+          upsertStudentSubjectResult(stu, examStr || 'বার্ষিক পরীক্ষা ২০২৬', {
+            subject,
+            fullMarks: full,
+            marks,
+            grade: calc.grade,
+            gpa: calc.gpa
+          });
+          count += 1;
+        });
+        persistResults();
+        renderAdminResultsPreview();
+        const fb = document.getElementById('result-upload-feedback');
+        if (fb) fb.textContent = `CSV থেকে ${toBanglaDigits(count)}টি রেজাল্ট এন্ট্রি যুক্ত করা হয়েছে।`;
+        showSystemNotice(`CSV থেকে ${toBanglaDigits(count)}টি রেজাল্ট আপলোড হয়েছে।`);
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadResultCsvTemplate() {
+      const sample = 'Roll,Name,Class,Subject,Marks,FullMarks,Exam\n1,আরিফুল ইসলাম,৫ম শ্রেণি,বাংলা,82,100,বার্ষিক পরীক্ষা ২০২৬\n2,নুসরাত জাহান,৫ম শ্রেণি,গণিত,90,100,বার্ষিক পরীক্ষা ২০২৬';
+      const blob = new Blob(['\uFEFF' + sample], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'result-template.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderAdminResultsPreview() {
+      const tbody = document.getElementById('admin-results-preview-tbody');
+      if (!tbody) return;
+      if (appState.results.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-5 text-center text-slate-500">এখনো কোনো রেজাল্ট সংরক্ষিত নেই।</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = appState.results.map((r) => {
+        const subs = Array.isArray(r.subjects) ? r.subjects : [];
+        const totalMarks = subs.reduce((acc, s) => acc + (Number(s.marks) || 0), 0);
+        const avgGpa = subs.length > 0
+          ? (subs.reduce((acc, s) => acc + (Number(s.gpa) || 0), 0) / subs.length).toFixed(2)
+          : '0.00';
+        const subSummary = subs.map((s) => `${s.subject}: ${toBanglaDigits(s.marks)} (${s.grade})`).join(', ');
+
+        return `
+          <tr>
+            <td class="py-2.5 px-3 font-bold">${escapeHtml(toBanglaDigits(r.roll))}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(r.name)}</td>
+            <td class="py-2.5 px-3">${escapeHtml(r.className)}</td>
+            <td class="py-2.5 px-3 text-xs sm:text-sm">${escapeHtml(r.exam)}</td>
+            <td class="py-2.5 px-3 text-xs sm:text-sm text-slate-600">${escapeHtml(subSummary)}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-emerald-800">মোট: ${toBanglaDigits(totalMarks)} • GPA ${toBanglaDigits(avgGpa)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function handleResultSearch(e) {
+      e.preventDefault();
+      const nameInput = (document.getElementById('result-student-name')?.value || '').trim().toLowerCase();
+      const clsInput = document.getElementById('result-student-class')?.value || '';
+      const idOrRollInput = normalizeDigitsToLatin(document.getElementById('result-student-id')?.value || '').toUpperCase();
+      const out = document.getElementById('student-result-output');
+      if (!out) return;
+
+      const found = appState.results.find((r) => {
+        const rName = String(r.name || '').trim().toLowerCase();
+        const rRoll = normalizeDigitsToLatin(r.roll).toUpperCase();
+        const rId = normalizeDigitsToLatin(r.studentId).toUpperCase();
+        const matchCls = !clsInput || r.className === clsInput;
+        const matchId = rRoll === idOrRollInput || rId === idOrRollInput;
+        const matchName = !nameInput || rName.includes(nameInput);
+        return matchCls && matchId && matchName;
+      });
+
+      if (!found) {
+        out.innerHTML = `<div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-sm sm:text-base text-rose-800 font-semibold">দুঃখিত, এই তথ্য অনুযায়ী কোনো রেজাল্ট পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      const subs = Array.isArray(found.subjects) ? found.subjects : [];
+      const totalMarks = subs.reduce((a, b) => a + (Number(b.marks) || 0), 0);
+      const totalFull = subs.reduce((a, b) => a + (Number(b.fullMarks) || 100), 0);
+      const avgGpa = subs.length > 0
+        ? (subs.reduce((a, b) => a + (Number(b.gpa) || 0), 0) / subs.length).toFixed(2)
+        : '0.00';
+
+      const rowsHtml = subs.map((s, idx) => `
+        <tr>
+          <td class="py-2 px-3">${toBanglaDigits(idx + 1)}</td>
+          <td class="py-2 px-3 font-bold">${escapeHtml(s.subject)}</td>
+          <td class="py-2 px-3">${escapeHtml(toBanglaDigits(s.fullMarks || 100))}</td>
+          <td class="py-2 px-3 font-bold">${escapeHtml(toBanglaDigits(s.marks))}</td>
+          <td class="py-2 px-3 text-center font-bold">${escapeHtml(s.grade)}</td>
+          <td class="py-2 px-3 text-right font-bold">${escapeHtml(toBanglaDigits(s.gpa))}</td>
+        </tr>
+      `).join('');
+
+      out.innerHTML = `
+        <div id="result-sheet-printable-card" class="rounded-2xl border-2 border-emerald-700/25 bg-white p-5 space-y-4 shadow-sm">
+          <div class="text-center border-b border-slate-200 pb-3 space-y-0.5">
+            <p class="text-xs sm:text-sm font-bold text-amber-700">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</p>
+            <h4 class="school-title-bangla text-2xl sm:text-3xl font-bold text-emerald-950">প্যানাসিয়া এডুকেয়ার হোম স্কুল</h4>
+            <p class="text-xs sm:text-sm text-slate-600">শিমুলবাড়ী, জলঢাকা, নীলফামারী</p>
+            <p class="text-sm sm:text-base font-bold text-emerald-800 pt-1">${escapeHtml(found.exam)}</p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div><span class="text-slate-500">নাম:</span> <strong>${escapeHtml(found.name)}</strong></div>
+            <div><span class="text-slate-500">শ্রেণি:</span> <strong>${escapeHtml(found.className)}</strong></div>
+            <div><span class="text-slate-500">রোল:</span> <strong>${escapeHtml(toBanglaDigits(found.roll))}</strong></div>
+            <div><span class="text-slate-500">গড় GPA:</span> <strong class="text-emerald-800">${escapeHtml(toBanglaDigits(avgGpa))}</strong></div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm sm:text-base">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
+                  <th class="py-2 px-3">ক্রম</th>
+                  <th class="py-2 px-3">বিষয়</th>
+                  <th class="py-2 px-3">পূর্ণ নম্বর</th>
+                  <th class="py-2 px-3">প্রাপ্ত নম্বর</th>
+                  <th class="py-2 px-3 text-center">গ্রেড</th>
+                  <th class="py-2 px-3 text-right">GPA</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">${rowsHtml}</tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-sm sm:text-base font-bold">
+            <span>মোট প্রাপ্ত নম্বর: ${toBanglaDigits(totalMarks)} / ${toBanglaDigits(totalFull)}</span>
+            <span class="text-emerald-800">GPA: ${toBanglaDigits(avgGpa)}</span>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2 no-print">
+            <button type="button" onclick="window.print()"
+                    class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
+              PDF / Print
+            </button>
+            <button type="button" onclick="downloadResultCardPng()"
+                    class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
+              ছবি ডাউনলোড
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function downloadResultCardPng() {
+      const card = document.getElementById('result-sheet-printable-card');
+      if (!card || !window.html2canvas) return;
+      html2canvas(card, { scale: 2, backgroundColor: '#ffffff' }).then((canvas) => {
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = 'result-sheet.png';
+        a.click();
+      });
+    }
+
+    function renderNotices() {
+      const listEl = document.getElementById('notice-list');
+      const summaryEl = document.getElementById('notice-date-range-summary');
+      const fromVal = document.getElementById('notice-from-date')?.value || '';
+      const toVal = document.getElementById('notice-to-date')?.value || '';
+      const searchVal = (document.getElementById('notice-search-desc')?.value || '').trim().toLowerCase();
+
+      if (!listEl) return;
+
+      const filtered = appState.notices.filter((n) => {
+        if (fromVal && n.date < fromVal) return false;
+        if (toVal && n.date > toVal) return false;
+        if (searchVal) {
+          const hay = `${n.title || ''} ${n.description || ''}`.toLowerCase();
+          if (!hay.includes(searchVal)) return false;
+        }
+        return true;
+      });
+
+      if (summaryEl) {
+        summaryEl.textContent = (fromVal || toVal)
+          ? `তারিখ ফিল্টার: ${fromVal ? formatIsoToBanglaDate(fromVal) : 'শুরু'} থেকে ${toVal ? formatIsoToBanglaDate(toVal) : 'শেষ'} (${toBanglaDigits(filtered.length)}টি নোটিশ)`
+          : `সকল তারিখের নোটিশ (${toBanglaDigits(filtered.length)}টি)`;
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">কোনো নোটিশ পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((n) => `
+        <article id="notice-card-${escapeHtml(n.id)}" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs sm:text-sm font-bold">
+              তারিখ: ${escapeHtml(formatIsoToBanglaDate(n.date))}
+            </span>
+            <button type="button" onclick="downloadSingleNoticePdf('${escapeHtml(n.id)}')"
+                    class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer no-print">
+              Notice PDF Download
+            </button>
+          </div>
+          <h4 class="text-base sm:text-lg font-bold text-slate-900">${escapeHtml(n.title)}</h4>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${escapeHtml(n.description)}</p>
+        </article>
+      `).join('');
+    }
+
+    function resetNoticeFilters() {
+      const f = document.getElementById('notice-from-date');
+      const t = document.getElementById('notice-to-date');
+      const s = document.getElementById('notice-search-desc');
+      if (f) f.value = '';
+      if (t) t.value = '';
+      if (s) s.value = '';
+      renderNotices();
+    }
+
+    function downloadSingleNoticePdf(noticeId) {
+      const notice = appState.notices.find((n) => n.id === noticeId);
+      if (!notice) return;
+      const win = window.open('', '_blank', 'width=800,height=600');
+      if (!win) {
+        window.print();
+        return;
+      }
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="bn">
+        <head>
+          <meta charset="UTF-8" />
+          <title>${escapeHtml(notice.title)}</title>
+          <style>
+            body { font-family: 'Hind Siliguri', sans-serif; padding: 32px; color: #0f172a; font-size: 16px; }
+            .header { text-align: center; border-bottom: 2px solid #065f46; padding-bottom: 12px; margin-bottom: 20px; }
+            .slogan { color: #b45309; font-size: 14px; font-weight: bold; }
+            .school { font-size: 26px; font-weight: bold; color: #064e3b; margin: 4px 0; }
+            .meta { font-size: 14px; color: #475569; margin-bottom: 14px; }
+            .title { font-size: 20px; font-weight: bold; margin-bottom: 10px; }
+            .desc { font-size: 16px; line-height: 1.75; white-space: pre-line; }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <div class="slogan">বিন্দু থেকে বৃত্ত গড়ার প্রত্যাশায়</div>
+            <div class="school">প্যানাসিয়া এডুকেয়ার হোম স্কুল</div>
+            <div style="font-size: 14px; color: #334155;">শিমুলবাড়ী, জলঢাকা, নীলফামারী</div>
+          </div>
+          <div class="meta">তারিখ: ${escapeHtml(formatIsoToBanglaDate(notice.date))}</div>
+          <div class="title">${escapeHtml(notice.title)}</div>
+          <div class="desc">${escapeHtml(notice.description)}</div>
+          <script>window.onload = function() { window.print(); };<\/script>
+        </body>
+        </html>
+      `);
+      win.document.close();
+    }
+
+    function autofillStudentByName(nameVal) {
+      const s = appState.students.find((st) => st.name.trim().toLowerCase() === String(nameVal || '').trim().toLowerCase());
+      if (!s) return;
+      const rollEl = document.getElementById('fee-roll-id');
+      const clsEl = document.getElementById('fee-class');
+      if (rollEl) rollEl.value = s.roll;
+      if (clsEl) clsEl.value = s.className;
+    }
+
+    function autofillStudentByRollOrId(val) {
+      const s = findStudentByQuery(val);
+      if (!s) return;
+      const nameEl = document.getElementById('fee-student-name');
+      const clsEl = document.getElementById('fee-class');
+      if (nameEl && !nameEl.value) nameEl.value = s.name;
+      if (clsEl) clsEl.value = s.className;
+    }
+
+    function submitDedicatedFeePayment(e) {
+      e.preventDefault();
+      const name = (document.getElementById('fee-student-name')?.value || '').trim();
+      const rollOrId = (document.getElementById('fee-roll-id')?.value || '').trim();
+      const className = document.getElementById('fee-class')?.value || '';
+      const method = document.getElementById('fee-payment-method')?.value || '';
+      const amount = Number(normalizeDigitsToLatin(document.getElementById('fee-amount')?.value || '0')) || 0;
+      const trxId = (document.getElementById('fee-trx-id')?.value || '').trim();
+
+      if (!name || !rollOrId || amount <= 0) {
+        showSystemNotice('সঠিক তথ্য ও টাকার পরিমাণ লিখুন।');
+        return;
+      }
+
+      const student = findStudentByQuery(rollOrId) || findStudentByQuery(name);
+      if (student) {
+        student.due = Math.max(0, Number(student.due || 0) - amount);
+        persistStudents();
+      }
+
+      showSmsToast(student?.phone || 'N/A', `${name} (${className}) এর ৳${toBanglaDigits(amount)} (${method}${trxId ? ', TrxID: ' + trxId : ''}) জমা হয়েছে।`);
+      e.target.reset();
+      refreshAllViews();
+      showSystemNotice(`৳${toBanglaDigits(amount)} বেতন জমা রেকর্ড হয়েছে।`);
+    }
+
+    function submitAdmission(e) {
+      e.preventDefault();
+      const name = (document.getElementById('adm-name')?.value || '').trim();
+      const className = document.getElementById('adm-class')?.value || '১ম শ্রেণি';
+      const phone = normalizeDigitsToLatin(document.getElementById('adm-phone')?.value || '');
+      const guardian = (document.getElementById('adm-guardian')?.value || '').trim();
+      if (!name || !phone || !guardian) return;
+
+      appState.admissions.push({
+        id: `ADM-${Date.now()}`,
+        date: getTodayIsoDate(),
+        name,
+        className,
+        phone,
+        guardian
+      });
+      persistAdmissions();
+      e.target.reset();
+      renderPortalStats();
+      showSystemNotice(`${name}-এর ভর্তি আবেদন সফলভাবে জমা হয়েছে।`);
+    }
+
+    function handleGuardianLookup(e) {
+      e.preventDefault();
+      const query = (document.getElementById('guardian-lookup-input')?.value || '').trim();
+      const box = document.getElementById('guardian-student-result');
+      if (!query || !box) return;
+
+      const student = findStudentByQuery(query);
+      if (!student) {
+        box.innerHTML = `<div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-sm text-rose-800 font-semibold">এই রোল বা আইডিতে কোনো শিক্ষার্থী পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      const eff = getEffectiveStudentStatus(student, getTodayIsoDate());
+      box.innerHTML = `
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2 text-sm sm:text-base">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="font-bold text-slate-900 text-base sm:text-lg">${escapeHtml(student.name)} (${escapeHtml(student.className)})</p>
+            <span class="px-2.5 py-1 rounded-full text-xs sm:text-sm font-bold ${eff.badgeClass}">${escapeHtml(eff.label)}</span>
+          </div>
+          <p class="text-slate-600">রোল: <strong>${escapeHtml(toBanglaDigits(student.roll))}</strong> • আইডি: <strong>${escapeHtml(student.id)}</strong></p>
+          <p class="text-slate-600">আজকের সময়: <strong>${escapeHtml(eff.timeText)}</strong></p>
+          <p class="text-slate-700">বর্তমান বকেয়া: <strong class="text-amber-700">৳${escapeHtml(toBanglaDigits(student.due || 0))}</strong></p>
+        </div>
+      `;
+    }
+
+    function clearAllSystemData() {
+      if (!confirm('আপনি কি নিশ্চিত যে সব স্থানীয় ও সিঙ্ক ডেটা রিসেট করতে চান?')) return;
+      appState.students = getDefaultStudents();
+      appState.teachers = getDefaultTeachers();
+      appState.attendanceLogs = [];
+      appState.results = [];
+      appState.notices = getDefaultNotices();
+      appState.admissions = [];
+      appState.specialHolidays = [];
+      appState.earlyDismissals = {};
+
+      persistStudents();
+      persistTeachers();
+      persistAttendanceLogs();
+      persistResults();
+      persistNotices();
+      persistAdmissions();
+      persistSpecialHolidays();
+      persistEarlyDismissals();
+      refreshAllViews();
+      showSystemNotice('সিস্টেম ডেটা প্রাথমিক অবস্থায় রিসেট করা হয়েছে।');
+    }
+
+    function refreshAllViews() {
+      populateAllClassSelects();
+      populateDatalists();
+      updateAdminUiState();
+      renderDayStatusBanner();
+      renderPortalStats();
+      renderAttendanceSerialList();
+      renderPortalTeachers();
+      renderNotices();
+      renderQuickScanButtons();
+      renderDismissalAndHolidays();
+
+      if (appState.isAdmin) {
+        renderTeacherAttendanceAdminPanel();
+        renderAdminStudentListPanel();
+        renderAdminDateRecords();
+        renderAdminResultsPreview();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      populateAllClassSelects();
+      populateDatalists();
+      updateAdminUiState();
+
+      const subContainer = document.getElementById('result-subject-rows-container');
+      if (subContainer && subContainer.children.length === 0) {
+        addResultSubjectRow('বাংলা', '', '100');
+        addResultSubjectRow('ইংরেজি', '', '100');
+        addResultSubjectRow('গণিত', '', '100');
+      }
+
+      openPortalTab('attendance', false);
+      refreshAllViews();
+      initFirebaseRealtimeSync();
+
+      if (appState.isAdmin) {
+        switchTopSection('admin');
+        openAdminOption('scan');
+      }
+    });
+  </script>
+</body>
+</html>
